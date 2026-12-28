@@ -132,6 +132,12 @@ nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+
 @keyframes fall{to{transform:translate(40px,calc(100vh + 60px)) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#fall{display:none}}
 @media print{#fall{display:none}}
+nav{grid-template-columns:repeat(5,1fr)}nav button{font-size:11px;padding:6px 2px}
+[data-tab=dash]{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'/></svg>")}
+.dash{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:12px}
+.dash .stat{border:0;background:var(--card);color:var(--muted);border-radius:18px;box-shadow:var(--shade)}.dash .stat b{font-size:22px;color:var(--text)}
+footer{padding-bottom:8px}.credit{text-align:center;padding:0 12px 120px;font-size:13px}.credit .btn{display:inline-block;margin-top:8px}
+@media print{.credit{display:none}}
 </style>
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
@@ -158,11 +164,14 @@ nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+
 <div class="stats money"><div class="stat">درآمد امروز (تومان)<b id="cDay">۰</b></div><div class="stat">درآمد این ماه (تومان)<b id="cMonth">۰</b></div></div>
 <div class="card late" id="backupWarn" hidden>⚠️ بیش از ۷ روز است پشتیبان نگرفته‌اید.<div class="actions"><button type="button" class="primary" id="warnBackup">پشتیبان‌گیری</button></div></div>
 <nav>
+<button data-tab="dash">داشبورد</button>
 <button data-tab="form">ثبت سرویس</button>
 <button data-tab="list">مشتریان</button>
 <button data-tab="due">یادآوری‌ها</button>
 <button data-tab="shop">انبار و نسیه</button>
 </nav>
+
+<section id="dash" hidden><div id="dashBody"></div></section>
 
 <section id="form" class="card">
 <h2 id="formTitle"></h2>
@@ -177,7 +186,8 @@ nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+
 <select id="pl" aria-label="حرف پلاک"></select>
 <input class="b" id="p2" inputmode="numeric" maxlength="3" placeholder="۳۴۵" aria-label="سه رقم">
 <div class="city">ایران<input id="p3" inputmode="numeric" maxlength="2" placeholder="۱۱" aria-label="کد ایران"></div></div></div>
-<label>کیلومتر فعلی<input id="km" inputmode="numeric" placeholder="مثلاً ۸۵۰۰۰"></label>
+<label>کیلومتر فعلی<input id="km" inputmode="numeric" placeholder="مثلاً ۸۵٬۰۰۰"></label>
+<div><label>کیلومتر بعدی<input id="nextKm" inputmode="numeric" placeholder="مثلاً ۹۰٬۰۰۰"></label><div class="quick"><button type="button" data-act="add" data-n="5000">+۵٬۰۰۰ کیلومتر</button><button type="button" data-act="add" data-n="7000">+۷٬۰۰۰ کیلومتر</button><button type="button" data-act="add" data-n="10000">+۱۰٬۰۰۰ کیلومتر</button></div><label>موعد بعدی<select id="nextDate"><option value="d7">۱ هفته دیگر</option><option value="d14">۲ هفته دیگر</option><option value="d21">۳ هفته دیگر</option><option value="m1">۱ ماه دیگر</option><option value="m2">۲ ماه دیگر</option><option value="m3" selected>۳ ماه دیگر</option><option value="m4">۴ ماه دیگر</option><option value="m6">۶ ماه دیگر</option><option value="m9">۹ ماه دیگر</option><option value="m12">۱ سال دیگر</option></select></label></div>
 </div>
 <div class="two">
 <label>برند روغن<select id="brand"></select></label>
@@ -220,6 +230,7 @@ nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+
 <p class="muted">برای امنیت، هر بار که برنامه را باز می‌کنید باید دوباره وارد شوید.</p>
 </footer>
 </main>
+<div class="credit">ساخته‌شده توسط علیرضا شاعری<br><a class="btn" href="https://t.me/esalatorg" target="_blank" rel="noopener">✈️ پیام در تلگرام</a></div>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
 
@@ -258,18 +269,11 @@ const pill=s=>{const n=days(s);return !s?'':n<0?'<span class="pill late">موع�
 function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)}
 function track(){const before=new Map((read(KEY,[])||[]).map(c=>[String(c.id),JSON.stringify(c)]));cars.forEach(c=>{const id=String(c.id);if(before.get(id)!==JSON.stringify(c))queue[id]=c;before.delete(id)});before.forEach((_,id)=>queue[id]=null);put('senatorQueue',queue)}
 function save(){track();const ok=store.set(KEY,JSON.stringify(cars));if(!ok)toast('ذخیره نشد! مرورگر اجازه ذخیره نمی‌دهد (حالت ناشناس را ببندید).');render();sync();return ok}
-function tab(t){['form','list','due','shop'].forEach(x=>{$(x).hidden=x!==t;document.querySelector(`[data-tab="${x}"]`).classList.toggle('on',x===t)})}
+function tab(t){['dash','form','list','due','shop'].forEach(x=>{$(x).hidden=x!==t;document.querySelector(`[data-tab="${x}"]`).classList.toggle('on',x===t)})}
 
 const CARS={
-'ایران‌خودرو':'پژو ۴۰۵,پژو پارس,پژو ۲۰۶,پژو ۲۰۶ SD,پژو ۲۰۷,پژو ۲۰۰۸,پژو RD / روآ,سمند,سورن,دنا,دنا پلاس,رانا,رانا پلاس,تارا,ری‌را,آریسان,هایما S5,هایما S7,هایما ۸S,هایما ۷X',
-'سایپا':'پراید ۱۳۱,پراید ۱۳۲,پراید ۱۴۱,پراید ۱۱۱,پراید ۱۵۱ وانت,تیبا,تیبا ۲,ساینا,کوییک,شاهین,سهند,اطلس,آریا,زامیاد,پادرا,کارون,سیتروئن زانتیا,چانگان CS35',
-'پارس‌خودرو و رنو':'رنو تندر ۹۰,رنو ساندرو,رنو استپ‌وی,رنو مگان,رنو داستر,رنو کپچر,رنو کولئوس,رنو تلیسمان,رنو سیمبل,نیسان ماکسیما,نیسان تینا,نیسان قشقایی,نیسان جوک,نیسان ایکس‌تریل,نیسان وانت,برلیانس H220,برلیانس H320,برلیانس H330',
-'مدیران‌خودرو':'ام‌وی‌ام ۱۱۰,ام‌وی‌ام ۳۱۵,ام‌وی‌ام ۵۳۰,ام‌وی‌ام ۵۵۰,ام‌وی‌ام X22,ام‌وی‌ام X33,ام‌وی‌ام X55,چری آریزو ۵,چری آریزو ۶,چری آریزو ۸,چری تیگو ۵,چری تیگو ۷,چری تیگو ۸,فونیکس FX,اکستریم LX,اکستریم TXL,اکستریم VX',
-'کرمان‌موتور':'جک J4,جک J5,جک S3,جک S5,جک T8,کی‌ام‌سی J7,کی‌ام‌سی K7,کی‌ام‌سی T8,کی‌ام‌سی T9,کی‌ام‌سی X5,کی‌ام‌سی ایگل',
-'بهمن و سایر مونتاژی‌ها':'بسترن B30,دیگنیتی,فیدلیتی,ریسپکت,کاپرا,مزدا ۳,مزدا وانت,لاماری ایما,دانگ‌فنگ H30 کراس,لیفان ۵۲۰,لیفان ۶۲۰,لیفان X50,لیفان X60,لیفان ۸۲۰,سوبا M4,جیلی GC6,بایک X25,هاوال H2,هاوال H6,سوزوکی ویتارا',
-'کیا و هیوندای':'کیا ریو,کیا سراتو,کیا اپتیما,کیا اسپورتیج,کیا سورنتو,کیا پیکانتو,هیوندای i10,هیوندای i20,هیوندای اکسنت,هیوندای ورنا,هیوندای آوانته,هیوندای النترا,هیوندای سوناتا,هیوندای آزرا,هیوندای توسان,هیوندای سانتافه',
-'تویوتا و سایر وارداتی‌ها':'تویوتا کرولا,تویوتا کمری,تویوتا یاریس,تویوتا راوفور,تویوتا پرادو,تویوتا لندکروزر,تویوتا هایلوکس,لکسوس,بنز,بی‌ام‌و,آئودی,فولکس‌واگن,میتسوبیشی,هوندا,مزدا,ولوو',
-'قدیمی و کار':'پیکان,پیکان وانت,مزدا ۱۶۰۰,کامیونت,مینی‌بوس'};
+'خودروهای ایرانی':'پژو ۴۰۵,پژو پارس,پژو ۲۰۶,پژو ۲۰۶ SD,پژو ۲۰۷,پژو ۲۰۰۸,پژو RD / روآ,سمند,سورن,دنا,دنا پلاس,رانا,رانا پلاس,تارا,ری‌را,آریسان,هایما S5,هایما S7,هایما ۸S,هایما ۷X,پراید صبا,پراید ۱۳۱,پراید ۱۳۲,پراید ۱۴۱,پراید ۱۱۱,پراید ۱۵۱ وانت,تیبا,تیبا ۲,ساینا,کوییک,شاهین,سهند,اطلس,آریا,زامیاد,پادرا,کارون,پیکان,پیکان وانت',
+'خودروهای خارجی و مونتاژی':'سیتروئن زانتیا,چانگان CS35,رنو تندر ۹۰,رنو ساندرو,رنو استپ‌وی,رنو مگان,رنو داستر,رنو کپچر,رنو کولئوس,رنو تلیسمان,رنو سیمبل,نیسان ماکسیما,نیسان تینا,نیسان قشقایی,نیسان جوک,نیسان ایکس‌تریل,نیسان وانت,برلیانس H220,برلیانس H320,برلیانس H330,ام‌وی‌ام ۱۱۰,ام‌وی‌ام ۳۱۵,ام‌وی‌ام ۵۳۰,ام‌وی‌ام ۵۵۰,ام‌وی‌ام X22,ام‌وی‌ام X33,ام‌وی‌ام X55,چری آریزو ۵,چری آریزو ۶,چری آریزو ۸,چری تیگو ۵,چری تیگو ۷,چری تیگو ۸,فونیکس FX,اکستریم LX,اکستریم TXL,اکستریم VX,جک J4,جک J5,جک S3,جک S5,جک T8,کی‌ام‌سی J7,کی‌ام‌سی K7,کی‌ام‌سی T8,کی‌ام‌سی T9,کی‌ام‌سی X5,کی‌ام‌سی ایگل,بسترن B30,دیگنیتی,فیدلیتی,ریسپکت,کاپرا,مزدا ۳,مزدا وانت,لاماری ایما,دانگ‌فنگ H30 کراس,لیفان ۵۲۰,لیفان ۶۲۰,لیفان X50,لیفان X60,لیفان ۸۲۰,سوبا M4,جیلی GC6,بایک X25,هاوال H2,هاوال H6,سوزوکی ویتارا,کیا ریو,کیا سراتو,کیا اپتیما,کیا اسپورتیج,کیا سورنتو,کیا پیکانتو,هیوندای i10,هیوندای i20,هیوندای اکسنت,هیوندای ورنا,هیوندای آوانته,هیوندای النترا,هیوندای سوناتا,هیوندای آزرا,هیوندای توسان,هیوندای سانتافه,تویوتا کرولا,تویوتا کمری,تویوتا یاریس,تویوتا راوفور,تویوتا پرادو,تویوتا لندکروزر,تویوتا هایلوکس,لکسوس,بنز,بی‌ام‌و,آئودی,فولکس‌واگن,میتسوبیشی,هوندا,مزدا,ولوو,مزدا ۱۶۰۰,کامیونت,مینی‌بوس'};
 $('ms').innerHTML='<option value="">انتخاب کنید</option>'+Object.entries(CARS).map(([g,l])=>`<optgroup label="${g}">${l.split(',').map(n=>`<option>${n}</option>`).join('')}</optgroup>`).join('')+'<option value="other">سایر (خودم می‌نویسم)</option>';
 function fillModel(){const v=$('model').value,known=[...$('ms').options].some(o=>o.value===v&&v!=='other');$('ms').value=known?v:v?'other':'';$('mo').value=known?'':v;$('mo').hidden=$('ms').value!=='other'}
 $('ms').onchange=()=>{const o=$('ms').value==='other';$('mo').hidden=!o;$('model').value=o?$('mo').value:$('ms').value};
@@ -286,15 +290,6 @@ $('plateBox').oninput=$('plateBox').onchange=()=>{
 const plateHTML=v=>{const m=parsePlate(v||'');return m?`<span class="mini"><span>${faD(m[1])}</span><span>${m[2]}</span><span>${faD(m[3])}</span><i>${faD(m[4])}</i></span>`:esc(v||'—')};
 $('choices').innerHTML=S.map((s,i)=>`<label><input type="checkbox" value="${i}">${s}</label>`).join('');
 const box=i=>$('choices').querySelector(`input[type="checkbox"][value="${i}"]`);
-function toggle(i,on,d){
-  const el=$('sf'+i);
-  if(!on){el?.remove();return}
-  if(el)return;
-  const opts=(d?.date?`<option value="${esc(d.date)}">${jd(d.date)} (ثبت‌شده)</option>`:'')+`<option value="" ${d&&!d.date?'selected':''}>بدون تاریخ</option>`+[1,2,3,4,6,12].map(m=>`<option value="m${m}" ${!d&&m===3?'selected':''}>${fa(m)} ماه دیگر</option>`).join('');
-  box(i).parentElement.insertAdjacentHTML('afterend',`<fieldset id="sf${i}"><legend>${S[i]}</legend><div class="two"><label>کیلومتر بعدی<input id="k${i}" inputmode="numeric" value="${esc(d?.km)}"></label><label>موعد بعدی<select id="t${i}">${opts}</select></label></div><div class="quick">${[5000,7000,10000].map(n=>`<button type="button" data-act="add" data-i="${i}" data-n="${n}">+${fa(n)} کیلومتر</button>`).join('')}</div></fieldset>`);
-}
-$('choices').onchange=e=>e.target.type==='checkbox'&&toggle(+e.target.value,e.target.checked);
-
 const OIL={brand:'بهران,ایرانول,سپاهان (اسپیدی),نفت پارس,پترونول,کاسترول,موبیل,شل,توتال,الف (Elf),لیکومولی,موتول,والوالین,زیک (ZIC),کیکس (Kixx),هیوندای (Xteer),موتورکرفت,آمزویل,راونول,عظیم (ADNOC)',
   otype:'0W-20,5W-20,5W-30,5W-40,10W-30,10W-40,15W-40,20W-50,روغن گیربکس دستی,روغن گیربکس اتوماتیک (ATF),روغن CVT'};
 function fillOil(id,v){
@@ -307,21 +302,23 @@ function fillOil(id,v){
 function money(id){
   const el=$(id),n=num(el.value),after=num(el.value.slice(el.selectionStart??el.value.length)).length;
   el.value=n?fa(n):'';
-  $(id+'T').textContent=n?'= '+fa(Math.round(n/10))+' تومان':'';
+  if($(id+'T'))$(id+'T').textContent=n?'= '+fa(Math.round(n/10))+' تومان':'';
   if(document.activeElement===el){let p=el.value.length,k=0;while(p>0&&k<after){if(num(el.value[--p]))k++}el.setSelectionRange(p,p)}
 }
-['price','debt'].forEach(id=>$(id).oninput=()=>money(id));
+['price','debt','km','nextKm'].forEach(id=>$(id).oninput=()=>money(id));
 function openForm(m,c){
   mode=m;editId=c?.id||'';
-  $('carForm').reset();$('choices').querySelectorAll('fieldset').forEach(f=>f.remove());
+  $('carForm').reset();$('nextDate').querySelector('[value=keep]')?.remove();
   ['name','phone','model','plate'].forEach(f=>$(f).value=c?.[f]||'');
   fillPlate();fillModel();
   const h=m==='edit'?c.history?.at(-1):null;
   fillOil('brand',c?.oil?.brand);fillOil('otype',c?.oil?.type);$('price').value=h?.price?h.price*10:'';
   $('debt').value=h?.debt?h.debt*10:'';money('price');money('debt');$('used').value=h?.qty??1;
-  $('km').value=m==='edit'?c.km:'';
+  $('km').value=m==='edit'&&c.km?fa(c.km):'';
+  const nk=m==='edit'?Object.values(c.services||{}).find(d=>d.km)?.km:'';$('nextKm').value=nk?fa(nk):'';
   $('formTitle').textContent=m==='new'?'ثبت مشتری و خودرو':(m==='visit'?'مراجعه جدید: ':'ویرایش پرونده: ')+c.name;
-  if(m==='edit')Object.entries(c.services||{}).forEach(([i,d])=>{if(box(i)){box(i).checked=true;toggle(+i,true,d)}});
+  if(m==='edit')Object.entries(c.services||{}).forEach(([i,d])=>{if(box(i))box(i).checked=true});
+  if(m==='edit'){$('nextDate').insertAdjacentHTML('afterbegin','<option value="keep">بدون تغییر (تاریخ ثبت‌شده)</option>');$('nextDate').value='keep'}
   tab('form');scrollTo(0,0);
 }
 
@@ -333,7 +330,10 @@ $('carForm').onsubmit=e=>{
   if($('plate').value==='?')return toast('پلاک را کامل وارد کنید: دو رقم، حرف، سه رقم و کد ایران.');
   if(!sel.length)return toast('حداقل یک خدمت را انتخاب کنید.');
   const old=cars.find(c=>c.id===editId),items={};
-  sel.forEach(i=>{const t=$('t'+i).value;items[i]={km:num($('k'+i).value),date:t[0]==='m'?later(+t.slice(1)):t}});
+  const pick=$('nextDate').value,kept=Object.values(old?.services||{}).find(d=>d.date)?.date;
+  const inDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+  const newDate=pick[0]==='d'?inDays(+pick.slice(1)):pick[0]==='m'?later(+pick.slice(1)):'';
+  sel.forEach(i=>{items[i]={km:num($('nextKm').value),date:pick==='keep'?(old?.services?.[i]?.date??kept??later(3)):newDate}});
   const history=[...(old?.history||[])];
   const oil={brand:$('brand').value.trim(),type:$('otype').value.trim()},price=Math.round(num($('price').value)/10)||0;
   const owe=Math.round(num($('debt').value)/10)||0,qty=parseFloat(en($('used').value).replace('٫','.'))||0;
@@ -479,10 +479,32 @@ $('debtList').onclick=async e=>{
   }catch(x){toast(errText(x)||'ارسال نشد. تابع notify-sms را بررسی کنید.')}
   b.disabled=false;
 };
+function renderDash(){
+  const p=people(),month=d=>new Date(d+'T12:00:00').toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'numeric'});
+  const today=iso(new Date()),now=month(today),hist=p.flatMap(c=>c.history||[]);
+  const who=c=>num(c.phone)||c.name,firstDay=new Map();
+  p.forEach(c=>{const d=c.history?.[0]?.date||iso(new Date(+c.id||Date.now()));if(!firstDay.has(who(c))||d<firstDay.get(who(c)))firstDay.set(who(c),d)});
+  const appts=p.filter(c=>Object.values(c.services||{}).some(d=>d.date===today));
+  const need=p.filter(c=>first(c)<=0).sort((a,b)=>first(a)-first(b));
+  const done=list=>list.reduce((t,h)=>t+(h.services||[]).length,0);
+  const thisMonth=hist.filter(h=>month(h.date)===now);
+  const stat=(t,v,sub='')=>`<div class="stat">${t}<b>${fa(v)}</b>${sub}</div>`;
+  const rows=list=>list.map(c=>`<div class="line"><b>${esc(c.name)}</b><div class="muted">${esc(c.model)}</div>${num(c.phone)?`<div class="actions"><a class="btn" href="tel:${num(c.phone)}">تماس</a></div>`:''}</div>`).join('')||'<div class="muted">موردی نیست.</div>';
+  $('dashBody').innerHTML=`<div class="dash">${stat('کل مشتریان',firstDay.size)}${stat('مشتریان جدید این ماه',[...firstDay.values()].filter(d=>month(d)===now).length)}${stat('تعداد خودروها',p.length)}${stat('نوبت‌های امروز',appts.length)}${stat('سرویس‌های انجام‌شده',done(hist),`این ماه: ${fa(done(thisMonth))}`)}${stat('نوبت‌های لغوشده',p.reduce((t,c)=>t+(c.cancels?.length||0),0))}${stat('درآمد این ماه (تومان)',thisMonth.reduce((t,h)=>t+(h.price||0),0))}${stat('نیازمند سرویس مجدد',need.length)}</div>
+  <div class="card"><h2>نوبت‌های امروز</h2>${rows(appts)}</div><div class="card"><h2>مشتریان نیازمند سرویس مجدد</h2>${rows(need)}</div>`;
+}
+// لغو نوبت: تاریخ موعدهای نزدیک پاک می‌شود تا پیامکی نرود
+function cancelVisit(c){
+  if(!confirm('نوبت «'+c.name+'» لغو شود؟ دیگر برایش یادآوری ارسال نمی‌شود.'))return;
+  const due=dueDate(c);
+  c.services=Object.fromEntries(Object.entries(c.services||{}).map(([i,d])=>[i,days(d.date)<=14?{...d,date:''}:d]));
+  c.cancels=[...(c.cancels||[]),{date:iso(new Date()),due}];c.updated=new Date().toISOString();
+  save();toast('نوبت لغو شد.');
+}
 function render(){
-  if(!session){$('cars').innerHTML=$('dueList').innerHTML=$('trash').innerHTML=$('stockList').innerHTML=$('debtList').innerHTML='';['cCars','cLate','cSoon'].forEach(x=>$(x).textContent=fa(0));return}
+  if(!session){$('cars').innerHTML=$('dueList').innerHTML=$('trash').innerHTML=$('stockList').innerHTML=$('debtList').innerHTML=$('dashBody').innerHTML='';['cCars','cLate','cSoon'].forEach(x=>$(x).textContent=fa(0));return}
   const q=norm($('search').value.trim());
-  renderShop();fillItems();renderExtra();
+  renderShop();fillItems();renderExtra();renderDash();
   $('cCars').textContent=fa(people().length);
   $('cLate').textContent=fa(cars.filter(c=>first(c)<0).length);
   $('cSoon').textContent=fa(cars.filter(c=>first(c)>=0&&first(c)<=14).length);
@@ -493,7 +515,7 @@ function render(){
     <div class="actions">${['visit:مراجعه جدید','receipt:رسید و تشکر','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}</div></details></article>`).join('')
     ||'<div class="card muted">خودرویی پیدا نشد. از «ثبت سرویس» اولین مشتری را ثبت کنید.</div>';
   const month=d=>new Date(d+'T12:00:00').toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'numeric'});
-  const today=iso(new Date()),all=[...people(),...trash().map(t=>t.c)].flatMap(c=>c.history||[]).filter(h=>h.price);
+  const today=iso(new Date()),all=people().flatMap(c=>c.history||[]).filter(h=>h.price);
   const sum=f=>fa(all.filter(f).reduce((t,h)=>t+h.price,0));
   $('cDay').textContent=sum(h=>h.date===today);$('cMonth').textContent=sum(h=>month(h.date)===month(today));
   const list=people().sort((a,b)=>first(a)-first(b)||0).filter(c=>showAll||first(c)<=14);
@@ -503,7 +525,7 @@ function render(){
     <p class="muted">پیامک موعد هر روز ساعت ۱۰ صبح خودکار ارسال می‌شود.</p></div>`+
     (list.map(c=>{
     const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
-    return `<article class="card">${head(c)}${smsNote(c)}${serviceLines(c)}<div class="actions">${contact(c,names)}</div></article>`}).join('')
+    return `<article class="card">${head(c)}${smsNote(c)}${serviceLines(c)}<div class="actions">${contact(c,names)}${first(c)<=14?`<button type="button" class="danger" data-act="cancel" data-id="${esc(c.id)}">لغو نوبت</button>`:''}</div></article>`}).join('')
     ||'<div class="card muted">فعلاً موعد نزدیک یا گذشته‌ای نیست.</div>');
   const b=store.get('senatorBackup');
   $('backupInfo').textContent=b?'آخرین پشتیبان: '+jd(b):'هنوز پشتیبان نگرفته‌اید.';
@@ -512,10 +534,11 @@ function render(){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){tab(t.dataset.tab);return}
   const b=e.target.closest('[data-act]');if(!b)return;
-  if(b.dataset.act==='add'){const k=num($('km').value);if(!k)return toast('اول کیلومتر فعلی را وارد کنید.');$('k'+b.dataset.i).value=+k + +b.dataset.n;return}
+  if(b.dataset.act==='add'){const k=num($('km').value);if(!k)return toast('اول کیلومتر فعلی را وارد کنید.');$('nextKm').value=fa(+k + +b.dataset.n);return}
   const c=cars.find(x=>String(x.id)===b.dataset.id);if(!c)return;
   if(b.dataset.act==='receipt'){showSheet(c);return}
   if(b.dataset.act==='sms'){sendSms(c,b);return}
+  if(b.dataset.act==='cancel'){cancelVisit(c);return}
   if(b.dataset.act==='del'){if(confirm('پرونده «'+c.name+'» حذف شود؟')){cars=cars.filter(x=>x!==c);putTrash([{c,at:iso(new Date())},...trash()]);save();openForm('new');tab('list')}}
   else openForm(b.dataset.act,c);
 });
