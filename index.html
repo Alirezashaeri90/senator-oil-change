@@ -8,41 +8,77 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🛢️</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
 <style>
-:root{color-scheme:light;--head:#102b46;--bg:#eef2f6;--card:#fff;--line:#d5dee8;--text:#182433;--muted:#5a6a7d;--oil:#f2a900;--blue:#155f9c;--red:#b42318;--green:#13753f}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--head:#0b1d31;--bg:#101821;--card:#19232f;--line:#304052;--text:#e8eef5;--muted:#9fb0c3;--blue:#72b9f2;--red:#ff8f83;--green:#63d597}}
+:root{color-scheme:light;--bg:#f1f4f9;--card:#fff;--line:#dfe6ef;--text:#15202e;--muted:#5d6b7e;--oil:#ffb000;--oil2:#ff7a00;--blue:#1667a8;--red:#c22a1e;--green:#12804a;--shade:0 8px 22px #17325414}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c131c;--card:#151f2b;--line:#2a3a4d;--text:#eaf0f7;--muted:#9db0c6;--blue:#72b9f2;--red:#ff8f83;--green:#63d597;--shade:0 8px 22px #0006}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.8 Vazirmatn,Tahoma,sans-serif}
-header{background:var(--head);color:#fff;border-bottom:5px solid var(--oil);padding:18px 14px}
-.wrap{max-width:760px;margin:auto;padding:0 12px}
-h1{font-size:21px;font-weight:900;margin:0}header p{margin:2px 0 0;color:#cfe0f1;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
-.stat{padding:10px;font-size:12px}.stat b{display:block;font-size:24px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
-.card{padding:14px;margin-bottom:10px}h2{font-size:17px;margin:0 0 8px}
-label{display:block;font-weight:700;font-size:13px;margin-top:8px}
-input,select{display:block;width:100%;padding:10px;margin-top:3px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:16px Vazirmatn,Tahoma,sans-serif}
-button,.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card);color:var(--text);font:700 13px Vazirmatn,Tahoma,sans-serif;text-decoration:none;cursor:pointer;display:inline-block}
-.primary,nav .on{background:var(--oil);border-color:var(--oil);color:#1d1600}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.9 Vazirmatn,Tahoma,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+header{position:relative;overflow:hidden;color:#fff;padding:28px 4px 58px;background:radial-gradient(circle at 12% 20%,#ff7a0066,transparent 45%),linear-gradient(135deg,#0a1b30,#163f66);border-radius:0 0 30px 30px}
+header::after{content:"";position:absolute;inset:auto 0 0;height:7px;background:repeating-linear-gradient(-45deg,var(--oil) 0 14px,#0a1b30 14px 28px)}
+.hero{display:flex;align-items:center;gap:14px}
+.logo{width:62px;height:62px;flex:none;display:grid;place-items:center;font-size:32px;border-radius:20px;background:linear-gradient(145deg,var(--oil),var(--oil2));box-shadow:0 10px 24px #ff7a0066;animation:float 3s ease-in-out infinite}
+h1{font-size:23px;font-weight:900;margin:0}header p{margin:2px 0 0;color:#cfe2f5;font-size:13px}
+@keyframes float{50%{transform:translateY(-6px) rotate(-5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:-32px 0 10px;position:relative}
+.stat{background:var(--card);color:var(--text);border-radius:18px;padding:12px 6px;text-align:center;font-size:12px;box-shadow:var(--shade);border-bottom:4px solid var(--blue)}
+.stat b{display:block;font-size:28px;font-weight:900;line-height:1.4}
+.stat.late{border-color:var(--red);color:var(--red)}.stat.soon{border-color:var(--oil)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:sticky;top:6px;z-index:3;background:var(--card);padding:5px;border-radius:18px;box-shadow:var(--shade);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--shade);animation:rise .35s ease both}
+h2{font-size:17px;font-weight:900;margin:0 0 8px}
+label{display:block;font-weight:700;font-size:13px;margin-top:10px}
+input,select{display:block;width:100%;padding:12px;margin-top:4px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);font:16px Vazirmatn,Tahoma,sans-serif;outline:0}
+input:focus,select:focus{border-color:var(--oil);box-shadow:0 0 0 4px #ffb00033}
+button,.btn{border:1px solid var(--line);border-radius:13px;padding:10px 15px;background:var(--card);color:var(--text);font:700 13px Vazirmatn,Tahoma,sans-serif;text-decoration:none;text-align:center;cursor:pointer;display:inline-block;transition:transform .12s}
+button:active,.btn:active{transform:scale(.95)}
+nav button{border:0}
+.primary,nav .on{background:linear-gradient(135deg,var(--oil),var(--oil2));border-color:transparent;color:#231300;box-shadow:0 6px 16px #ff7a0044}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .primary{flex:1}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}
-#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-#choices label{border:1px solid var(--line);border-radius:9px;padding:8px;margin:0;font-weight:400}
-#choices input{display:inline;width:auto;margin:0 0 0 6px;accent-color:var(--oil)}
-fieldset{border:1px dashed var(--oil);border-radius:10px;margin:10px 0 0}legend{font-weight:700}
-.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#choices label{border:1.5px solid var(--line);border-radius:13px;padding:9px;margin:0;font-weight:400;cursor:pointer}
+#choices label:has(:checked){border-color:var(--oil);background:#ffb00022;font-weight:700}
+#choices input{display:inline;width:auto;margin:0 0 0 6px;accent-color:var(--oil2)}
+fieldset{border:1.5px dashed var(--oil);border-radius:15px;margin:12px 0 0;min-width:0}legend{font-weight:700}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .muted{color:var(--muted);font-size:12px}
-.line{border-top:1px solid var(--line);padding:6px 0;margin-top:6px}
-.pill{font-size:11px;font-weight:700;border:1px solid;border-radius:20px;padding:0 8px;white-space:nowrap}
-.late{color:var(--red)}.soon{color:#a66f00}.ok{color:var(--green)}
-.danger{color:var(--red)}
-#toast{position:fixed;bottom:16px;right:16px;left:16px;max-width:420px;margin:auto;background:#102b46;color:#fff;border-radius:10px;padding:12px;text-align:center;z-index:5}
+.line{border-top:1px solid var(--line);padding:7px 0;margin-top:7px}
+.pill{font-size:11px;font-weight:700;border-radius:20px;padding:1px 10px;white-space:nowrap;background:color-mix(in srgb,currentColor 13%,transparent)}
+.late{color:var(--red)}.soon{color:#b97400}.ok{color:var(--green)}.danger{color:var(--red)}
+#toast{position:fixed;bottom:18px;right:16px;left:16px;max-width:420px;margin:auto;background:#0a1b30;color:#fff;border-right:5px solid var(--oil);border-radius:14px;padding:13px;text-align:center;z-index:5;animation:rise .25s}
 footer{padding:12px 0 70px;text-align:center}
 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background-image:radial-gradient(#8a9bb01f 1px,transparent 1px);background-size:18px 18px}
+header{background:radial-gradient(circle at 10% 0,#ffb00055,transparent 45%),linear-gradient(160deg,#26282d,#0d0e11);border-radius:0;padding-top:0}
+header::before{content:"";display:block;height:9px;margin:0 -4px 22px;background:linear-gradient(90deg,#d71920 0 33%,var(--oil) 0 66%,#1667a8 0)}
+header::after{background:repeating-linear-gradient(-45deg,var(--oil) 0 14px,#111 14px 28px);height:10px}
+h1{font-size:25px}header p{color:#ffd36a}
+.logo{border-radius:50%;border:4px solid #fff;width:70px;height:70px}
+.services{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:12px}
+.services span{border:1px solid #ffffff33;border-radius:20px;padding:2px 11px;background:#ffffff12}
+.card{border-radius:14px}#form h2,.card>b{border-right:5px solid var(--oil);padding-right:9px}
+.plate{direction:ltr;display:flex;align-items:stretch;border:2.5px solid #111;border-radius:9px;overflow:hidden;background:#fff;color:#111;margin-top:4px}
+.plate .ir{background:#1546a0;color:#fff;font:700 10px/1.4 sans-serif;display:flex;flex-direction:column;justify-content:flex-end;padding:5px}
+.plate input,.plate select{margin:0;border:0;border-radius:0;background:#fff;color:#111;text-align:center;text-align-last:center;font-weight:900;font-size:20px;min-width:0;padding:8px 1px}
+.plate .a{flex:2}.plate select{flex:2;background:#fff3cc}.plate .b{flex:3}
+.plate .city{flex:2;min-width:0;border-left:2.5px solid #111;text-align:center;font-weight:700;font-size:11px;line-height:1.3;padding-top:3px}
+.plate .city input{width:100%;padding:0;font-size:18px}
+.mini{display:inline-flex;direction:ltr;gap:9px;background:#fff;color:#111;border:2px solid #111;border-left:11px solid #1546a0;border-radius:6px;padding:0 9px;font-weight:900;margin:5px 0}
+.mini i{font-style:normal;border-left:2px solid #111;padding-left:8px}
+.cust{padding:0;margin-bottom:8px}
+.cust>details{padding:0 14px}
+.cust>details>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;font-weight:900;font-size:15px;cursor:pointer;list-style:none}
+.cust>details>summary::-webkit-details-marker{display:none}
+.cust>details>summary::after{content:"▾";color:var(--muted);transition:transform .15s}
+.cust>details[open]>summary::after{transform:rotate(180deg)}
+.cust>details[open]{padding-bottom:14px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>🛢️ تعویض روغنی سناتور</h1><p>ثبت مشتری، خدمات و یادآوری سرویس بعدی</p></div></header>
+<header><div class="wrap hero"><div class="logo">🛢️</div><div><h1>تعویض روغنی سناتور</h1><p>مراقب قلب خودروی شما 🚗✨</p></div></div><div class="wrap services"><span>🛢️ روغن موتور</span><span>⚙️ گیربکس</span><span>🌬️ فیلتر</span><span>❄️ ضدیخ</span></div></header>
 <main class="wrap">
 <section id="cloud" class="card" style="margin-top:12px" hidden>
 <form id="loginForm">
@@ -72,7 +108,12 @@ footer{padding:12px 0 70px;text-align:center}
 <label>نام مشتری<input id="name" placeholder="مثلاً علی رضایی"></label>
 <label>شماره موبایل<input id="phone" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹"></label>
 <label>مدل خودرو<input id="model" placeholder="مثلاً پژو ۲۰۶"></label>
-<label>پلاک<input id="plate" placeholder="۱۲ ب ۳۴۵ - ایران ۱۱"></label>
+<div style="margin-top:10px"><b>پلاک خودرو</b><input id="plate" type="hidden">
+<div class="plate" id="plateBox"><span class="ir">🇮🇷<span>I.R.<br>IRAN</span></span>
+<input class="a" id="p1" inputmode="numeric" maxlength="2" placeholder="۳۶" aria-label="دو رقم اول">
+<select id="pl" aria-label="حرف پلاک"></select>
+<input class="b" id="p2" inputmode="numeric" maxlength="3" placeholder="۳۴۵" aria-label="سه رقم">
+<div class="city">ایران<input id="p3" inputmode="numeric" maxlength="2" placeholder="۱۱" aria-label="کد ایران"></div></div></div>
 <label>کیلومتر فعلی<input id="km" inputmode="numeric" placeholder="مثلاً ۸۵۰۰۰"></label>
 </div>
 <p><b>خدمات انجام‌شده</b></p>
@@ -130,6 +171,16 @@ function track(){const before=new Map((read(KEY,[])||[]).map(c=>[String(c.id),JS
 function save(){track();const ok=store.set(KEY,JSON.stringify(cars));if(!ok)toast('ذخیره نشد! مرورگر اجازه ذخیره نمی‌دهد (حالت ناشناس را ببندید).');render();sync();return ok}
 function tab(t){['form','list','due'].forEach(x=>{$(x).hidden=x!==t;document.querySelector(`[data-tab="${x}"]`).classList.toggle('on',x===t)})}
 
+const LETTERS=['الف','ب','پ','ت','ث','ج','د','ز','ژ','س','ش','ص','ط','ع','ف','ق','ک','گ','ل','م','ن','و','ه','ی'];
+$('pl').innerHTML='<option value="">حرف</option>'+LETTERS.map(l=>`<option>${l}</option>`).join('');
+const faD=s=>num(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const parsePlate=v=>en(v).match(/^\s*(\d{2})\s*(الف|[\u0621-\u06cc])ـ?\s*(\d{3})\D+(\d{2})\s*$/);
+function fillPlate(){const m=parsePlate($('plate').value);['p1','pl','p2','p3'].forEach((id,i)=>$(id).value=m?(i===1?m[2]:faD(m[i+1])):'')}
+$('plateBox').oninput=$('plateBox').onchange=()=>{
+  const [a,l,b,c]=['p1','pl','p2','p3'].map(id=>$(id).value);
+  $('plate').value=!(a||l||b||c)?'':num(a).length===2&&l&&num(b).length===3&&num(c).length===2?`${faD(a)} ${l} ${faD(b)} - ایران ${faD(c)}`:'?';
+};
+const plateHTML=v=>{const m=parsePlate(v||'');return m?`<span class="mini"><span>${faD(m[1])}</span><span>${m[2]}</span><span>${faD(m[3])}</span><i>${faD(m[4])}</i></span>`:esc(v||'—')};
 $('choices').innerHTML=S.map((s,i)=>`<label><input type="checkbox" value="${i}">${s}</label>`).join('');
 const box=i=>$('choices').querySelector(`input[value="${i}"]`);
 function toggle(i,on,d){
@@ -145,6 +196,7 @@ function openForm(m,c){
   mode=m;editId=c?.id||'';
   $('carForm').reset();$('details').innerHTML='';
   ['name','phone','model','plate'].forEach(f=>$(f).value=c?.[f]||'');
+  fillPlate();
   $('km').value=m==='edit'?c.km:'';
   $('formTitle').textContent=m==='new'?'ثبت مشتری و خودرو':(m==='visit'?'مراجعه جدید: ':'ویرایش پرونده: ')+c.name;
   if(m==='edit')Object.entries(c.services||{}).forEach(([i,d])=>{if(box(i)){box(i).checked=true;toggle(+i,true,d)}});
@@ -156,6 +208,7 @@ $('carForm').onsubmit=e=>{
   const name=$('name').value.trim(),model=$('model').value.trim(),km=num($('km').value);
   const sel=[...document.querySelectorAll('#choices input:checked')].map(x=>+x.value);
   if(!name||!model||!km)return toast('نام، مدل خودرو و کیلومتر فعلی را وارد کنید.');
+  if($('plate').value==='?')return toast('پلاک را کامل وارد کنید: دو رقم، حرف، سه رقم و کد ایران.');
   if(!sel.length)return toast('حداقل یک خدمت را انتخاب کنید.');
   const old=cars.find(c=>c.id===editId),items={};
   sel.forEach(i=>{const t=$('t'+i).value;items[i]={km:num($('k'+i).value),date:t[0]==='m'?later(+t.slice(1)):t}});
@@ -174,13 +227,17 @@ function contact(c,list){
 🛢️ خدمات: ${list}
 ✨ با سرویس به‌موقع، موتور خودرویتان سالم‌تر و پرقدرت‌تر می‌ماند 🔧
 
-📞 برای رزرو نوبت تماس بگیرید 📅
+📞 برای رزرو نوبت با شماره 09369690633 تماس بگیرید 📅
 🌹 تعویض روغنی سناتور`;
   return `<a class="btn" href="tel:${p}">تماس</a><a class="btn primary" href="sms:${p}?&body=${encodeURIComponent(msg)}">پیامک یادآوری</a>`;
 }
 const serviceLines=c=>Object.entries(c.services||{}).map(([i,d])=>`<div class="line"><b>${S[i]}</b> ${pill(d.date)}<div class="muted">کیلومتر بعدی: ${d.km?fa(d.km):'—'}، تاریخ: ${jd(d.date)}</div></div>`).join('');
-const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، پلاک: ${esc(c.plate||'—')}، ${fa(c.km)} کیلومتر</div>`;
+const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>`;
 const first=c=>Math.min(Infinity,...Object.values(c.services||{}).map(d=>days(d.date)));
+
+// پرونده‌های باز، تا بعد از همگام‌سازی بسته نشوند
+const opened=new Set();
+$('cars').addEventListener('toggle',e=>{const id=e.target.dataset.cust;if(id!==undefined)e.target.open?opened.add(id):opened.delete(id)},true);
 
 function render(){
   const q=norm($('search').value.trim());
@@ -188,9 +245,10 @@ function render(){
   $('cLate').textContent=fa(cars.filter(c=>first(c)<0).length);
   $('cSoon').textContent=fa(cars.filter(c=>first(c)>=0&&first(c)<=14).length);
   const found=cars.filter(c=>norm([c.name,c.phone,c.model,c.plate].join(' ')).includes(q));
-  $('cars').innerHTML=found.map(c=>`<article class="card">${head(c)}${serviceLines(c)}
+  $('cars').innerHTML=found.map(c=>`<article class="card cust"><details data-cust="${esc(c.id)}" ${opened.has(String(c.id))?'open':''}><summary>${esc(c.name)}</summary>
+    <div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>${serviceLines(c)}
     <details class="line"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}</div>`).join('')}</details>
-    <div class="actions">${['visit:مراجعه جدید','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}</div></article>`).join('')
+    <div class="actions">${['visit:مراجعه جدید','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}</div></details></article>`).join('')
     ||'<div class="card muted">خودرویی پیدا نشد. از «ثبت سرویس» اولین مشتری را ثبت کنید.</div>';
   $('due').innerHTML=[...cars].sort((a,b)=>first(a)-first(b)||0).map(c=>{
     const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
