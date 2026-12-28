@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>مدیریت تعویض روغنی سناتور</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🛢️</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--head:#102b46;--bg:#eef2f6;--card:#fff;--line:#d5dee8;--text:#182433;--muted:#5a6a7d;--oil:#f2a900;--blue:#155f9c;--red:#b42318;--green:#13753f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--head:#0b1d31;--bg:#101821;--card:#19232f;--line:#304052;--text:#e8eef5;--muted:#9fb0c3;--blue:#72b9f2;--red:#ff8f83;--green:#63d597}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.8 Vazirmatn,Tahoma,sans-serif}
+header{background:var(--head);color:#fff;border-bottom:5px solid var(--oil);padding:18px 14px}
+.wrap{max-width:760px;margin:auto;padding:0 12px}
+h1{font-size:21px;font-weight:900;margin:0}header p{margin:2px 0 0;color:#cfe0f1;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stat{padding:10px;font-size:12px}.stat b{display:block;font-size:24px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.card{padding:14px;margin-bottom:10px}h2{font-size:17px;margin:0 0 8px}
+label{display:block;font-weight:700;font-size:13px;margin-top:8px}
+input,select{display:block;width:100%;padding:10px;margin-top:3px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font:16px Vazirmatn,Tahoma,sans-serif}
+button,.btn{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--card);color:var(--text);font:700 13px Vazirmatn,Tahoma,sans-serif;text-decoration:none;cursor:pointer;display:inline-block}
+.primary,nav .on{background:var(--oil);border-color:var(--oil);color:#1d1600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 10px}
+#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#choices label{border:1px solid var(--line);border-radius:9px;padding:8px;margin:0;font-weight:400}
+#choices input{display:inline;width:auto;margin:0 0 0 6px;accent-color:var(--oil)}
+fieldset{border:1px dashed var(--oil);border-radius:10px;margin:10px 0 0}legend{font-weight:700}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.muted{color:var(--muted);font-size:12px}
+.line{border-top:1px solid var(--line);padding:6px 0;margin-top:6px}
+.pill{font-size:11px;font-weight:700;border:1px solid;border-radius:20px;padding:0 8px;white-space:nowrap}
+.late{color:var(--red)}.soon{color:#a66f00}.ok{color:var(--green)}
+.danger{color:var(--red)}
+#toast{position:fixed;bottom:16px;right:16px;left:16px;max-width:420px;margin:auto;background:#102b46;color:#fff;border-radius:10px;padding:12px;text-align:center;z-index:5}
+footer{padding:12px 0 70px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🛢️ تعویض روغنی سناتور</h1><p>ثبت مشتری، خدمات و یادآوری سرویس بعدی</p></div></header>
+<main class="wrap">
+<div class="stats">
+<div class="stat">خودروها<b id="cCars">۰</b></div>
+<div class="stat late">موعد گذشته<b id="cLate">۰</b></div>
+<div class="stat soon">تا ۱۴ روز دیگر<b id="cSoon">۰</b></div>
+</div>
+<nav>
+<button data-tab="form">ثبت سرویس</button>
+<button data-tab="list">مشتریان</button>
+<button data-tab="due">یادآوری‌ها</button>
+</nav>
+
+<section id="form" class="card">
+<h2 id="formTitle"></h2>
+<form id="carForm" novalidate>
+<div class="two">
+<label>نام مشتری<input id="name" placeholder="مثلاً علی رضایی"></label>
+<label>شماره موبایل<input id="phone" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹"></label>
+<label>مدل خودرو<input id="model" placeholder="مثلاً پژو ۲۰۶"></label>
+<label>پلاک<input id="plate" placeholder="۱۲ ب ۳۴۵ - ایران ۱۱"></label>
+<label>کیلومتر فعلی<input id="km" inputmode="numeric" placeholder="مثلاً ۸۵۰۰۰"></label>
+</div>
+<p><b>خدمات انجام‌شده</b></p>
+<div id="choices"></div>
+<div id="details"></div>
+<div class="actions"><button class="primary">ذخیره</button><button type="button" id="resetBtn">پاک کردن فرم</button></div>
+</form>
+</section>
+
+<section id="list">
+<input id="search" placeholder="جست‌وجو: نام، موبایل، خودرو یا پلاک" style="margin-bottom:10px">
+<div id="cars"></div>
+</section>
+
+<section id="due"></section>
+
+<footer>
+<div class="actions" style="justify-content:center"><button id="exportBtn">خروجی پشتیبان</button><button id="importBtn">بازیابی پشتیبان</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<p class="muted" id="backupInfo"></p>
+<p class="muted">اطلاعات فقط روی همین گوشی و همین مرورگر ذخیره می‌شود.</p>
+</footer>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const S=['تعویض روغن موتور','فیلتر روغن','فیلتر هوا','فیلتر کابین','فیلتر بنزین','روغن گیربکس','ضدیخ / آب رادیاتور','سایر خدمات'];
+const $=id=>document.getElementById(id);
+const KEY='senatorCars';
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
+let cars=[];try{cars=JSON.parse(store.get(KEY))||[]}catch{}
+let mode='new',editId='',timer;
+
+const en=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const num=s=>en(s).replace(/\D/g,'');
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const jd=s=>{const d=new Date(s+'T12:00:00');return s&&!isNaN(d)?d.toLocaleDateString('fa-IR'):'—'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>en(s).replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase();
+const later=m=>{const d=new Date();d.setDate(d.getDate()+Math.round(m*30.44));return iso(d)};
+const days=s=>s?Math.round((new Date(s+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5):Infinity;
+const pill=s=>{const n=days(s);return !s?'':n<0?'<span class="pill late">موعد گذشته</span>':n<=14?'<span class="pill soon">نزدیک موعد</span>':'<span class="pill ok">در برنامه</span>'};
+
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function save(){const ok=store.set(KEY,JSON.stringify(cars));if(!ok)toast('ذخیره نشد! مرورگر اجازه ذخیره نمی‌دهد (حالت ناشناس را ببندید).');render();return ok}
+function tab(t){['form','list','due'].forEach(x=>{$(x).hidden=x!==t;document.querySelector(`[data-tab="${x}"]`).classList.toggle('on',x===t)})}
+
+$('choices').innerHTML=S.map((s,i)=>`<label><input type="checkbox" value="${i}">${s}</label>`).join('');
+const box=i=>$('choices').querySelector(`input[value="${i}"]`);
+function toggle(i,on,d){
+  const el=$('sf'+i);
+  if(!on){el?.remove();return}
+  if(el)return;
+  const opts=(d?.date?`<option value="${esc(d.date)}">${jd(d.date)} (ثبت‌شده)</option>`:'')+`<option value="" ${d&&!d.date?'selected':''}>بدون تاریخ</option>`+[1,2,3,4,6,12].map(m=>`<option value="m${m}" ${!d&&m===3?'selected':''}>${fa(m)} ماه دیگر</option>`).join('');
+  $('details').insertAdjacentHTML('beforeend',`<fieldset id="sf${i}"><legend>${S[i]}</legend><div class="two"><label>کیلومتر بعدی<input id="k${i}" inputmode="numeric" value="${esc(d?.km)}"></label><label>موعد بعدی<select id="t${i}">${opts}</select></label></div><div class="quick">${[5000,7000,10000].map(n=>`<button type="button" data-act="add" data-i="${i}" data-n="${n}">+${fa(n)} کیلومتر</button>`).join('')}</div></fieldset>`);
+}
+$('choices').onchange=e=>toggle(+e.target.value,e.target.checked);
+
+function openForm(m,c){
+  mode=m;editId=c?.id||'';
+  $('carForm').reset();$('details').innerHTML='';
+  ['name','phone','model','plate'].forEach(f=>$(f).value=c?.[f]||'');
+  $('km').value=m==='edit'?c.km:'';
+  $('formTitle').textContent=m==='new'?'ثبت مشتری و خودرو':(m==='visit'?'مراجعه جدید: ':'ویرایش پرونده: ')+c.name;
+  if(m==='edit')Object.entries(c.services||{}).forEach(([i,d])=>{if(box(i)){box(i).checked=true;toggle(+i,true,d)}});
+  tab('form');scrollTo(0,0);
+}
+
+$('carForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),model=$('model').value.trim(),km=num($('km').value);
+  const sel=[...document.querySelectorAll('#choices input:checked')].map(x=>+x.value);
+  if(!name||!model||!km)return toast('نام، مدل خودرو و کیلومتر فعلی را وارد کنید.');
+  if(!sel.length)return toast('حداقل یک خدمت را انتخاب کنید.');
+  const old=cars.find(c=>c.id===editId),items={};
+  sel.forEach(i=>{const t=$('t'+i).value;items[i]={km:num($('k'+i).value),date:t[0]==='m'?later(+t.slice(1)):t}});
+  const history=[...(old?.history||[])];
+  if(mode!=='edit')history.push({date:iso(new Date()),km,services:sel.map(i=>S[i])});
+  const obj={id:old?.id||String(Date.now()),name,phone:num($('phone').value),model,plate:$('plate').value.trim(),km,
+    services:mode==='edit'?items:{...old?.services,...items},history,updated:new Date().toISOString()};
+  cars=[obj,...cars.filter(c=>c.id!==obj.id)];
+  if(save()){openForm('new');tab('list');toast('ذخیره شد.')}
+};
+
+function contact(c,list){
+  const p=num(c.phone);if(!p)return '';
+  const msg=`${c.name} عزیز، موعد سرویس خودروی ${c.model} شما رسیده است: ${list}. منتظر شما هستیم.\nتعویض روغنی سناتور`;
+  return `<a class="btn" href="tel:${p}">تماس</a><a class="btn primary" href="sms:${p}?&body=${encodeURIComponent(msg)}">پیامک یادآوری</a>`;
+}
+const serviceLines=c=>Object.entries(c.services||{}).map(([i,d])=>`<div class="line"><b>${S[i]}</b> ${pill(d.date)}<div class="muted">کیلومتر بعدی: ${d.km?fa(d.km):'—'}، تاریخ: ${jd(d.date)}</div></div>`).join('');
+const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، پلاک: ${esc(c.plate||'—')}، ${fa(c.km)} کیلومتر</div>`;
+const first=c=>Math.min(Infinity,...Object.values(c.services||{}).map(d=>days(d.date)));
+
+function render(){
+  const q=norm($('search').value.trim());
+  $('cCars').textContent=fa(cars.length);
+  $('cLate').textContent=fa(cars.filter(c=>first(c)<0).length);
+  $('cSoon').textContent=fa(cars.filter(c=>first(c)>=0&&first(c)<=14).length);
+  const found=cars.filter(c=>norm([c.name,c.phone,c.model,c.plate].join(' ')).includes(q));
+  $('cars').innerHTML=found.map(c=>`<article class="card">${head(c)}${serviceLines(c)}
+    <details class="line"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}</div>`).join('')}</details>
+    <div class="actions">${['visit:مراجعه جدید','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}</div></article>`).join('')
+    ||'<div class="card muted">خودرویی پیدا نشد. از «ثبت سرویس» اولین مشتری را ثبت کنید.</div>';
+  $('due').innerHTML=[...cars].sort((a,b)=>first(a)-first(b)||0).map(c=>{
+    const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
+    return `<article class="card">${head(c)}${serviceLines(c)}<div class="actions">${contact(c,names)}</div></article>`}).join('')
+    ||'<div class="card muted">هنوز سرویسی برای یادآوری ثبت نشده است.</div>';
+  const b=store.get('senatorBackup');
+  $('backupInfo').textContent=b?'آخرین پشتیبان: '+jd(b):'هنوز پشتیبان نگرفته‌اید.';
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){tab(t.dataset.tab);return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='add'){const k=num($('km').value);if(!k)return toast('اول کیلومتر فعلی را وارد کنید.');$('k'+b.dataset.i).value=+k + +b.dataset.n;return}
+  const c=cars.find(x=>String(x.id)===b.dataset.id);if(!c)return;
+  if(b.dataset.act==='del'){if(confirm('پرونده «'+c.name+'» حذف شود؟')){cars=cars.filter(x=>x!==c);save();openForm('new');tab('list')}}
+  else openForm(b.dataset.act,c);
+});
+$('resetBtn').onclick=()=>openForm('new');
+$('search').oninput=render;
+$('exportBtn').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(cars)],{type:'application/json'}));
+  a.download='senator-backup-'+iso(new Date())+'.json';
+  document.body.append(a);a.click();a.remove();
+  store.set('senatorBackup',iso(new Date()));render();
+};
+$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    if(!Array.isArray(data)||!data.every(c=>c&&c.id&&typeof c.name==='string'))throw 0;
+    if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){cars=data;if(save()){openForm('new');tab('list');toast('بازیابی شد.')}}
+  }catch{toast('فایل پشتیبان معتبر نیست.')}
+  e.target.value='';
+};
+render();openForm('new');
+</script>
+</body>
+</html>
