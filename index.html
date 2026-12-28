@@ -126,6 +126,12 @@ header{padding-bottom:62px}
 .stats{margin-top:12px}.money{margin-top:0}
 @media print{:root[data-theme]{color-scheme:light}}
 nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'><path d='M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8'/></svg>")}
+.toman{display:block;font-size:.75rem;opacity:.7;min-height:1.2em}
+#fall{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+#fall i{position:absolute;top:-30px;font-style:normal;color:#7fbfff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,calc(100vh + 60px)) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#fall{display:none}}
+@media print{#fall{display:none}}
 </style>
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
@@ -177,8 +183,8 @@ nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+
 <label>برند روغن<select id="brand"></select></label>
 <label>نوع / گرانروی روغن<select id="otype"></select></label>
 <label>مقدار روغن مصرفی (به واحد انبار)<input id="used" inputmode="decimal" value="1"></label>
-<label>مبلغ نسیه (پرداخت‌نشده، تومان)<input id="debt" inputmode="numeric" placeholder="۰"></label>
-<label>مبلغ این سرویس (تومان)<input id="price" inputmode="numeric" placeholder="مثلاً ۱۵۰۰۰۰۰"></label>
+<label>مبلغ نسیه (پرداخت‌نشده، ریال)<input id="debt" inputmode="numeric" placeholder="۰"><small class="toman" id="debtT"></small></label>
+<label>مبلغ این سرویس (ریال)<input id="price" inputmode="numeric" placeholder="مثلاً ۱۵٬۰۰۰٬۰۰۰"><small class="toman" id="priceT"></small></label>
 </div>
 <p><b>خدمات انجام‌شده</b></p>
 <div id="choices"></div>
@@ -202,7 +208,7 @@ nav{grid-template-columns:repeat(4,1fr)}[data-tab=shop]{--i:url("data:image/svg+
 <section id="shop">
 <div class="card"><h2>ثبت موجودی انبار</h2>
 <label>کالا<select id="sItem"></select></label>
-<div class="two"><label>موجودی فعلی<input id="sQty" inputmode="numeric"></label><label>هشدار وقتی رسید به<input id="sMin" inputmode="numeric" placeholder="۵"></label></div>
+<div class="two"><label>موجودی فعلی<input id="sQty" inputmode="decimal"></label><label>هشدار وقتی رسید به<input id="sMin" inputmode="decimal" placeholder="۵"></label></div>
 <div class="actions"><button type="button" class="primary" id="sSave">ثبت موجودی</button></div></div>
 <div id="stockList"></div><div id="debtList"></div>
 </section>
@@ -297,14 +303,22 @@ function fillOil(id,v){
   $(id).value=v||'';
 }
 ['brand','otype'].forEach(id=>$(id).onchange=()=>{if($(id).value==='+')fillOil(id,(prompt('نام را بنویسید:')||'').trim())});
+// مبلغ به ریال وارد می‌شود؛ جداکننده‌ی سه‌رقمی و معادل تومان فقط نمایشی است
+function money(id){
+  const el=$(id),n=num(el.value),after=num(el.value.slice(el.selectionStart??el.value.length)).length;
+  el.value=n?fa(n):'';
+  $(id+'T').textContent=n?'= '+fa(Math.round(n/10))+' تومان':'';
+  if(document.activeElement===el){let p=el.value.length,k=0;while(p>0&&k<after){if(num(el.value[--p]))k++}el.setSelectionRange(p,p)}
+}
+['price','debt'].forEach(id=>$(id).oninput=()=>money(id));
 function openForm(m,c){
   mode=m;editId=c?.id||'';
   $('carForm').reset();$('choices').querySelectorAll('fieldset').forEach(f=>f.remove());
   ['name','phone','model','plate'].forEach(f=>$(f).value=c?.[f]||'');
   fillPlate();fillModel();
   const h=m==='edit'?c.history?.at(-1):null;
-  fillOil('brand',c?.oil?.brand);fillOil('otype',c?.oil?.type);$('price').value=h?.price||'';
-  $('debt').value=h?.debt||'';$('used').value=h?.qty??1;
+  fillOil('brand',c?.oil?.brand);fillOil('otype',c?.oil?.type);$('price').value=h?.price?h.price*10:'';
+  $('debt').value=h?.debt?h.debt*10:'';money('price');money('debt');$('used').value=h?.qty??1;
   $('km').value=m==='edit'?c.km:'';
   $('formTitle').textContent=m==='new'?'ثبت مشتری و خودرو':(m==='visit'?'مراجعه جدید: ':'ویرایش پرونده: ')+c.name;
   if(m==='edit')Object.entries(c.services||{}).forEach(([i,d])=>{if(box(i)){box(i).checked=true;toggle(+i,true,d)}});
@@ -321,8 +335,8 @@ $('carForm').onsubmit=e=>{
   const old=cars.find(c=>c.id===editId),items={};
   sel.forEach(i=>{const t=$('t'+i).value;items[i]={km:num($('k'+i).value),date:t[0]==='m'?later(+t.slice(1)):t}});
   const history=[...(old?.history||[])];
-  const oil={brand:$('brand').value.trim(),type:$('otype').value.trim()},price=+num($('price').value)||0;
-  const owe=+num($('debt').value)||0,qty=parseFloat(en($('used').value).replace('٫','.'))||0;
+  const oil={brand:$('brand').value.trim(),type:$('otype').value.trim()},price=Math.round(num($('price').value)/10)||0;
+  const owe=Math.round(num($('debt').value)/10)||0,qty=parseFloat(en($('used').value).replace('٫','.'))||0;
   const prev=mode==='edit'?history.at(-1):null;
   const used={},use=(k,n)=>{if(k&&n&&stock().items[k])used[k]=(used[k]||0)+n};
   if(sel.includes(0)||sel.includes(5))use(oil.brand,qty);
@@ -390,11 +404,11 @@ $('cars').addEventListener('toggle',e=>{const id=e.target.dataset.cust;if(id!==u
 
 const STOCK='_stock';
 const people=()=>cars.filter(c=>!String(c.id).startsWith('_'));
-const trash=()=>(cars.find(c=>c.id==='_trash')?.items||[]).filter(t=>days(t.at)>-30);
+const trash=()=>(cars.find(c=>c.id==='_trash')?.items||[]).filter(t=>days(t.at)>-3);
 function putTrash(items){cars=[...cars.filter(c=>c.id!=='_trash'),{id:'_trash',name:'',items,updated:new Date().toISOString()}]}
 function renderExtra(){
   const t=trash();
-  $('trash').innerHTML=t.length?`<details class="card"><summary>🗑️ سطل زباله (${fa(t.length)})</summary>${t.map(x=>`<div class="line"><b>${esc(x.c.name)}</b> <span class="muted">${jd(x.at)}</span> <button type="button" data-restore="${esc(x.c.id)}">بازگرداندن</button></div>`).join('')}<div class="muted">پس از ۳۰ روز برای همیشه پاک می‌شود.</div></details>`:'';
+  $('trash').innerHTML=t.length?`<details class="card"><summary>🗑️ سطل زباله (${fa(t.length)})</summary>${t.map(x=>`<div class="line"><b>${esc(x.c.name)}</b> <span class="muted">${jd(x.at)}</span> <button type="button" data-restore="${esc(x.c.id)}">بازگرداندن</button></div>`).join('')}<div class="muted">پس از ۳ روز برای همیشه پاک می‌شود.</div></details>`:'';
   const b=store.get('senatorBackup');
   $('backupWarn').hidden=!people().length||(!!b&&days(b)>=-7);
 }
@@ -427,7 +441,7 @@ async function stockAlert(){
 }
 function renderShop(){
   const items=stock().items;
-  $('stockList').innerHTML='<div class="card"><h2>موجودی</h2>'+(Object.entries(items).map(([k,v])=>`<div class="line"><b>${esc(k)}</b> <span class="pill ${low(v)?'late':'ok'}">${fa(v.qty)} عدد</span><div class="muted">هشدار: ${fa(v.min)}</div></div>`).join('')||'<div class="muted">هنوز کالایی ثبت نشده است.</div>')+'</div>';
+  $('stockList').innerHTML='<div class="card"><h2>موجودی</h2>'+(Object.entries(items).map(([k,v])=>`<div class="line"><b>${esc(k)}</b> <span class="pill ${low(v)?'late':'ok'}">${fa(v.qty)} عدد</span><div class="muted">هشدار: ${fa(v.min)}</div><div class="actions">${[['plus','➕ یکی'],['minus','➖ یکی'],['edit','ویرایش'],['del','حذف']].map(([a,t])=>`<button type="button" data-stock="${a}" data-key="${esc(k)}" class="${a==='del'?'danger':''}">${t}</button>`).join('')}</div></div>`).join('')||'<div class="muted">هنوز کالایی ثبت نشده است.</div>')+'</div>';
   const owing=people().filter(c=>c.debt>0);
   $('debtList').innerHTML=`<div class="card"><h2>نسیه‌ها: ${fa(owing.reduce((t,c)=>t+c.debt,0))} تومان</h2>`+(owing.map(c=>`<div class="line"><b>${esc(c.name)}</b> <span class="pill late">${fa(c.debt)} تومان</span>${c.debtSms?`<div class="sent">پیامک بدهی: ${jd(c.debtSms)}</div>`:''}<div class="actions"><button type="button" class="primary" data-debt="sms" data-id="${esc(c.id)}">پیامک بدهی</button><button type="button" data-debt="pay" data-id="${esc(c.id)}">ثبت پرداخت</button></div></div>`).join('')||'<div class="muted">بدهکاری ندارید.</div>')+'</div>';
 }
@@ -435,17 +449,25 @@ const ITEMS=()=>[...new Set([...OIL.brand.split(','),...S.slice(1,7),...Object.k
 function fillItems(){const v=$('sItem').value;$('sItem').innerHTML=ITEMS().map(x=>`<option>${esc(x)}</option>`).join('');if(v)$('sItem').value=v}
 $('sItem').onchange=()=>{const v=stock().items[$('sItem').value];$('sQty').value=v?.qty??'';$('sMin').value=v?.min??''};
 $('sSave').onclick=()=>{
-  const k=$('sItem').value,q=num($('sQty').value),m=num($('sMin').value);
-  if(q===''||m==='')return toast('موجودی و حد هشدار را وارد کنید.');
+  const k=$('sItem').value,dec=id=>en($(id).value).replace(/[٫\/]/g,'.').replace(/[^\d.]/g,''),q=dec('sQty'),m=dec('sMin');
+  if(q===''||m===''||isNaN(+q)||isNaN(+m))return toast('موجودی و حد هشدار را وارد کنید.');
   putStock({...stock().items,[k]:{qty:+q,min:+m}});
   if(save()){toast('موجودی ثبت شد.');stockAlert()}
+};
+$('stockList').onclick=e=>{
+  const b=e.target.closest('[data-stock]');if(!b)return;
+  const k=b.dataset.key,a=b.dataset.stock,items=structuredClone(stock().items),v=items[k];if(!v)return;
+  if(a==='edit'){$('sItem').value=k;$('sItem').onchange();$('sQty').focus();$('sItem').scrollIntoView({block:'center'});return}
+  if(a==='del'){if(!confirm('«'+k+'» از انبار حذف شود؟'))return;delete items[k]}
+  else{v.qty=Math.max(0,Math.round((v.qty+(a==='plus'?1:-1))*100)/100);if(!low(v))v.alerted=false}
+  putStock(items);if(save())stockAlert();
 };
 $('debtList').onclick=async e=>{
   const b=e.target.closest('[data-debt]');if(!b)return;
   const c=cars.find(x=>String(x.id)===b.dataset.id);if(!c)return;
   if(b.dataset.debt==='pay'){
-    const n=+num(prompt('مبلغ دریافتی (تومان):',c.debt)||'');
-    if(n){c.debt=Math.max(0,c.debt-n);save();toast('پرداخت ثبت شد.')}
+    const n=Math.round(num(prompt('مبلغ دریافتی (ریال):',c.debt*10)||'')/10);
+    if(n&&confirm('دریافت '+fa(n)+' تومان ثبت شود؟')){c.debt=Math.max(0,c.debt-n);save();toast('پرداخت ثبت شد.')}
     return;
   }
   if(!confirm('پیامک بدهی '+fa(c.debt)+' تومان برای «'+c.name+'» ارسال شود؟'))return;
@@ -542,10 +564,11 @@ const SEASONS=[
 ['☀️ تابستان','تابستان خوبی داشته باشید ☀️🍉\nگرما به موتور فشار می‌آورد؛ روغن، ضدیخ و فیلتر هوا را پیش از سفر چک کنید 🌡️🚗\nسفرتان بی‌خطر 🏖️'],
 ['🍁 پاییز','پاییزتان دل‌انگیز 🍁🍂\nبا شروع باران‌ها، وقت خوبی برای سرویس خودرو و بررسی ضدیخ است 🌧️🔧\nدر خدمتتان هستیم ☕'],
 ['❄️ زمستان','زمستانتان گرم ❄️⛄\nپیش از یخبندان، ضدیخ و روغن موتور را بررسی کنید تا صبح‌ها راحت استارت بزنید 🚘🔥\nمراقب خودتان باشید 🧣']];
+const SEASON_SIGN='\n\n📞 برای رزرو نوبت با شماره 09369690633 تماس بگیرید 📅\n🌹 اتوسرویس سناتور\nبا مدیریت: علی پاسبان';
 const jp=o=>new Intl.DateTimeFormat('en-US-u-ca-persian',o).format(new Date()).replace(/\D/g,'');
 $('season').innerHTML=SEASONS.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
 $('season').value=Math.floor((jp({month:'numeric'})-1)/3);
-const fillSeason=()=>$('seasonText').value=SEASONS[$('season').value][1];
+const fillSeason=()=>$('seasonText').value=SEASONS[$('season').value][1]+SEASON_SIGN;
 $('season').onchange=fillSeason;fillSeason();
 $('seasonSend').onclick=async()=>{
   const key=jp({year:'numeric'})+'-'+$('season').value,msg=$('seasonText').value.trim();
@@ -644,6 +667,12 @@ $('logoutBtn').onclick=async()=>{
 addEventListener('online',()=>sync());
 render();openForm('new');sync();
 navigator.storage?.persist?.().catch(()=>{});
+// تم فصل: بهار شکوفه، تابستان آفتاب، پاییز برگ، زمستان برف
+const FALL=[['🌸','🌼'],['☀️','✨'],['🍁','🍂'],['❄\uFE0E','•']][Math.floor((jp({month:'numeric'})-1)/3)];
+const fall=document.createElement('div');fall.id='fall';fall.setAttribute('aria-hidden','true');
+for(let i=0;i<28;i++){const e=document.createElement('i'),t=7+Math.random()*9;e.textContent=FALL[i%2];
+  e.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*12}px;opacity:${.45+Math.random()*.4};animation-duration:${t}s;animation-delay:${-Math.random()*t}s`;fall.append(e)}
+document.body.append(fall);
 </script>
 </body>
 </html>
