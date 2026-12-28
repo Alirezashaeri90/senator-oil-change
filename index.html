@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102b46">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1f27">
 <title>مدیریت تعویض روغنی سناتور</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🛢️</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
@@ -79,10 +79,57 @@ h1{font-size:25px}header p{color:#ffd36a}
 #choices{grid-template-columns:1fr;gap:8px}
 #choices fieldset{margin:-2px 0 4px;padding:4px 12px 12px;background:#ffb0000d}
 body.locked main>:not(#cloud){display:none!important}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}.money b{font-size:19px}
+#sheet{position:fixed;inset:0;background:#0009;z-index:4;overflow:auto;padding:30px 14px}
+#sheet .card{max-width:420px;margin:auto}.receipt{white-space:pre-wrap;font:inherit;margin:0}
+.sent{color:var(--green);font-size:12px;font-weight:700}
+@media print{body>:not(#sheet){display:none!important}#sheet{position:static;background:none;padding:0}#sheet .actions{display:none}#sheet .card{border:0;box-shadow:none;background:#fff;color:#000}}
+
+/* ظاهر جدید */
+:root{--bg:#eceef1;--card:#fff;--line:#e1e4e9;--text:#171a20;--muted:#646b77;--oil:#f2a900;--oil2:#e98600;--ink:#1b1f27;--shade:0 1px 2px #1b1f2712,0 10px 28px -18px #1b1f2755}
+@media(prefers-color-scheme:dark){:root{--bg:#101319;--card:#1a1e27;--line:#2c323e;--text:#eef0f4;--muted:#9da5b4;--ink:#222733;--shade:0 10px 28px -18px #000}}
+body{background-image:none;font-size:14.5px}
+header{background:var(--ink);padding:0 0 56px;border-radius:0 0 28px 28px}
+header::before{height:4px;margin:0 -4px 20px;background:linear-gradient(90deg,var(--oil2),#ffd36a,var(--oil2))}
+header::after{display:none}
+h1{font-size:22px;letter-spacing:0}header p{color:#ffd36a}
+.hero .logo{width:68px;height:68px;border:2px solid var(--oil);border-radius:50%;box-shadow:0 0 0 5px #f2a9002b}
+.services{justify-content:flex-start;gap:14px;color:#aeb6c4}.services span{border:0;background:none;padding:0}
+.stats{gap:0;margin-top:-34px;background:var(--card);border-radius:18px;box-shadow:var(--shade);overflow:hidden}
+.stat,.stat.late,.stat.soon{background:none;box-shadow:none;border:0;border-radius:0;color:var(--muted);padding:13px 4px}
+.stat+.stat{border-right:1px solid var(--line)}
+.stat b{color:var(--text);font-size:27px}.stat.late b{color:var(--red)}.stat.soon b{color:var(--oil2)}
+.money{margin:0 0 12px;background:linear-gradient(120deg,#ffc53d,#f29100);gap:0}
+.money .stat,.money .stat b{color:#2a1a00}.money .stat+.stat{border-color:#2a1a0033}.money b{font-size:22px}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;max-width:760px;margin:auto;border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px -16px #0007}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;color:var(--muted);font-size:12px;padding:6px}
+nav button::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+nav .on{background:#f2a90024;box-shadow:none;color:var(--text)}
+[data-tab=form]{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 5v14M5 12h14'/></svg>")}[data-tab=list]{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 20v-2a4 4 0 0 0-8 0v2M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7'/></svg>")}[data-tab=due]{--i:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4'/></svg>")}
+.card{border:0;border-radius:18px;animation:none}
+#form h2,.card>b{border-color:var(--oil)}
+input,select{background:var(--card);border-color:var(--line);min-height:48px}
+input[type=checkbox]{min-height:0}
+button,.btn{min-height:42px}
+.primary{background:var(--oil);box-shadow:none;color:#231700}
+#carForm>.actions .primary{min-height:52px;font-size:16px}
+#choices{grid-template-columns:1fr}
+.cust>details>summary{font-size:16px}
+footer{padding-bottom:110px}
+#toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media print{nav{display:none}}
+:root[data-theme=light]{color-scheme:light;--bg:#eceef1;--card:#fff;--line:#e1e4e9;--text:#171a20;--muted:#646b77;--ink:#1b1f27;--blue:#1667a8;--red:#c22a1e;--green:#12804a;--shade:0 1px 2px #1b1f2712,0 10px 28px -18px #1b1f2755}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101319;--card:#1a1e27;--line:#2c323e;--text:#eef0f4;--muted:#9da5b4;--ink:#222733;--blue:#72b9f2;--red:#ff8f83;--green:#63d597;--shade:0 10px 28px -18px #000}
+#themeBtn{position:absolute;left:14px;bottom:14px;z-index:2;min-height:36px;padding:4px 14px;border-radius:20px;border:1px solid #ffffff44;background:#ffffff14;color:#fff}
+header{padding-bottom:62px}
+.stats{margin-top:12px}.money{margin-top:0}
+@media print{:root[data-theme]{color-scheme:light}}
 </style>
+<script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body class="locked">
-<header><div class="wrap hero"><img class="logo" alt="لوگوی تعویض روغنی سناتور" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iMzQiIGZpbGw9IiNmZmIwMDAiLz4KPHBhdGggZD0iTTM0IDIwMGMyLTUyIDIyLTc2IDY2LTc2czY0IDI0IDY2IDc2eiIgZmlsbD0iIzE2NjdhOCIvPgo8cGF0aCBkPSJNNzggMTI4bDIyIDMwIDIyLTMwLTktNUg4N3oiIGZpbGw9IiMzYjNmNDYiLz4KPHBhdGggZD0iTTcwIDEzMmwxMiA0MmgzNmwxMi00MiA5IDQtMTAgNDZ2MThINzF2LTE4bC0xMC00NnoiIGZpbGw9IiMwZjRjODAiLz4KPGNpcmNsZSBjeD0iODAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz4KPHJlY3QgeD0iODgiIHk9IjEwMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iI2I5N2Y1ZCIvPgo8Y2lyY2xlIGN4PSI2NSIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjYzk4ZTY5Ii8+PGNpcmNsZSBjeD0iMTM1IiBjeT0iNzYiIHI9IjgiIGZpbGw9IiNjOThlNjkiLz4KPHBhdGggZD0iTTY2IDYwYzAtMjQgNjgtMjQgNjggMHYxOWMwIDIyLTE4IDM5LTM0IDM5UzY2IDEwMSA2NiA3OXoiIGZpbGw9IiNkMjlhNzQiLz4KPHBhdGggZD0iTTYzIDcyYy02LTM1IDE0LTUyIDM5LTUyIDI4IDAgNDEgMjAgMzUgNTJsLTYtMTdjLTE2IDMtNDIgMi01Ny03eiIgZmlsbD0iIzFkMTcxNSIvPgo8cGF0aCBkPSJNNzYgNjdxMTAtNiAxOSAwTTEwNSA2N3E5LTYgMTkgMCIgc3Ryb2tlPSIjMWQxNzE1IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4NiIgY3k9Ijc3IiByPSIzLjUiIGZpbGw9IiMxZDE3MTUiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NyIgcj0iMy41IiBmaWxsPSIjMWQxNzE1Ii8+CjxwYXRoIGQ9Ik0xMDAgNzhsLTQgMTdoNyIgc3Ryb2tlPSIjOWM2NDQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNODcgMTA0cTEzIDggMjYgMCIgc3Ryb2tlPSIjOGEzZjM2IiBzdHJva2Utd2lkdGg9IjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDE1NyAxMzUpIj48cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMTQiIGhlaWdodD0iODgiIHJ4PSI3IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTQ4IDcyYTIyIDIyIDAgMSAwIDE4IDB2MThsLTkgNy05LTd6IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTU0IiByPSIxMyIgZmlsbD0iI2QyOWE3NCIvPgo8L3N2Zz4="><div><h1>تعویض روغنی سناتور</h1><p>مراقب قلب خودروی شما 🚗✨</p></div></div><div class="wrap services"><span>🛢️ روغن موتور</span><span>⚙️ گیربکس</span><span>🌬️ فیلتر</span><span>❄️ ضدیخ</span></div></header>
+<header><button type="button" id="themeBtn"></button><div class="wrap hero"><img class="logo" alt="لوگوی تعویض روغنی سناتور" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iMzQiIGZpbGw9IiNmZmIwMDAiLz4KPHBhdGggZD0iTTM0IDIwMGMyLTUyIDIyLTc2IDY2LTc2czY0IDI0IDY2IDc2eiIgZmlsbD0iIzE2NjdhOCIvPgo8cGF0aCBkPSJNNzggMTI4bDIyIDMwIDIyLTMwLTktNUg4N3oiIGZpbGw9IiMzYjNmNDYiLz4KPHBhdGggZD0iTTcwIDEzMmwxMiA0MmgzNmwxMi00MiA5IDQtMTAgNDZ2MThINzF2LTE4bC0xMC00NnoiIGZpbGw9IiMwZjRjODAiLz4KPGNpcmNsZSBjeD0iODAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz4KPHJlY3QgeD0iODgiIHk9IjEwMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iI2I5N2Y1ZCIvPgo8Y2lyY2xlIGN4PSI2NSIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjYzk4ZTY5Ii8+PGNpcmNsZSBjeD0iMTM1IiBjeT0iNzYiIHI9IjgiIGZpbGw9IiNjOThlNjkiLz4KPHBhdGggZD0iTTY2IDYwYzAtMjQgNjgtMjQgNjggMHYxOWMwIDIyLTE4IDM5LTM0IDM5UzY2IDEwMSA2NiA3OXoiIGZpbGw9IiNkMjlhNzQiLz4KPHBhdGggZD0iTTYzIDcyYy02LTM1IDE0LTUyIDM5LTUyIDI4IDAgNDEgMjAgMzUgNTJsLTYtMTdjLTE2IDMtNDIgMi01Ny03eiIgZmlsbD0iIzFkMTcxNSIvPgo8cGF0aCBkPSJNNzYgNjdxMTAtNiAxOSAwTTEwNSA2N3E5LTYgMTkgMCIgc3Ryb2tlPSIjMWQxNzE1IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4NiIgY3k9Ijc3IiByPSIzLjUiIGZpbGw9IiMxZDE3MTUiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NyIgcj0iMy41IiBmaWxsPSIjMWQxNzE1Ii8+CjxwYXRoIGQ9Ik0xMDAgNzhsLTQgMTdoNyIgc3Ryb2tlPSIjOWM2NDQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNODcgMTA0cTEzIDggMjYgMCIgc3Ryb2tlPSIjOGEzZjM2IiBzdHJva2Utd2lkdGg9IjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDE1NyAxMzUpIj48cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMTQiIGhlaWdodD0iODgiIHJ4PSI3IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTQ4IDcyYTIyIDIyIDAgMSAwIDE4IDB2MThsLTkgNy05LTd6IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTU0IiByPSIxMyIgZmlsbD0iI2QyOWE3NCIvPgo8L3N2Zz4="><div><h1>تعویض روغنی سناتور</h1><p>مراقب قلب خودروی شما 🚗✨</p></div></div><div class="wrap services"><span>🛢️ روغن موتور</span><span>⚙️ گیربکس</span><span>🌬️ فیلتر</span><span>❄️ ضدیخ</span></div></header>
 <main class="wrap">
 <section id="cloud" class="card" style="margin-top:12px" hidden>
 <form id="loginForm">
@@ -99,6 +146,7 @@ body.locked main>:not(#cloud){display:none!important}
 <div class="stat late">موعد گذشته<b id="cLate">۰</b></div>
 <div class="stat soon">تا ۱۴ روز دیگر<b id="cSoon">۰</b></div>
 </div>
+<div class="stats money"><div class="stat">درآمد امروز (تومان)<b id="cDay">۰</b></div><div class="stat">درآمد این ماه (تومان)<b id="cMonth">۰</b></div></div>
 <nav>
 <button data-tab="form">ثبت سرویس</button>
 <button data-tab="list">مشتریان</button>
@@ -120,6 +168,13 @@ body.locked main>:not(#cloud){display:none!important}
 <div class="city">ایران<input id="p3" inputmode="numeric" maxlength="2" placeholder="۱۱" aria-label="کد ایران"></div></div></div>
 <label>کیلومتر فعلی<input id="km" inputmode="numeric" placeholder="مثلاً ۸۵۰۰۰"></label>
 </div>
+<div class="two">
+<label>برند روغن<input id="brand" list="brands" placeholder="انتخاب یا تایپ کنید"></label>
+<label>نوع / گرانروی روغن<input id="otype" list="types" placeholder="مثلاً 10W-40"></label>
+<label>مبلغ این سرویس (تومان)<input id="price" inputmode="numeric" placeholder="مثلاً ۱۵۰۰۰۰۰"></label>
+</div>
+<datalist id="brands"><option>بهران</option><option>ایرانول</option><option>سپاهان (اسپیدی)</option><option>نفت پارس</option><option>کاسترول</option><option>موبیل</option><option>شل</option><option>توتال</option><option>الف (Elf)</option><option>لیکومولی</option><option>زیک (ZIC)</option><option>کیکس (Kixx)</option><option>موتول</option><option>والوالین</option></datalist>
+<datalist id="types"><option>5W-30</option><option>5W-40</option><option>10W-30</option><option>10W-40</option><option>15W-40</option><option>20W-50</option></datalist>
 <p><b>خدمات انجام‌شده</b></p>
 <div id="choices"></div>
 <div class="actions"><button class="primary">ذخیره</button><button type="button" id="resetBtn">پاک کردن فرم</button></div>
@@ -140,6 +195,7 @@ body.locked main>:not(#cloud){display:none!important}
 <p class="muted">برای امنیت، هر بار که برنامه را باز می‌کنید باید دوباره وارد شوید.</p>
 </footer>
 </main>
+<div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -151,10 +207,12 @@ let cars=[];try{cars=JSON.parse(store.get(KEY))||[]}catch{}
 let mode='new',editId='',timer;
 
 // ── این دو مقدار را از پنل Supabase اینجا بگذارید ──
-const SB_URL='https://ezztzvzmoolrrcqjhvzk.supabase.co';   // مثل https://abcd.supabase.co
-const SB_KEY='sb_publishable_jLgnXywTpyrQBocaxgZMsw_pGn6-IJO';   // فقط کلید publishable یا anon (هرگز secret یا service_role)
+const SB_URL='https://ouwdnrvducnrluunkpiw.supabase.co';   // مثل https://abcd.supabase.co
+const SB_KEY='sb_publishable_Lcas6rDZT4p1HA_EnUudEw_OUtRagZU';   // فقط کلید publishable یا anon (هرگز secret یا service_role)
 const read=(k,d)=>{try{return JSON.parse(store.get(k))??d}catch{return d}};
 const put=(k,v)=>store.set(k,JSON.stringify(v));
+// با عوض شدن پروژه، اطلاعات همین گوشی دوباره آپلود شود (نه اینکه پاک شود)
+if(store.get('senatorProject')!==SB_URL){store.set('senatorSynced','');store.set('senatorProject',SB_URL)}
 let session=null,busy=null;
 try{session=JSON.parse(sessionStorage.getItem('senatorSession'))}catch{}
 store.set('senatorSession','null');
@@ -217,6 +275,8 @@ function openForm(m,c){
   $('carForm').reset();$('choices').querySelectorAll('fieldset').forEach(f=>f.remove());
   ['name','phone','model','plate'].forEach(f=>$(f).value=c?.[f]||'');
   fillPlate();fillModel();
+  const h=m==='edit'?c.history?.at(-1):null;
+  $('brand').value=c?.oil?.brand||'';$('otype').value=c?.oil?.type||'';$('price').value=h?.price||'';
   $('km').value=m==='edit'?c.km:'';
   $('formTitle').textContent=m==='new'?'ثبت مشتری و خودرو':(m==='visit'?'مراجعه جدید: ':'ویرایش پرونده: ')+c.name;
   if(m==='edit')Object.entries(c.services||{}).forEach(([i,d])=>{if(box(i)){box(i).checked=true;toggle(+i,true,d)}});
@@ -233,23 +293,49 @@ $('carForm').onsubmit=e=>{
   const old=cars.find(c=>c.id===editId),items={};
   sel.forEach(i=>{const t=$('t'+i).value;items[i]={km:num($('k'+i).value),date:t[0]==='m'?later(+t.slice(1)):t}});
   const history=[...(old?.history||[])];
-  if(mode!=='edit')history.push({date:iso(new Date()),km,services:sel.map(i=>S[i])});
-  const obj={id:old?.id||String(Date.now()),name,phone:num($('phone').value),model,plate:$('plate').value.trim(),km,
+  const oil={brand:$('brand').value.trim(),type:$('otype').value.trim()},price=+num($('price').value)||0;
+  if(mode!=='edit')history.push({date:iso(new Date()),km,services:sel.map(i=>S[i]),oil,price});
+  else if(history.length)history.push({...history.pop(),oil,price});
+  const obj={...old,oil,id:old?.id||String(Date.now()),name,phone:num($('phone').value),model,plate:$('plate').value.trim(),km,
     services:mode==='edit'?items:{...old?.services,...items},history,updated:new Date().toISOString()};
   cars=[obj,...cars.filter(c=>c.id!==obj.id)];
-  if(save()){openForm('new');tab('list');toast('ذخیره شد.')}
+  const visit=mode!=='edit';
+  if(save()){openForm('new');tab('list');toast('ذخیره شد.');if(visit)showSheet(obj)}
 };
 
+const SIGN='🌹 تعویض روغنی سناتور\nبا مدیریت: علی پاسبان';
+const oilName=o=>[o?.brand,o?.type].filter(Boolean).join(' ');
+const smsLink=(c,msg)=>`sms:${num(c.phone)}?&body=${encodeURIComponent(msg)}`;
+const dueDate=c=>{const a=Object.values(c.services||{}).map(d=>d.date).filter(Boolean).sort();return a.filter(d=>d<=iso(new Date())).at(-1)||a[0]||''};
+const sent=c=>!!c.sms&&c.sms.due===dueDate(c);
+function thanks(c){
+  const next=Object.entries(c.services||{}).filter(([,d])=>d.km||d.date).map(([i,d])=>`▫️ ${S[i]}: ${[d.km?fa(d.km)+' کیلومتر':'',d.date?jd(d.date):''].filter(Boolean).join(' یا ')}`).join('\n');
+  return `${c.name} عزیز، از اعتماد شما سپاسگزاریم 🙏\n🚗 خودرو: ${c.model}${oilName(c.oil)?'\n🛢️ روغن: '+oilName(c.oil):''}${next?'\n📅 سرویس بعدی:\n'+next:''}\n📞 09369690633\n${SIGN}`;
+}
 function contact(c,list){
   const p=num(c.phone);if(!p)return '';
   const msg=`${c.name} عزیز، سلام 👋
 🚗 وقت سرویس خودروی ${c.model} شما نزدیک است یا رسیده است.
-🛢️ خدمات: ${list}
+🛢️ خدمات: ${list}${oilName(c.oil)?'\nروغن قبلی: '+oilName(c.oil):''}
 ✨ با سرویس به‌موقع، موتور خودرویتان سالم‌تر و پرقدرت‌تر می‌ماند 🔧
 
 📞 برای رزرو نوبت با شماره 09369690633 تماس بگیرید 📅
-🌹 تعویض روغنی سناتور`;
-  return `<a class="btn" href="tel:${p}">تماس</a><button type="button" class="primary" data-act="sms" data-id="${esc(c.id)}">ارسال پیامک</button><a class="btn" href="sms:${p}?&body=${encodeURIComponent(msg)}">پیامک از گوشی</a>`;
+${SIGN}`;
+  return `<a class="btn" href="tel:${p}">تماس</a><button type="button" class="primary" data-act="sms" data-id="${esc(c.id)}">ارسال پیامک</button><a class="btn" data-mark="${esc(c.id)}" href="${smsLink(c,msg)}">پیامک از گوشی</a>`;
+}
+function receipt(c){
+  const h=c.history?.at(-1)||{};
+  return `🧾 رسید سرویس\nتاریخ: ${jd(h.date)}\nمشتری: ${c.name}\nخودرو: ${c.model}\nپلاک: ${c.plate||'—'}\nکیلومتر: ${fa(h.km||c.km)}\nخدمات: ${(h.services||[]).join('، ')}\nروغن: ${oilName(h.oil||c.oil)||'—'}\nمبلغ: ${h.price?fa(h.price)+' تومان':'—'}\n${SIGN}\n📞 09369690633`;
+}
+function showSheet(c){
+  $('sheet').innerHTML=`<div class="card"><pre class="receipt">${esc(receipt(c))}</pre><div class="actions">${num(c.phone)?`<a class="btn primary" href="${smsLink(c,thanks(c))}">پیامک تشکر</a><a class="btn" href="${smsLink(c,receipt(c))}">ارسال رسید</a>`:''}<button type="button" id="printBtn">چاپ</button><button type="button" id="closeBtn">بستن</button></div></div>`;
+  $('sheet').hidden=false;
+  $('printBtn').onclick=()=>print();$('closeBtn').onclick=()=>$('sheet').hidden=true;
+}
+const smsNote=c=>c.sms?`<div class="sent">${c.sms.phone?'پیامک از گوشی باز شد':'پیامک ارسال شد'}: ${jd(c.sms.date)}</div>`:'';
+function mark(id,phone){
+  const c=cars.find(x=>String(x.id)===id);if(!c)return;
+  c.sms={date:iso(new Date()),due:dueDate(c),phone};save();
 }
 const serviceLines=c=>Object.entries(c.services||{}).map(([i,d])=>`<div class="line"><b>${S[i]}</b> ${pill(d.date)}<div class="muted">کیلومتر بعدی: ${d.km?fa(d.km):'—'}، تاریخ: ${jd(d.date)}</div></div>`).join('');
 const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>`;
@@ -267,14 +353,22 @@ function render(){
   $('cSoon').textContent=fa(cars.filter(c=>first(c)>=0&&first(c)<=14).length);
   const found=cars.filter(c=>norm([c.name,c.phone,c.model,c.plate].join(' ')).includes(q));
   $('cars').innerHTML=found.map(c=>`<article class="card cust"><details data-cust="${esc(c.id)}" ${opened.has(String(c.id))?'open':''}><summary>${esc(c.name)}</summary>
-    <div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>${serviceLines(c)}
+    <div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>${oilName(c.oil)?`<div class="muted">روغن: ${esc(oilName(c.oil))}</div>`:''}${smsNote(c)}${serviceLines(c)}
     <details class="line"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}</div>`).join('')}</details>
-    <div class="actions">${['visit:مراجعه جدید','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}</div></details></article>`).join('')
+    <div class="actions">${['visit:مراجعه جدید','receipt:رسید و تشکر','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}</div></details></article>`).join('')
     ||'<div class="card muted">خودرویی پیدا نشد. از «ثبت سرویس» اولین مشتری را ثبت کنید.</div>';
-  $('due').innerHTML=[...cars].sort((a,b)=>first(a)-first(b)||0).map(c=>{
+  const month=d=>new Date(d+'T12:00:00').toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'numeric'});
+  const today=iso(new Date()),all=cars.flatMap(c=>c.history||[]).filter(h=>h.price);
+  const sum=f=>fa(all.filter(f).reduce((t,h)=>t+h.price,0));
+  $('cDay').textContent=sum(h=>h.date===today);$('cMonth').textContent=sum(h=>month(h.date)===month(today));
+  const list=[...cars].sort((a,b)=>first(a)-first(b)||0).filter(c=>showAll||first(c)<=14);
+  const n=pending(14).length;
+  $('due').innerHTML=`<div class="card"><div class="actions" style="margin:0"><button type="button" class="primary" data-bulk ${n?'':'disabled'}>ارسال گروهی (${fa(n)} نفر)</button><button type="button" data-all>${showAll?'فقط موعدها':'دیدن همه'}</button></div>
+    <p class="muted">پیامک موعد هر روز ساعت ۱۰ صبح خودکار ارسال می‌شود.</p></div>`+
+    (list.map(c=>{
     const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
-    return `<article class="card">${head(c)}${serviceLines(c)}<div class="actions">${contact(c,names)}</div></article>`}).join('')
-    ||'<div class="card muted">هنوز سرویسی برای یادآوری ثبت نشده است.</div>';
+    return `<article class="card">${head(c)}${smsNote(c)}${serviceLines(c)}<div class="actions">${contact(c,names)}</div></article>`}).join('')
+    ||'<div class="card muted">فعلاً موعد نزدیک یا گذشته‌ای نیست.</div>');
   const b=store.get('senatorBackup');
   $('backupInfo').textContent=b?'آخرین پشتیبان: '+jd(b):'هنوز پشتیبان نگرفته‌اید.';
 }
@@ -284,24 +378,49 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   if(b.dataset.act==='add'){const k=num($('km').value);if(!k)return toast('اول کیلومتر فعلی را وارد کنید.');$('k'+b.dataset.i).value=+k + +b.dataset.n;return}
   const c=cars.find(x=>String(x.id)===b.dataset.id);if(!c)return;
+  if(b.dataset.act==='receipt'){showSheet(c);return}
   if(b.dataset.act==='sms'){sendSms(c,b);return}
   if(b.dataset.act==='del'){if(confirm('پرونده «'+c.name+'» حذف شود؟')){cars=cars.filter(x=>x!==c);save();openForm('new');tab('list')}}
   else openForm(b.dataset.act,c);
 });
-async function sendSms(c,b){
-  if(!confirm('پیامک یادآوری برای «'+c.name+'» ارسال شود؟'))return;
-  b.disabled=true;
-  try{
-    await sync(); // پرونده باید اول روی سرور باشد
-    if(!session)return;
-    if(String(c.id) in queue)return toast('پرونده هنوز همگام نشده است. اینترنت را بررسی کنید.');
-    await api('/functions/v1/send-sms',{method:'POST',body:JSON.stringify({id:String(c.id)})});
-    toast('پیامک به سامانه تحویل شد ✅');
-  }catch(e){
-    let m='';try{m=JSON.parse(e.message).error}catch{}
-    toast(m||'ارسال نشد. اتصال یا تنظیمات تابع را بررسی کنید.');
-  }finally{b.disabled=false}
+let showAll=false,sending=false;
+const pending=max=>cars.filter(c=>num(c.phone)&&first(c)<=max&&!sent(c));
+async function deliver(id){
+  await sync(); // پرونده باید اول روی سرور باشد
+  if(!session||id in queue)throw new Error('{"error":"پرونده همگام نشده است. اینترنت را بررسی کنید."}');
+  await api('/functions/v1/send-sms',{method:'POST',body:JSON.stringify({id})});
+  mark(id,false);
 }
+const errText=e=>{try{return JSON.parse(e.message).error}catch{return ''}};
+async function sendSms(c,b){
+  if(sending)return toast('ارسال دیگری در حال انجام است.');
+  if(!confirm((sent(c)?'⚠️ برای این موعد قبلاً در '+jd(c.sms.date)+' پیامک داده‌اید.\n':'')+'پیامک یادآوری برای «'+c.name+'» ارسال شود؟'))return;
+  b.disabled=sending=true;
+  try{await deliver(String(c.id));toast('پیامک به سامانه تحویل شد ✅')}
+  catch(e){toast(errText(e)||'ارسال نشد. اتصال یا تنظیمات تابع را بررسی کنید.')}
+  finally{b.disabled=sending=false}
+}
+async function bulk(max,ask){
+  const ids=pending(max).map(c=>String(c.id));
+  if(sending||!ids.length)return;
+  if(ask&&!confirm('برای '+fa(ids.length)+' مشتری پیامک یادآوری ارسال شود؟'))return;
+  sending=true;let ok=0;
+  for(const id of ids){
+    if(!session)break;
+    const c=cars.find(x=>String(x.id)===id);if(!c||sent(c))continue;
+    try{await deliver(id);ok++;toast('در حال ارسال: '+fa(ok)+' از '+fa(ids.length))}catch{}
+  }
+  sending=false;toast(fa(ok)+' پیامک ارسال شد، '+fa(ids.length-ok)+' ناموفق.');
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-bulk]'))bulk(14,true);
+  if(e.target.closest('[data-all]')){showAll=!showAll;render()}
+  const m=e.target.closest('[data-mark]');if(m)setTimeout(()=>mark(m.dataset.mark,true),500);
+});
+const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
+const themeLabel=()=>$('themeBtn').textContent=isDark()?'☀️ حالت روز':'🌙 حالت شب';
+$('themeBtn').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('senatorTheme',t);themeLabel()};
+themeLabel();
 $('resetBtn').onclick=()=>openForm('new');
 $('search').oninput=render;
 $('exportBtn').onclick=()=>{
