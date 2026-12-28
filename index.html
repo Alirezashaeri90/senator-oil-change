@@ -249,7 +249,7 @@ function contact(c,list){
 
 📞 برای رزرو نوبت با شماره 09369690633 تماس بگیرید 📅
 🌹 تعویض روغنی سناتور`;
-  return `<a class="btn" href="tel:${p}">تماس</a><a class="btn primary" href="sms:${p}?&body=${encodeURIComponent(msg)}">پیامک یادآوری</a>`;
+  return `<a class="btn" href="tel:${p}">تماس</a><button type="button" class="primary" data-act="sms" data-id="${esc(c.id)}">ارسال پیامک</button><a class="btn" href="sms:${p}?&body=${encodeURIComponent(msg)}">پیامک از گوشی</a>`;
 }
 const serviceLines=c=>Object.entries(c.services||{}).map(([i,d])=>`<div class="line"><b>${S[i]}</b> ${pill(d.date)}<div class="muted">کیلومتر بعدی: ${d.km?fa(d.km):'—'}، تاریخ: ${jd(d.date)}</div></div>`).join('');
 const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>`;
@@ -284,9 +284,24 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   if(b.dataset.act==='add'){const k=num($('km').value);if(!k)return toast('اول کیلومتر فعلی را وارد کنید.');$('k'+b.dataset.i).value=+k + +b.dataset.n;return}
   const c=cars.find(x=>String(x.id)===b.dataset.id);if(!c)return;
+  if(b.dataset.act==='sms'){sendSms(c,b);return}
   if(b.dataset.act==='del'){if(confirm('پرونده «'+c.name+'» حذف شود؟')){cars=cars.filter(x=>x!==c);save();openForm('new');tab('list')}}
   else openForm(b.dataset.act,c);
 });
+async function sendSms(c,b){
+  if(!confirm('پیامک یادآوری برای «'+c.name+'» ارسال شود؟'))return;
+  b.disabled=true;
+  try{
+    await sync(); // پرونده باید اول روی سرور باشد
+    if(!session)return;
+    if(String(c.id) in queue)return toast('پرونده هنوز همگام نشده است. اینترنت را بررسی کنید.');
+    await api('/functions/v1/send-sms',{method:'POST',body:JSON.stringify({id:String(c.id)})});
+    toast('پیامک به سامانه تحویل شد ✅');
+  }catch(e){
+    let m='';try{m=JSON.parse(e.message).error}catch{}
+    toast(m||'ارسال نشد. اتصال یا تنظیمات تابع را بررسی کنید.');
+  }finally{b.disabled=false}
+}
 $('resetBtn').onclick=()=>openForm('new');
 $('search').oninput=render;
 $('exportBtn').onclick=()=>{
