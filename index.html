@@ -138,13 +138,58 @@ nav{grid-template-columns:repeat(5,1fr)}nav button{font-size:11px;padding:6px 2p
 .dash .stat{border:0;background:var(--card);color:var(--muted);border-radius:18px;box-shadow:var(--shade)}.dash .stat b{font-size:22px;color:var(--text)}
 footer{padding-bottom:8px}.credit{text-align:center;padding:0 12px 120px;font-size:13px}.credit .btn{display:inline-block;margin-top:8px}
 @media print{.credit{display:none}}
+
+/* ظاهر زنده */
+:root{--a:#ff8a00;--b:#ff3d77;--c:#6c4bff;--d:#00b8a9}
+body{position:relative;isolation:isolate}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:75vmax;height:75vmax;border-radius:50%;pointer-events:none;opacity:.2;filter:blur(20px);animation:drift 16s ease-in-out infinite alternate}
+body::before{top:-20vmax;right:-30vmax;background:radial-gradient(circle,var(--c),transparent 65%)}
+body::after{bottom:-30vmax;left:-30vmax;background:radial-gradient(circle,var(--d),transparent 65%);animation-delay:-8s}
+@keyframes drift{to{transform:translate(12vmax,10vmax) scale(1.2)}}
+header{background:linear-gradient(120deg,#141a3a,#3a1f6b,#0b4f63,#141a3a);background-size:300% 300%;animation:flow 14s ease infinite;padding-bottom:22px;box-shadow:0 14px 34px -18px #3a1f6b}
+@keyframes flow{50%{background-position:100% 50%}}
+header::before{margin-bottom:54px;background:linear-gradient(90deg,var(--a),var(--b),var(--c),var(--d),var(--a));background-size:200% 100%;animation:slide 4s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
+h1{font-size:23px;background:linear-gradient(90deg,#fff,#ffd36a,#ff9ec0,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:slide 6s linear infinite}
+.hero .logo{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 9px #f2a90014,0 0 28px #f2a900aa;transform:translateY(-3px)}}
+.services{justify-content:center;gap:8px}.services span{border:1px solid #ffffff2b;background:#ffffff14;border-radius:20px;padding:2px 10px;color:#fff}
+.road{position:relative;height:30px;margin:12px 14px 6px;border-bottom:2px dashed #ffffff55;overflow:hidden;direction:ltr}
+.road i{position:absolute;bottom:0;font-style:normal;font-size:20px;animation:drive 7s linear infinite}
+@keyframes drive{from{left:100%}to{left:-12%}}
+.card,.dash .stat,.stats{border:1px solid color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 14px 32px -22px var(--c)}
+.card h2{background:linear-gradient(90deg,#f29100,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.enter>*,.enter .card,.enter .dash .stat{animation:pop .45s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.dash .stat{border-top:4px solid var(--a)}.dash .stat:nth-child(4n+2){border-top-color:var(--b)}.dash .stat:nth-child(4n+3){border-top-color:var(--c)}.dash .stat:nth-child(4n){border-top-color:var(--d)}
+.primary{background:linear-gradient(110deg,#ffb000 35%,#ffe08a 50%,#ff8a00 65%);background-size:250% 100%;animation:shine 3.5s linear infinite;box-shadow:0 8px 18px -8px var(--a)}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.money{background:linear-gradient(120deg,#ffc53d,#ff8a00,#ff6a88);background-size:200% 200%;animation:flow 8s ease infinite}
+nav .on{background:linear-gradient(135deg,#ffb00040,#ff3d7730)}
+nav .on::before{animation:hop .5s ease}
+@keyframes hop{40%{transform:translateY(-6px) scale(1.2)}}
+#menuBtn{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:52;width:46px;height:46px;padding:0;font-size:22px;border:0;border-radius:15px;color:#fff;background:linear-gradient(135deg,var(--c),var(--b));box-shadow:0 8px 20px -6px #000a}
+#menuBtn.pend::after{content:"";position:absolute;top:5px;left:5px;width:10px;height:10px;border-radius:50%;background:#ffd36a}
+#shade{position:fixed;inset:0;z-index:53;background:#0007}
+#drawer{position:fixed;top:0;bottom:0;right:0;z-index:54;width:min(290px,84vw);padding:calc(14px + env(safe-area-inset-top,0px)) 16px;overflow:auto;background:var(--card);color:var(--text);box-shadow:-16px 0 40px -20px #000;border-radius:24px 0 0 24px;transform:translateX(105%);visibility:hidden;transition:transform .3s,visibility .3s}
+#drawer.open{transform:none;visibility:visible}
+#drawer .clock{margin:12px 0;padding:14px;text-align:center;border-radius:18px;color:#fff;background:linear-gradient(135deg,#3a1f6b,#0b4f63)}
+.clock b{display:block;font-size:34px;font-weight:900;font-variant-numeric:tabular-nums}.clock span{font-size:13px}
+#drawer #themeBtn{position:static;width:100%;margin-bottom:10px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+#drawer .actions{flex-direction:column}
+#toast{display:flex;align-items:center;gap:10px;z-index:60;border:0;color:#fff;text-align:right;font-weight:700;box-shadow:0 12px 30px -10px #000a}
+#toast.good{background:#12804a}#toast.bad{background:#b3261e}
+#toast span{flex:1}#toast button{min-height:34px;padding:3px 10px;background:#ffffff22;border:0;color:#fff}
+.ring{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#14202b;font-size:16px}
+@media print{#menuBtn,#drawer,#shade{display:none}}
+@media (prefers-reduced-motion:reduce){.road{display:none}}
 </style>
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
 <meta name="apple-mobile-web-app-title" content="سناتور">
 </head>
 <body class="locked">
-<header><button type="button" id="themeBtn"></button><div class="wrap hero"><img class="logo" alt="لوگوی تعویض روغنی سناتور" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iMzQiIGZpbGw9IiNmZmIwMDAiLz4KPHBhdGggZD0iTTM0IDIwMGMyLTUyIDIyLTc2IDY2LTc2czY0IDI0IDY2IDc2eiIgZmlsbD0iIzE2NjdhOCIvPgo8cGF0aCBkPSJNNzggMTI4bDIyIDMwIDIyLTMwLTktNUg4N3oiIGZpbGw9IiMzYjNmNDYiLz4KPHBhdGggZD0iTTcwIDEzMmwxMiA0MmgzNmwxMi00MiA5IDQtMTAgNDZ2MThINzF2LTE4bC0xMC00NnoiIGZpbGw9IiMwZjRjODAiLz4KPGNpcmNsZSBjeD0iODAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz4KPHJlY3QgeD0iODgiIHk9IjEwMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iI2I5N2Y1ZCIvPgo8Y2lyY2xlIGN4PSI2NSIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjYzk4ZTY5Ii8+PGNpcmNsZSBjeD0iMTM1IiBjeT0iNzYiIHI9IjgiIGZpbGw9IiNjOThlNjkiLz4KPHBhdGggZD0iTTY2IDYwYzAtMjQgNjgtMjQgNjggMHYxOWMwIDIyLTE4IDM5LTM0IDM5UzY2IDEwMSA2NiA3OXoiIGZpbGw9IiNkMjlhNzQiLz4KPHBhdGggZD0iTTYzIDcyYy02LTM1IDE0LTUyIDM5LTUyIDI4IDAgNDEgMjAgMzUgNTJsLTYtMTdjLTE2IDMtNDIgMi01Ny03eiIgZmlsbD0iIzFkMTcxNSIvPgo8cGF0aCBkPSJNNzYgNjdxMTAtNiAxOSAwTTEwNSA2N3E5LTYgMTkgMCIgc3Ryb2tlPSIjMWQxNzE1IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4NiIgY3k9Ijc3IiByPSIzLjUiIGZpbGw9IiMxZDE3MTUiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NyIgcj0iMy41IiBmaWxsPSIjMWQxNzE1Ii8+CjxwYXRoIGQ9Ik0xMDAgNzhsLTQgMTdoNyIgc3Ryb2tlPSIjOWM2NDQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNODcgMTA0cTEzIDggMjYgMCIgc3Ryb2tlPSIjOGEzZjM2IiBzdHJva2Utd2lkdGg9IjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDE1NyAxMzUpIj48cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMTQiIGhlaWdodD0iODgiIHJ4PSI3IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTQ4IDcyYTIyIDIyIDAgMSAwIDE4IDB2MThsLTkgNy05LTd6IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTU0IiByPSIxMyIgZmlsbD0iI2QyOWE3NCIvPgo8L3N2Zz4="><div><h1>تعویض روغنی سناتور</h1><p>مراقب قلب خودروی شما 🚗✨</p></div></div><div class="wrap services"><span>🛢️ روغن موتور</span><span>⚙️ گیربکس</span><span>🌬️ فیلتر</span><span>❄️ ضدیخ</span></div></header>
+<header><div class="wrap hero"><img class="logo" alt="لوگوی تعویض روغنی سناتور" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iMzQiIGZpbGw9IiNmZmIwMDAiLz4KPHBhdGggZD0iTTM0IDIwMGMyLTUyIDIyLTc2IDY2LTc2czY0IDI0IDY2IDc2eiIgZmlsbD0iIzE2NjdhOCIvPgo8cGF0aCBkPSJNNzggMTI4bDIyIDMwIDIyLTMwLTktNUg4N3oiIGZpbGw9IiMzYjNmNDYiLz4KPHBhdGggZD0iTTcwIDEzMmwxMiA0MmgzNmwxMi00MiA5IDQtMTAgNDZ2MThINzF2LTE4bC0xMC00NnoiIGZpbGw9IiMwZjRjODAiLz4KPGNpcmNsZSBjeD0iODAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz4KPHJlY3QgeD0iODgiIHk9IjEwMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iI2I5N2Y1ZCIvPgo8Y2lyY2xlIGN4PSI2NSIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjYzk4ZTY5Ii8+PGNpcmNsZSBjeD0iMTM1IiBjeT0iNzYiIHI9IjgiIGZpbGw9IiNjOThlNjkiLz4KPHBhdGggZD0iTTY2IDYwYzAtMjQgNjgtMjQgNjggMHYxOWMwIDIyLTE4IDM5LTM0IDM5UzY2IDEwMSA2NiA3OXoiIGZpbGw9IiNkMjlhNzQiLz4KPHBhdGggZD0iTTYzIDcyYy02LTM1IDE0LTUyIDM5LTUyIDI4IDAgNDEgMjAgMzUgNTJsLTYtMTdjLTE2IDMtNDIgMi01Ny03eiIgZmlsbD0iIzFkMTcxNSIvPgo8cGF0aCBkPSJNNzYgNjdxMTAtNiAxOSAwTTEwNSA2N3E5LTYgMTkgMCIgc3Ryb2tlPSIjMWQxNzE1IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4NiIgY3k9Ijc3IiByPSIzLjUiIGZpbGw9IiMxZDE3MTUiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NyIgcj0iMy41IiBmaWxsPSIjMWQxNzE1Ii8+CjxwYXRoIGQ9Ik0xMDAgNzhsLTQgMTdoNyIgc3Ryb2tlPSIjOWM2NDQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNODcgMTA0cTEzIDggMjYgMCIgc3Ryb2tlPSIjOGEzZjM2IiBzdHJva2Utd2lkdGg9IjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDE1NyAxMzUpIj48cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMTQiIGhlaWdodD0iODgiIHJ4PSI3IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTQ4IDcyYTIyIDIyIDAgMSAwIDE4IDB2MThsLTkgNy05LTd6IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTU0IiByPSIxMyIgZmlsbD0iI2QyOWE3NCIvPgo8L3N2Zz4="><div><h1>تعویض روغنی سناتور</h1><p>مراقب قلب خودروی شما 🚗✨</p></div></div><div class="road" aria-hidden="true"><i>🚗</i></div><div class="wrap services"><span>🛢️ روغن موتور</span><span>⚙️ گیربکس</span><span>🌬️ فیلتر</span><span>❄️ ضدیخ</span></div></header>
 <main class="wrap">
 <section id="cloud" class="card" style="margin-top:12px" hidden>
 <form id="loginForm">
@@ -153,8 +198,6 @@ footer{padding-bottom:8px}.credit{text-align:center;padding:0 12px 120px;font-si
 <label>رمز<input id="pass" type="password" autocomplete="current-password" dir="ltr" required></label>
 <div class="actions"><button class="primary">ورود</button></div>
 </form>
-<div id="cloudBar" hidden><span id="cloudState" class="muted"></span>
-<div class="actions"><button type="button" id="syncBtn">همگام‌سازی</button><button type="button" id="logoutBtn">خروج از حساب</button></div></div>
 </section>
 <div class="stats">
 <div class="stat">خودروها<b id="cCars">۰</b></div>
@@ -233,6 +276,15 @@ footer{padding-bottom:8px}.credit{text-align:center;padding:0 12px 120px;font-si
 <div class="credit">ساخته‌شده توسط علیرضا شاعری<br><a class="btn" href="https://t.me/esalatorg" target="_blank" rel="noopener">✈️ پیام در تلگرام</a></div>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
+<button type="button" id="menuBtn" aria-label="تنظیمات" aria-expanded="false">☰</button>
+<div id="shade" hidden></div>
+<aside id="drawer" aria-label="تنظیمات" inert>
+<button type="button" id="menuClose" aria-label="بستن">✕</button>
+<div class="clock"><b id="clock"></b><span id="today"></span></div>
+<button type="button" id="themeBtn"></button>
+<div id="cloudBar" hidden><span id="cloudState" class="muted"></span>
+<div class="actions"><button type="button" id="syncBtn">همگام‌سازی</button><button type="button" id="logoutBtn">خروج از حساب</button></div></div>
+</aside>
 
 <script>
 const S=['تعویض روغن موتور','فیلتر روغن','فیلتر هوا','فیلتر کابین','فیلتر بنزین','روغن گیربکس','ضدیخ / آب رادیاتور','سایر خدمات'];
@@ -266,10 +318,20 @@ const later=m=>{const d=new Date();d.setDate(d.getDate()+Math.round(m*30.44));re
 const days=s=>s?Math.round((new Date(s+'T00:00:00')-new Date().setHours(0,0,0,0))/864e5):Infinity;
 const pill=s=>{const n=days(s);return !s?'':n<0?'<span class="pill late">موعد گذشته</span>':n<=14?'<span class="pill soon">نزدیک موعد</span>':'<span class="pill ok">در برنامه</span>'};
 
-function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function toast(t,undo){
+  const el=$('toast'),bad=/نشد|نکنید|وارد کنید|نیست|اول |دوباره وارد|کنید\.$/.test(t)&&!/پیامک ارسال شد،|ارسال شد،/.test(t);
+  let left=5;clearInterval(timer);
+  el.className=bad?'bad':'good';
+  el.innerHTML=`<b class="ring">${fa(left)}</b><span></span>${undo?'<button type="button">بازگرداندن</button>':''}`;
+  el.querySelector('span').textContent=(bad?'⚠️ ':'✅ ')+t.replace(/\s*✅/,'');
+  if(undo)el.querySelector('button').onclick=()=>{clearInterval(timer);el.hidden=true;undo()};
+  el.hidden=false;
+  timer=setInterval(()=>{if(--left<1){clearInterval(timer);el.hidden=true}else el.querySelector('.ring').textContent=fa(left)},1000);
+}
 function track(){const before=new Map((read(KEY,[])||[]).map(c=>[String(c.id),JSON.stringify(c)]));cars.forEach(c=>{const id=String(c.id);if(before.get(id)!==JSON.stringify(c))queue[id]=c;before.delete(id)});before.forEach((_,id)=>queue[id]=null);put('senatorQueue',queue)}
 function save(){track();const ok=store.set(KEY,JSON.stringify(cars));if(!ok)toast('ذخیره نشد! مرورگر اجازه ذخیره نمی‌دهد (حالت ناشناس را ببندید).');render();sync();return ok}
-function tab(t){['dash','form','list','due','shop'].forEach(x=>{$(x).hidden=x!==t;document.querySelector(`[data-tab="${x}"]`).classList.toggle('on',x===t)})}
+function tab(t){['dash','form','list','due','shop'].forEach(x=>{$(x).hidden=x!==t;document.querySelector(`[data-tab="${x}"]`).classList.toggle('on',x===t)});
+  const el=$(t);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
 
 const CARS={
 'خودروهای ایرانی':'پژو ۴۰۵,پژو پارس,پژو ۲۰۶,پژو ۲۰۶ SD,پژو ۲۰۷,پژو ۲۰۰۸,پژو RD / روآ,سمند,سورن,دنا,دنا پلاس,رانا,رانا پلاس,تارا,ری‌را,آریسان,هایما S5,هایما S7,هایما ۸S,هایما ۷X,پراید صبا,پراید ۱۳۱,پراید ۱۳۲,پراید ۱۴۱,پراید ۱۱۱,پراید ۱۵۱ وانت,تیبا,تیبا ۲,ساینا,کوییک,شاهین,سهند,اطلس,آریا,زامیاد,پادرا,کارون,پیکان,پیکان وانت',
@@ -460,7 +522,7 @@ $('stockList').onclick=e=>{
   if(a==='edit'){$('sItem').value=k;$('sItem').onchange();$('sQty').focus();$('sItem').scrollIntoView({block:'center'});return}
   if(a==='del'){if(!confirm('«'+k+'» از انبار حذف شود؟'))return;delete items[k]}
   else{v.qty=Math.max(0,Math.round((v.qty+(a==='plus'?1:-1))*100)/100);if(!low(v))v.alerted=false}
-  putStock(items);if(save())stockAlert();
+  putStock(items);if(save()){toast(a==='del'?'«'+k+'» حذف شد.':'موجودی «'+k+'»: '+fa(v.qty));stockAlert()}
 };
 $('debtList').onclick=async e=>{
   const b=e.target.closest('[data-debt]');if(!b)return;
@@ -539,7 +601,8 @@ document.addEventListener('click',e=>{
   if(b.dataset.act==='receipt'){showSheet(c);return}
   if(b.dataset.act==='sms'){sendSms(c,b);return}
   if(b.dataset.act==='cancel'){cancelVisit(c);return}
-  if(b.dataset.act==='del'){if(confirm('پرونده «'+c.name+'» حذف شود؟')){cars=cars.filter(x=>x!==c);putTrash([{c,at:iso(new Date())},...trash()]);save();openForm('new');tab('list')}}
+  if(b.dataset.act==='del'){if(confirm('پرونده «'+c.name+'» حذف شود؟')){cars=cars.filter(x=>x!==c);putTrash([{c,at:iso(new Date())},...trash()]);const ok=save();openForm('new');tab('list');
+    if(ok)toast('پرونده «'+c.name+'» حذف شد.',()=>{if(!session)return;putTrash(trash().filter(t=>String(t.c.id)!==String(c.id)));cars=[c,...cars.filter(x=>x.id!==c.id)];if(save())toast('بازگردانده شد.')})}}
   else openForm(b.dataset.act,c);
 });
 let showAll=false,sending=false;
@@ -581,7 +644,15 @@ document.addEventListener('click',e=>{
 const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';
 const themeLabel=()=>$('themeBtn').textContent=isDark()?'☀️ حالت روز':'🌙 حالت شب';
 $('themeBtn').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('senatorTheme',t);themeLabel()};
+const savedTheme=store.get('senatorTheme');
+if(savedTheme==='dark'||savedTheme==='light')document.documentElement.dataset.theme=savedTheme;
 themeLabel();
+const menu=open=>{$('drawer').classList.toggle('open',open);$('drawer').inert=!open;$('shade').hidden=!open;$('menuBtn').setAttribute('aria-expanded',open)};
+$('menuBtn').onclick=()=>menu(true);$('menuClose').onclick=$('shade').onclick=()=>menu(false);
+$('logoutBtn').addEventListener('click',()=>menu(false));
+const tick=()=>{const d=new Date();$('clock').textContent=d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  $('today').textContent=d.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})};
+tick();setInterval(tick,1000);
 const SEASONS=[
 ['🌸 بهار','بهارتان مبارک 🌸🌱\nپیش از سفرهای نوروزی و بهاری، روغن، فیلترها و آب رادیاتور خودرو را بررسی کنید 🚗✨\nمنتظر دیدارتان هستیم 💐'],
 ['☀️ تابستان','تابستان خوبی داشته باشید ☀️🍉\nگرما به موتور فشار می‌آورد؛ روغن، ضدیخ و فیلتر هوا را پیش از سفر چک کنید 🌡️🚗\nسفرتان بی‌خطر 🏖️'],
@@ -641,9 +712,11 @@ async function auth(type,body){
 }
 function cloudUI(msg){
   document.body.classList.toggle('locked',!session);
-  $('cloud').hidden=!(SB_URL&&SB_KEY);
+  $('cloud').hidden=!(SB_URL&&SB_KEY)||!!session;
   $('loginForm').hidden=!!session;$('cloudBar').hidden=!session;
   const n=Object.keys(queue).length;
+  if(msg&&msg.startsWith('اتصال برقرار نشد'))toast(msg);
+  $('menuBtn').classList.toggle('pend',!!session&&n>0);
   $('cloudState').textContent=msg||(n?fa(n)+' تغییر هنوز ارسال نشده است.':'اطلاعات آنلاین ذخیره شده است ✅');
 }
 async function push(){
