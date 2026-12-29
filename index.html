@@ -246,14 +246,14 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 <p class="muted">برای امنیت، هر بار که برنامه را باز می‌کنید باید دوباره وارد شوید.</p>
 </footer>
 </main>
-<div class="credit">ساخته‌شده توسط علیرضا شاعری<br><a class="btn" href="https://t.me/esalatorg" target="_blank" rel="noopener">✈️ پیام در تلگرام</a></div>
+<div class="credit">ساخته‌شده توسط علیرضا شاعری<br><a class="btn" href="https://t.me/esalatorg" target="_blank" rel="noopener">✈️ پیام در تلگرام</a> <a class="btn insta" href="https://www.instagram.com/alirrezea?lqvp=MWhqdXU5MDBmaW8zMA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg> اینستاگرام</a></div>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" hidden></div>
 <button type="button" id="menuBtn" aria-label="تنظیمات" aria-expanded="false">☰</button>
 <div id="shade" hidden></div>
 <aside id="drawer" aria-label="تنظیمات" inert>
 <button type="button" id="menuClose" aria-label="بستن">✕</button>
-<div class="clock"><b id="clock"></b><span id="today"></span><span id="event" style="display:block;margin-top:6px;color:#ffd36a"></span></div>
+<div class="clock"><b id="clock"></b><span id="today"></span><span id="event" style="display:block;margin-top:6px;font-weight:800"></span></div>
 <button type="button" id="themeBtn"></button>
 <div id="cloudBar" hidden><span id="cloudState" class="muted"></span>
 <div class="actions"><button type="button" id="syncBtn">همگام‌سازی</button><button type="button" id="logoutBtn">خروج از حساب</button></div></div>
@@ -1525,25 +1525,28 @@ document.addEventListener('click',e=>{
 </style>
 <script>
 // ── متن‌های آماده برای پیامک بدهی و یادآوری ──
-const TPL={debt:[
-['دوستانه','{name} عزیز، سلام 👋\nمانده حساب شما {amount} تومان است. هر وقت فرصت داشتید تسویه بفرمایید. سپاس 🙏'],
-['رسمی','{name} گرامی\nبدین‌وسیله مانده بدهی شما به مبلغ {amount} تومان اعلام می‌شود. خواهشمند است نسبت به تسویه اقدام فرمایید.'],
-['پیگیری دوم','{name} عزیز، پیرو پیام قبلی، مبلغ {amount} تومان هنوز تسویه نشده است. لطفاً در اولین فرصت واریز کنید.'],
-['مهلت سه روزه','{name} گرامی، لطفاً مبلغ {amount} تومان را تا سه روز آینده تسویه بفرمایید. متشکریم.'],
-['پرداخت قسطی','{name} عزیز، مانده شما {amount} تومان است. اگر پرداخت یکجا سخت است، برای قسط‌بندی تماس بگیرید.'],
-['تشکر و یادآوری','{name} عزیز، از همراهی شما ممنونیم 🌹 مانده حساب: {amount} تومان']],
-due:[
-['دوستانه','{name} عزیز، سلام 👋\nوقت سرویس {model} شما نزدیک است. منتظر دیدارتان هستیم 🚗'],
-['رسمی','{name} گرامی\nموعد تعویض روغن خودروی {model} شما فرا رسیده است. لطفاً جهت مراجعه اقدام فرمایید.'],
-['موعد گذشته','{name} عزیز، موعد سرویس {model} شما گذشته است. برای سلامت موتور زودتر مراجعه کنید ⚠️'],
-['دعوت به نوبت','{name} عزیز، برای سرویس {model} نوبت بگیرید تا بدون معطلی انجام شود.'],
-['پیش از سفر','{name} عزیز، پیش از سفر، روغن و فیلترهای {model} خود را بررسی کنید. در خدمتیم 🛣️'],
-['کوتاه','{name} عزیز، وقت سرویس {model} رسیده است. 🔧']]};
+const TPL={due:[
+['صمیمی','سلام 👋','وقت سرویس خودروی {model} شما نزدیک است یا رسیده است.','با سرویس به‌موقع، موتور خودرویتان سالم‌تر و پرقدرت‌تر می‌ماند 🔧','برای رزرو نوبت با شماره 09369690633 تماس بگیرید 📅'],
+['رسمی','با سلام و احترام','به استحضار می‌رساند موعد سرویس خودروی {model} جنابعالی فرا رسیده است.','انجام به‌موقع سرویس، از استهلاک و هزینه‌های ناخواسته جلوگیری می‌کند.','خواهشمند است جهت هماهنگی با شماره 09369690633 تماس حاصل فرمایید.'],
+['شوخ','سلام سلام 😄','{model} شما پیغام داده که دلش روغن تازه می‌خواهد!','موتورِ خوشحال یعنی رانندگی بی‌دردسر 🚀','یک زنگ به 09369690633 بزنید و نوبتش را بگیرید 📞'],
+['هشدار','توجه ⚠️','موعد سرویس خودروی {model} شما رسیده و تأخیر توصیه نمی‌شود.','روغن کهنه می‌تواند به موتور آسیب جدی بزند.','همین امروز با 09369690633 برای نوبت تماس بگیرید.'],
+['دلسوزانه','سلام، امیدواریم حالتان خوب باشد 🌷','برای اینکه در راه نمانید، وقت سرویس {model} شما را یادآوری می‌کنیم.','خیال آسوده‌ی شما و خانواده برای ما مهم است.','هر زمان راحت بودید با 09369690633 تماس بگیرید.'],
+['کوتاه','سلام 👋','وقت سرویس {model} رسیده است.','سرویس سریع و دقیق 🔧','نوبت: 09369690633']],
+debt:[
+['صمیمی','سلام 👋','مانده حساب شما {amount} تومان است.','هر وقت فرصت داشتید تسویه بفرمایید، سپاس از همراهی شما 🙏','برای هماهنگی با شماره 09369690633 تماس بگیرید.'],
+['رسمی','با سلام و احترام','به استحضار می‌رساند مانده بدهی جنابعالی {amount} تومان است.','خواهشمند است نسبت به تسویه آن اقدام فرمایید.','جهت هماهنگی با شماره 09369690633 تماس حاصل فرمایید.'],
+['پیگیری','سلام مجدد','پیرو پیام قبلی، مبلغ {amount} تومان هنوز تسویه نشده است.','لطفاً در اولین فرصت واریز بفرمایید.','پس از واریز با 09369690633 اطلاع دهید.'],
+['مهلت‌دار','سلام و وقت بخیر ⏳','لطفاً مبلغ {amount} تومان را تا سه روز آینده تسویه بفرمایید.','از خوش‌حسابی شما سپاسگزاریم.','در صورت نیاز با 09369690633 تماس بگیرید.'],
+['همدلانه','سلام، امیدواریم حالتان خوب باشد 🌷','مانده حساب شما {amount} تومان است.','اگر پرداخت یکجا سخت است، درباره‌ی قسط‌بندی صحبت کنیم.','با شماره 09369690633 در تماس باشید.'],
+['کوتاه','سلام 👋','بدهی شما: {amount} تومان.','سپاس 🌹','تماس: 09369690633']]};
 function composer(kind,c){
-  const fill=t=>t.replace('{name}',c.name).replace('{model}',c.model).replace('{amount}',fa(c.debt||0))+'\n📞 09369690633'+(kind==='debt'?`\nکارت ${BANK} به نام ${CARD_NAME}:\n${CARD}`:'');
+  const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
+  const fill=([,hi,main,tip,call])=>{const m=main.replace('{model}',c.model).replace('{amount}',fa(c.debt||0));
+    const mid=kind==='due'?`🚗 ${m}${names?'\n🛢️ خدمات: '+names:''}${oilName(c.oil)?'\nروغن قبلی: '+oilName(c.oil):''}`:`💳 ${m}\n🚗 خودرو: ${c.model}\n🏦 کارت ${BANK} به نام ${CARD_NAME}:\n${CARD}`;
+    return `${c.name} عزیز، ${hi}\n${mid}\n✨ ${tip}\n\n📞 ${call}\n${SIGN}`};
   sheet(`<h2>پیامک به ${esc(c.name)}</h2><label>متن آماده<select id="tplSel">${TPL[kind].map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label>متن (قابل ویرایش)<textarea id="tplText" rows="8" maxlength="500" style="width:100%;font:inherit"></textarea></label><div class="actions"><button type="button" class="primary" id="tplSend">ارسال از پنل وب</button><a class="btn" id="tplPhone">ارسال با گوشی</a></div>`);
   const box=$('tplText'),link=()=>$('tplPhone').href=smsLink(c,box.value);
-  $('tplSel').onchange=()=>{box.value=fill(TPL[kind][$('tplSel').value][1]);link()};
+  $('tplSel').onchange=()=>{box.value=fill(TPL[kind][$('tplSel').value]);link()};
   box.oninput=link;$('tplSel').onchange();
   $('tplSend').onclick=async e=>{
     const msg=box.value.trim(),id=String(c.id),b=e.target;if(!msg||!confirm('این متن برای «'+c.name+'» ارسال شود؟'))return;
@@ -1563,6 +1566,49 @@ function tplButtons(){
 }
 ['debtList','dueList'].forEach(k=>new MutationObserver(tplButtons).observe($(k),{childList:true,subtree:true}));
 tplButtons();
+</script>
+<style>
+#event{color:#0b3d24}:root[data-theme="dark"] #event{color:#57c48c}
+#drawer .hatch{margin:6px 0}#drawer .hatch .actions{padding:6px}
+#horn{font-size:18px}#horn.on{animation:honk .25s linear 6}@keyframes honk{25%{transform:rotate(-14deg) scale(1.15)}75%{transform:rotate(14deg) scale(1.15)}}
+.insta{gap:6px;color:#fff!important;border:0!important;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)!important}
+.fill3{background-image:linear-gradient(rgba(255,138,0,.45),rgba(255,138,0,.45))!important;background-repeat:no-repeat!important;background-position:left!important;animation:fill3 3s linear forwards!important}
+@keyframes fill3{from{background-size:0% 100%}to{background-size:100% 100%}}
+@media (prefers-reduced-motion:no-preference){
+#drawer.open .links>*,#drawer.open .hatch,#drawer.open .clock{animation:slideIn .5s cubic-bezier(.2,.9,.3,1.3) backwards}
+#drawer.open .hatch{animation-delay:.12s}
+.hatch[open]>:not(summary){animation:pop .4s cubic-bezier(.2,.9,.3,1.3) backwards}
+main>section:not([hidden])>*{animation:rise .5s ease backwards}
+main>section:not([hidden])>:nth-child(2){animation-delay:.08s}main>section:not([hidden])>:nth-child(3){animation-delay:.16s}main>section:not([hidden])>:nth-child(n+4){animation-delay:.24s}
+nav button.on::before{animation:bounce .6s ease}
+button:active,.btn:active{transform:scale(.95)}
+#bell .badge:not(:empty){animation:pulse 1.6s ease-in-out infinite}
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}}
+@keyframes pop{from{opacity:0;transform:translateY(-12px) scale(.94)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes bounce{35%{transform:translateY(-7px) scale(1.2)}70%{transform:translateY(1px)}}
+@keyframes pulse{50%{transform:scale(1.25)}}
+</style>
+<script>
+// ── گروه‌های تنظیمات داخل کادر هاشور ──
+function hatch(title,box){const d=document.createElement('details');d.className='hatch';d.innerHTML=`<summary>${title}</summary>`;box.before(d);d.append(box)}
+$('drawer').querySelectorAll('h3').forEach(h=>{const box=h.nextElementSibling;if(box?.classList.contains('actions')){hatch(h.textContent,box);h.remove()}});
+hatch('👤 حساب و همگام‌سازی',$('cloudBar').querySelector('.actions'));
+// ── پر شدن ۳ ثانیه‌ای دکمه‌ها ──
+document.addEventListener('click',e=>{const b=e.target.closest('button,.btn,summary');if(!b||b.id==='shade')return;
+  b.classList.remove('fill3');void b.offsetWidth;b.classList.add('fill3');clearTimeout(b.fillT);b.fillT=setTimeout(()=>b.classList.remove('fill3'),3200)},true);
+// ── بوق کامیون (ساخته‌شده با صدای مصنوعی) ──
+let audio;
+function horn(){
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
+  const out=audio.createGain(),lp=audio.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.connect(out);out.connect(audio.destination);
+  const t=audio.currentTime;out.gain.setValueAtTime(0,t);
+  [[0,.35],[.5,1.6]].forEach(([a,z])=>{out.gain.setValueAtTime(0,t+a);out.gain.linearRampToValueAtTime(.16,t+a+.05);out.gain.setValueAtTime(.16,t+z-.1);out.gain.linearRampToValueAtTime(0,t+z)});
+  [185,186.5,233,277,370].forEach(f=>{const o=audio.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.12);o.connect(lp);o.start(t);o.stop(t+1.65)});
+}
+document.querySelector('header .hero').insertAdjacentHTML('beforeend','<button type="button" id="horn" class="hbtn" aria-label="بوق کامیون">📯</button>');
+$('horn').onclick=e=>{const b=e.currentTarget;horn();b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
 </script>
 </body>
 </html>
