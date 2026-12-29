@@ -364,7 +364,7 @@ $('carForm').onsubmit=e=>{
   if(sel.includes(0)||sel.includes(5))use(oil.brand,qty);
   sel.filter(i=>i&&i<7&&!(i===5&&!sel.includes(0))).forEach(i=>use(S[i],1));
   const debt=Math.max(0,(old?.debt||0)-(prev?.debt||0)+owe);
-  if(mode!=='edit')history.push({date:iso(new Date()),km,services:sel.map(i=>S[i]),oil,price,debt:owe,qty,used});
+  if(mode!=='edit')history.push({at:new Date().toISOString(),first:!old,date:iso(new Date()),km,services:sel.map(i=>S[i]),oil,price,debt:owe,qty,used});
   else if(history.length)history.push({...history.pop(),oil,price,debt:owe,qty,used});
   const obj={...old,tag:$('tag').value,oil,debt,id:old?.id||String(Date.now()),name,phone:num($('phone').value),model,plate:$('plate').value.trim(),km,
     services:mode==='edit'?items:{...old?.services,...items},history,updated:new Date().toISOString()};
@@ -543,7 +543,7 @@ function render(){
   const found=people().filter(c=>norm([c.name,c.phone,c.model,c.plate].join(' ')).includes(q)&&(!$('tagFilter').value||tagOf(c)===$('tagFilter').value));
   $('cars').innerHTML=found.map(c=>`<article class="card cust"><details data-cust="${esc(c.id)}" ${opened.has(String(c.id))?'open':''}><summary><span>${esc(c.name)} ${tagOf(c)?`<span class="pill tag">${tagOf(c)}</span>`:''}</span></summary>
     <div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>${oilName(c.oil)?`<div class="muted">روغن: ${esc(oilName(c.oil))}</div>`:''}${smsNote(c)}${serviceLines(c)}
-    <details class="line"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}</div>`).join('')}</details>
+    <details class="line"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}${h.at?`<br>${h.first?'ثبت پرونده و مراجعه':'ثبت مراجعه'}: ${new Date(h.at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'})}`:''}</div>`).join('')}</details>
     <div class="actions">${['visit:مراجعه جدید','receipt:رسید و تشکر','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}<button type="button" data-log="${esc(c.id)}">فعالیت‌ها</button></div></details></article>`).join('')
     ||'<div class="card muted">خودرویی پیدا نشد. از «ثبت سرویس» اولین مشتری را ثبت کنید.</div>';
   const month=d=>new Date(d+'T12:00:00').toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'numeric'});
@@ -1269,6 +1269,49 @@ VIEWS.set=()=>{
 };
 const paintBase=paint;paint=function(){paintBase();brand()};
 brand();
+</script>
+<style id="lux">
+@media screen{
+:root:root{--bg:#f1f1ec;--solid:#fdfdfa;--card:#fdfdfa;--line:#b08a4633;--text:#10231f;--muted:#5f716a;--oil:#b98a35;--oil2:#97691c;--c:#146052;--blue:#146052;--r:20px;--r2:14px;--shade:0 14px 30px -24px #0f3b3466}
+:root:root[data-theme=dark]{--bg:#061a17;--solid:#0c2a25;--card:#0c2a25;--line:#d8ad5c33;--text:#f0f0e8;--muted:#95aba3;--oil:#dcb066;--oil2:#c3913f;--c:#dcb066;--blue:#e3c384;--shade:none}
+body{background:var(--bg)!important}
+.card,.stat{border:1px solid var(--line);box-shadow:var(--shade)}
+.fold>summary{cursor:pointer;display:block;position:relative;padding-left:28px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"‹";position:absolute;left:4px;top:0;color:var(--oil);font-size:26px}
+.fold[open]>summary::after{transform:rotate(-90deg)}
+#drawer .links{display:block}
+#drawer .links .ni{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 4px;color:var(--text);box-shadow:none}
+#drawer .links .ni::after{content:"‹";color:var(--oil);font-size:20px}
+}
+@media screen and (max-width:759px){
+nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid #d8ad5c66;border-radius:24px;background:#0b2b26;box-shadow:0 12px 30px -10px #000a}
+nav button{color:#cdd8d2!important;background:none!important;box-shadow:none!important}
+nav button.on{color:#0b2b26!important;background:#dcb066!important;border-radius:18px}
+}
+</style>
+<script>
+(()=>{
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),btn=document.getElementById('themeBtn');
+const names={auto:'⚙️ حالت خودکار (مثل گوشی)',light:'☀️ حالت روز',dark:'🌙 حالت شب'},next={auto:'light',light:'dark',dark:'auto'};
+let mode=store.get('senatorTheme');if(!names[mode])mode='auto';
+const apply=()=>{root.dataset.theme=mode==='auto'?(mq.matches?'dark':'light'):mode;if(btn.textContent!==names[mode])btn.textContent=names[mode]};
+btn.onclick=()=>{mode=next[mode];store.set('senatorTheme',mode);apply();if(typeof toast==='function')toast(names[mode])};
+mq.addEventListener('change',apply);
+new MutationObserver(apply).observe(btn,{childList:true});
+apply();
+const open=new Set(),list=document.getElementById('dueList');
+function fold(){
+ list.querySelectorAll('article.card:not([data-fold])').forEach(a=>{
+  a.dataset.fold=1;
+  const id=a.querySelector('[data-id]')?.dataset.id||a.querySelector('b')?.textContent;
+  const d=document.createElement('details'),s=document.createElement('summary');
+  d.className='fold';s.append(...[...a.children].slice(0,2));d.append(s,...a.childNodes);a.append(d);
+  d.open=open.has(id);d.addEventListener('toggle',()=>d.open?open.add(id):open.delete(id));
+ });
+}
+new MutationObserver(fold).observe(list,{childList:true});fold();
+})();
 </script>
 </body>
 </html>
