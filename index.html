@@ -421,7 +421,7 @@ function receipt(c){
   return `🧾 رسید سرویس\nتاریخ: ${jd(h.date)}\nمشتری: ${c.name}\nخودرو: ${c.model}\nپلاک: ${c.plate||'—'}\nکیلومتر: ${fa(h.km||c.km)}\nخدمات: ${(h.services||[]).join('، ')}\nروغن: ${oilName(h.oil||c.oil)||'—'}\nمبلغ: ${h.price?fa(h.price)+' تومان':'—'}\n${SIGN}\n📞 09369690633`;
 }
 function showSheet(c){
-  $('sheet').innerHTML=`<div class="card"><pre class="receipt">${esc(receipt(c))}</pre><div class="actions">${num(c.phone)?`<button type="button" class="primary" id="thanksBtn">پیامک تشکر</button><a class="btn" href="${smsLink(c,receipt(c))}">ارسال رسید</a>`:''}<button type="button" id="printBtn">چاپ</button><button type="button" id="closeBtn">بستن</button></div></div>`;
+  $('sheet').innerHTML=`<div class="card">${invoice(invData(c))}<div class="actions">${num(c.phone)?`<button type="button" class="primary" id="thanksBtn">پیامک تشکر</button><a class="btn" href="${smsLink(c,receipt(c))}">ارسال رسید</a>`:''}<button type="button" id="printBtn">چاپ</button><button type="button" id="closeBtn">بستن</button></div></div>`;
   $('sheet').hidden=false;
   $('printBtn').onclick=()=>print();
   if($('thanksBtn'))$('thanksBtn').onclick=async e=>{
@@ -938,7 +938,7 @@ async function loadAppts(){
   try{const r=await api('/rest/v1/appointments?select=*&order=created_at.desc&limit=50');
     const fresh=r.filter(a=>a.status==='new'&&!appts.some(x=>x.id===a.id)).length,had=apptState==='ok';
     const changed=apptState!=='ok'||JSON.stringify(r)!==JSON.stringify(appts);appts=r;apptState='ok';
-    if(had&&fresh)toast('درخواست نوبت جدید رسید.');if(changed&&session)renderDash()}
+    if(had&&fresh){toast('درخواست نوبت جدید رسید.');newBooking()}if(changed&&session)renderDash()}
   catch(e){const s=e.status===404?'sql':'net';if(s!==apptState){apptState=s;if(session)renderDash()}}
 }
 const ST={new:['در انتظار','soon'],ok:['تأیید شد','ok'],no:['رد شد','late']};
@@ -1096,7 +1096,7 @@ const applyFall=()=>{const f=$('fall');if(f)f.style.display=on('fall')?'':'none'
 const baseSync=sync;
 sync=function(){const p=baseSync();return p&&p.then(()=>{applyFall();setTimeout(()=>{runFlows();loadAppts()},0)})};
 $('drawer').insertAdjacentHTML('beforeend','<h3>🧩 سیستم</h3><div class="actions"><button type="button" data-x="build">چیدمان داشبورد</button><button type="button" data-x="flows">گردش‌کار خودکار</button><button type="button" data-x="plugins">افزونه‌ها</button></div>');
-setInterval(()=>{if(!document.hidden)loadAppts();if(!session){appts=[];apptState=''}},20000);
+setInterval(()=>{if(!document.hidden)loadAppts();if(!session){appts=[];apptState=''}},10000);
 </script>
 <script>
 // ── پوسته‌ی پنل: منو، هدر، صفحه‌های جدید ──
@@ -1596,7 +1596,7 @@ function hatch(title,box){const d=document.createElement('details');d.className=
 $('drawer').querySelectorAll('h3').forEach(h=>{const box=h.nextElementSibling;if(box?.classList.contains('actions')){hatch(h.textContent,box);h.remove()}});
 hatch('👤 حساب و همگام‌سازی',$('cloudBar').querySelector('.actions'));
 // ── پر شدن ۳ ثانیه‌ای دکمه‌ها ──
-document.addEventListener('click',e=>{const b=e.target.closest('button,.btn,summary');if(!b||b.id==='shade')return;
+document.addEventListener('click',e=>{const b=e.target.closest('#drawer button,#drawer .btn,#drawer summary');if(!b)return;
   b.classList.remove('fill3');void b.offsetWidth;b.classList.add('fill3');clearTimeout(b.fillT);b.fillT=setTimeout(()=>b.classList.remove('fill3'),3200)},true);
 // ── بوق کامیون (ساخته‌شده با صدای مصنوعی) ──
 let audio;
@@ -1609,6 +1609,59 @@ function horn(){
 }
 document.querySelector('header .hero').insertAdjacentHTML('beforeend','<button type="button" id="horn" class="hbtn" aria-label="بوق کامیون">📯</button>');
 $('horn').onclick=e=>{const b=e.currentTarget;horn();b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
+</script>
+<style>
+.brand{display:inline-block;padding:8px 14px;border-radius:14px;border:1px solid #d4a24a88;background:linear-gradient(145deg,#2a2112,#0d0b07);box-shadow:0 1px 0 #6b5020,0 3px 0 #574019,0 5px 0 #433012,0 12px 18px #0007;transform-style:preserve-3d}
+.brand h1{color:#ffd879!important;text-shadow:0 1px #b8862f,0 2px #8a6220,0 3px #5e4214,0 6px 8px #000a}.brand *{color:#f3e3bc}
+@media (prefers-reduced-motion:no-preference){.brand{animation:tilt 6s ease-in-out infinite}.card{transition:box-shadow .3s}.card:hover{box-shadow:0 0 0 1px #d4a24a88,0 0 24px #d4a24a44}}
+@keyframes tilt{0%,100%{transform:perspective(500px) rotateY(-12deg) rotateX(5deg)}50%{transform:perspective(500px) rotateY(12deg) rotateX(-3deg)}}
+.inv{border-radius:16px;padding:18px;color:#f1f4f2;background:radial-gradient(120% 70% at 20% 0,#2f5a35,#111214 70%,#0a0a0c);margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv header{all:unset;display:block;text-align:center}.inv header img{width:56px;border-radius:12px}.inv h2{margin:6px 0;color:#fff}
+.inv .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.inv .r span{color:#aab5ae}.inv hr{border:0;border-top:1px solid #ffffff22}.inv .tot b{color:#5dfc73;font-size:20px}
+.inv .qr{width:160px;margin:12px auto 0;background:#fff;padding:8px;border-radius:10px}.inv .qr svg{width:100%;height:auto;display:block}
+#invView{position:fixed;inset:0;z-index:100;overflow:auto;background:#0a0a0c;padding:20px 12px}#invView .inv{max-width:420px;margin:auto}
+.cphoto{width:52px;height:52px;object-fit:cover;border-radius:10px;border:2px solid #35b7ff;box-shadow:0 0 12px #35b7ff88;margin-inline-end:8px;vertical-align:middle}
+#bell.ring2{animation:radar 1s ease-out 6}@keyframes radar{from{box-shadow:0 0 0 0 #c8103ccc}to{box-shadow:0 0 0 18px #c8103c00}}
+#player audio{width:100%}
+</style>
+<script>
+// ── فاکتور دیجیتال و مشاهده آنلاین ──
+function invData(c){const h=(c.history||[]).at(-1)||{};return{n:c.name,m:c.model,p:c.plate,k:h.km||c.km,d:h.date||iso(new Date()),s:h.services||[],o:oilName(h.oil||c.oil)||'',t:h.price||0}}
+function invoice(v,view){
+  const row=(a,b)=>`<div class="r"><span>${a}</span><b>${b}</b></div>`;let qr='';
+  if(!view)try{const u=location.href.split('#')[0]+'#inv='+btoa(unescape(encodeURIComponent(JSON.stringify(v)))),q=qrcode(0,'L');q.addData(u);q.make();qr=`<div class="qr">${q.createSvgTag({scalable:true})}</div><div style="text-align:center;font-size:12px">برای مشاهده آنلاین اسکن کنید</div>`}catch{}
+  return `<div class="inv"><header><img src="${document.querySelector('.logo').src}" alt=""><h2>تعویض روغنی سناتور</h2></header>${row('تاریخ',jd(v.d))}${row('مشتری',esc(v.n))}${row('خودرو',esc(v.m))}${row('پلاک',esc(v.p||'—'))}${row('کیلومتر',fa(v.k))}<hr>${v.s.map(x=>row(esc(x),'✓')).join('')}${v.o?row('روغن',esc(v.o)):''}<hr><div class="r tot"><span>مبلغ</span><b>${v.t?fa(v.t)+' تومان':'—'}</b></div>${qr}</div>`;
+}
+if(location.hash.startsWith('#inv='))try{const v=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(5)))));
+  v.s=(v.s||[]).map(String);v.k=+v.k||0;v.t=+v.t||0;v.d=/^\d{4}-\d\d-\d\d$/.test(v.d)?v.d:iso(new Date());
+  document.body.insertAdjacentHTML('beforeend',`<div id="invView">${invoice(v,true)}</div>`);$('splash')?.remove()}catch{}
+// ── عکس خودرو در پرونده ──
+function takePhoto(id){
+  const f=document.createElement('input');f.type='file';f.accept='image/*';f.capture='environment';
+  f.onchange=()=>{const img=new Image();img.onload=()=>{const c=cars.find(x=>String(x.id)===id),m=Math.min(img.width,img.height),cv=document.createElement('canvas');cv.width=cv.height=240;
+    cv.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);URL.revokeObjectURL(img.src);
+    c.photo=cv.toDataURL('image/jpeg',.7);c.updated=new Date().toISOString();if(save()){render();toast('عکس خودرو ثبت شد.')}};img.src=URL.createObjectURL(f.files[0])};
+  f.click();
+}
+function carExtras(){$('cars').querySelectorAll('details[data-cust]').forEach(d=>{
+  const id=d.dataset.cust,c=cars.find(x=>String(x.id)===id),a=d.querySelector(':scope>.actions');if(!c||!a||a.querySelector('.photoBtn'))return;
+  if(c.photo?.startsWith('data:image/jpeg'))d.querySelector('summary').insertAdjacentHTML('afterbegin',`<img class="cphoto" src="${esc(c.photo)}" alt="عکس خودرو">`);
+  const btn=(t,fn,cl)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className=cl;b.onclick=fn;a.append(b)};
+  btn('📷 عکس خودرو',()=>takePhoto(id),'photoBtn');btn('🧾 فاکتور',()=>showSheet(c),'invBtn')})}
+new MutationObserver(carExtras).observe($('cars'),{childList:true});carExtras();
+// ── اعلان رزرو جدید ──
+function newBooking(){
+  const b=$('bell');b.classList.remove('ring2');void b.offsetWidth;b.classList.add('ring2');badges();
+  try{horn()}catch{}
+  try{if(Notification.permission==='granted')new Notification('رزرو جدید',{body:'یک درخواست نوبت تازه ثبت شد.'})}catch{}
+}
+$('bell').addEventListener('click',()=>{try{if(Notification.permission==='default')Notification.requestPermission()}catch{}});
+// ── پخش‌کننده‌ی تصادفی از آهنگ‌های خود گوشی ──
+$('drawer').insertAdjacentHTML('beforeend','<details class="hatch" id="player"><summary>🎵 موسیقی</summary><label class="btn">انتخاب آهنگ‌ها<input type="file" accept="audio/*" multiple hidden id="songs"></label><button type="button" id="nextSong">⏭ آهنگ تصادفی بعدی</button><audio id="au" controls></audio></details>');
+let songs=[],cur=-1;
+const playRandom=()=>{if(!songs.length)return toast('اول آهنگ انتخاب کنید.');let i;do i=Math.floor(Math.random()*songs.length);while(songs.length>1&&i===cur);cur=i;
+  URL.revokeObjectURL($('au').src);$('au').src=URL.createObjectURL(songs[i]);$('au').play()};
+$('songs').onchange=e=>{songs=[...e.target.files];playRandom()};$('nextSong').onclick=playRandom;$('au').onended=playRandom;
 </script>
 </body>
 </html>
