@@ -1394,5 +1394,52 @@ const openShop=new Set();
 document.getElementById('stockList').addEventListener('click',e=>{if(e.target.closest('[data-stock="edit"]'))document.getElementById('stockForm').open=true},true);
 })();
 </script>
+<style id="atelier">
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;900&display=swap');
+@media screen{
+:root:root:root{--bg:#f3efe6;--solid:#fffdf8;--card:#fffdf8;--text:#17140f;--muted:#756c5d;--line:#a8844533;--oil:#a57a2c;--oil2:#86601b;--c:#8a6420;--blue:#8a6420;--field:#f1ebde;--shade:0 1px 0 #fff inset,0 22px 40px -30px #5a431455;--gold:linear-gradient(120deg,#f8e7b5,#c99d4d 45%,#f1d892 70%,#a97b2e)}
+:root:root:root[data-theme=dark]{--bg:#0b0b0d;--solid:#141418;--card:#141418;--text:#f3eee2;--muted:#9d968a;--line:#d9b36a2b;--oil:#d9b36a;--oil2:#c19a4f;--c:#e6c681;--blue:#e6c681;--field:#1d1d23;--shade:0 1px 0 #ffffff0d inset,0 24px 44px -28px #000}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:radial-gradient(120% 50% at 50% 0,#d9b36a26,transparent 70%),var(--bg)!important;background-attachment:fixed!important;line-height:1.9}
+header{background:#0b0b0d!important;color:#f3eee2!important;border-radius:0 0 34px 34px;border-bottom:1px solid #d9b36a66;overflow:hidden;box-shadow:0 26px 40px -30px #000}
+header::before{content:"";display:block;height:3px;background:var(--gold)}
+header .hero{flex-direction:column;text-align:center;gap:8px;padding-top:22px}
+header .logo{width:96px;height:96px;object-fit:contain;border-radius:50%;padding:5px;background:var(--gold);box-shadow:0 0 0 7px #d9b36a1f}
+header h1{font-weight:900;font-size:27px;margin:4px 0 0;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0;color:#b9b0a0;font-weight:300}
+header .road{display:none}
+header .services{justify-content:center;gap:6px;padding-bottom:18px}
+header .services span{background:none!important;border:1px solid #d9b36a40;border-radius:99px;color:#d8cfbd;font-size:11px;padding:2px 10px}
+.card,.stats.money .stat{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shade)}
+.card{padding:20px 18px;margin-bottom:16px;animation:rise .5s ease backwards}
+h2{font-weight:900;font-size:18px}
+h2::before{height:8px;width:8px;border-radius:1px;transform:rotate(45deg);vertical-align:.15em;background:var(--gold)}
+label{color:var(--muted);font-size:13px}
+input,select,textarea{background:var(--field)!important;color:var(--text)!important;border:1px solid transparent!important;border-radius:16px!important;min-height:50px;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--oil)!important;box-shadow:0 0 0 4px #d9b36a26;outline:0}
+.card button,.card .btn,footer button,#drawer button:not(.ni){border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--text);min-height:42px;padding-inline:18px;transition:transform .15s}
+.card button.primary{background:var(--gold)!important;color:#1b1408!important;border:0;font-weight:900;box-shadow:0 10px 22px -12px #c99d4d}
+.card button.danger{color:#d9645c!important;border-color:#d9645c66}
+button:active,.btn:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--oil);outline-offset:2px}
+.line{border-color:var(--line)}
+.pill{border-radius:99px;padding:2px 12px}
+.stats.money .stat{text-align:center;padding:18px 10px}
+.stats.money .stat b{display:block;font-size:26px;font-weight:900;color:var(--c)}
+.stats:not(.money) .stat{background:radial-gradient(circle,#111114 58%,transparent 59%),conic-gradient(from 225deg,#8f6420,#f8e7b5 270deg,#d9b36a26 0);box-shadow:0 14px 26px -16px #000}
+.card.cust{background:repeating-linear-gradient(115deg,#ffffff06 0 1px,transparent 1px 7px),linear-gradient(145deg,#222229,#0d0d10);border-color:#d9b36a66}
+.card.cust.vip{background:repeating-linear-gradient(115deg,#fff1 0 1px,transparent 1px 7px),linear-gradient(145deg,#5b451b,#191207)}
+.cust>details>summary{font-weight:900;font-size:17px}
+#drawer{background:var(--solid)}
+#splash{background:radial-gradient(circle at 50% 38%,#29231a,#060607 70%)!important}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+}
+@media screen and (max-width:759px){
+nav{background:#111114e8!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:#d9b36a55!important}
+nav button{color:#a9a294!important}
+nav button.on{background:none!important;color:#f1d892!important}
+nav [data-tab=form]{color:#1b1408!important;background:var(--gold)!important;border:4px solid #111114!important}
+}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
 </body>
 </html>
