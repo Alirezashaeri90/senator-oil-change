@@ -1545,13 +1545,15 @@ debt:[
 ['کوتاه','سلام 👋','بدهی شما: {amount} تومان.','سپاس 🌹','تماس: 09369690633']]};
 function composer(kind,c){
   const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
+  let card=BANKS[0];
   const fill=([,hi,main,tip,call])=>{const m=main.replace('{model}',c.model).replace('{amount}',fa(c.debt||0));
-    const mid=kind==='due'?`🚗 ${m}${names?'\n🛢️ خدمات: '+names:''}${oilName(c.oil)?'\nروغن قبلی: '+oilName(c.oil):''}`:`💳 ${m}\n🚗 خودرو: ${c.model}\n🏦 کارت ${BANK} به نام ${CARD_NAME}:\n${CARD}`;
+    const mid=kind==='due'?`🚗 ${m}${names?'\n🛢️ خدمات: '+names:''}${oilName(c.oil)?'\nروغن قبلی: '+oilName(c.oil):''}`:`💳 ${m}\n🚗 خودرو: ${c.model}\n🏦 کارت ${card[2]} به نام ${card[1]}:\n${card[0]}`;
     return `${c.name} عزیز، ${hi}\n${mid}\n✨ ${tip}\n\n📞 ${call}\n${SIGN}`};
-  sheet(`<h2>پیامک به ${esc(c.name)}</h2><label>متن آماده<select id="tplSel">${TPL[kind].map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label>متن (قابل ویرایش)<textarea id="tplText" rows="8" maxlength="500" style="width:100%;font:inherit"></textarea></label><div class="actions"><button type="button" class="primary" id="tplSend">ارسال از پنل وب</button><a class="btn" id="tplPhone">ارسال با گوشی</a></div>`);
+  sheet(`<h2>پیامک به ${esc(c.name)}</h2><label>متن آماده<select id="tplSel">${TPL[kind].map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></label>${kind==='debt'?`<label>کارت واریز<select id="cardSel">${BANKS.map((b,i)=>`<option value="${i}">${b[2]} — ${b[1]}</option>`).join('')}</select></label>`:''}<label>متن (قابل ویرایش)<textarea id="tplText" rows="8" maxlength="500" style="width:100%;font:inherit"></textarea></label><div class="actions"><button type="button" class="primary" id="tplSend">ارسال از پنل وب</button><a class="btn" id="tplPhone">ارسال با گوشی</a></div>`);
   const box=$('tplText'),link=()=>$('tplPhone').href=smsLink(c,box.value);
   $('tplSel').onchange=()=>{box.value=fill(TPL[kind][$('tplSel').value]);link()};
   box.oninput=link;$('tplSel').onchange();
+  if($('cardSel'))$('cardSel').onchange=()=>{card=BANKS[$('cardSel').value];$('tplSel').onchange()};
   $('tplSend').onclick=async e=>{
     const msg=box.value.trim(),id=String(c.id),b=e.target;if(!msg||!confirm('این متن برای «'+c.name+'» ارسال شود؟'))return;
     b.disabled=true;
@@ -1615,10 +1617,7 @@ document.querySelector('header .hero').insertAdjacentHTML('beforeend','<button t
 $('horn').onclick=e=>{const b=e.currentTarget;horn();b.classList.remove('on');void b.offsetWidth;b.classList.add('on')};
 </script>
 <style>
-.brand{display:inline-block;padding:8px 14px;border-radius:14px;border:1px solid #d4a24a88;background:linear-gradient(145deg,#2a2112,#0d0b07);box-shadow:0 1px 0 #6b5020,0 3px 0 #574019,0 5px 0 #433012,0 12px 18px #0007;transform-style:preserve-3d}
-.brand h1{color:#ffd879!important;text-shadow:0 1px #b8862f,0 2px #8a6220,0 3px #5e4214,0 6px 8px #000a}.brand *{color:#f3e3bc}
-@media (prefers-reduced-motion:no-preference){.brand{animation:tilt 6s ease-in-out infinite}.card{transition:box-shadow .3s}.card:hover{box-shadow:0 0 0 1px #d4a24a88,0 0 24px #d4a24a44}}
-@keyframes tilt{0%,100%{transform:perspective(500px) rotateY(-12deg) rotateX(5deg)}50%{transform:perspective(500px) rotateY(12deg) rotateX(-3deg)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .3s}.card:hover{box-shadow:0 0 0 1px #d4a24a88,0 0 24px #d4a24a44}}
 .inv{border-radius:16px;padding:18px;color:#f1f4f2;background:radial-gradient(120% 70% at 20% 0,#2f5a35,#111214 70%,#0a0a0c);margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .inv header{all:unset;display:block;text-align:center}.inv header img{width:56px;border-radius:12px}.inv h2{margin:6px 0;color:#fff}
 .inv .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.inv .r span{color:#aab5ae}.inv hr{border:0;border-top:1px solid #ffffff22}.inv .tot b{color:#5dfc73;font-size:20px}
@@ -1668,9 +1667,6 @@ const playRandom=()=>{if(!songs.length)return toast('اول آهنگ انتخا�
 $('songs').onchange=e=>{songs=[...e.target.files];playRandom()};$('nextSong').onclick=playRandom;$('au').onended=playRandom;
 </script>
 <style>
-.hero{justify-content:center;flex-wrap:wrap}.hero .brand{order:10;flex:0 0 auto;margin:8px auto;text-align:center;max-width:94%}
-.hero .brand h1{overflow:visible!important;text-overflow:clip!important;white-space:nowrap;padding:4px 8px;line-height:1.7;font-size:clamp(20px,6.4vw,32px)}
-@keyframes tilt{0%,100%{transform:perspective(700px) rotateY(-5deg)}50%{transform:perspective(700px) rotateY(5deg)}}
 #gsearch{display:none!important}
 .banks,#profit,#voiceHelp{border:1px solid var(--line);border-radius:16px;padding:6px 10px;margin:10px 0;background:repeating-linear-gradient(45deg,transparent 0 7px,#9c7a3c1c 7px 9px)}
 .banks summary,#profit summary{min-height:44px;cursor:pointer;font-weight:700;text-align:center;align-content:center}
@@ -1726,5 +1722,19 @@ $('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecog
   const r=new R(),m=$('mic');r.lang='fa-IR';r.onresult=e=>command(e.results[0][0].transcript);r.onerror=()=>toast('صدا دریافت نشد؛ دسترسی میکروفون را بررسی کنید.');r.onend=()=>m.classList.remove('on');
   try{r.start();m.classList.add('on')}catch{}};
 </script>
+<style>
+/* سربرگ جمع‌وجور */
+header .hero{flex-wrap:wrap;justify-content:center}header .hero .brand{order:10;flex:1 0 100%;text-align:center}
+header .hero .brand h1{font-size:19px;line-height:1.8;margin:0;white-space:normal;overflow:visible}
+/* منوی حالت شب */
+:root[data-theme="dark"] body nav{left:0!important;right:0!important;bottom:0!important;border:0!important;border-top:1px solid #ffffff14!important;border-radius:22px 22px 0 0!important;background:#141416!important;box-shadow:0 -10px 30px #0008!important;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
+:root[data-theme="dark"] body nav button{color:#85858d!important;border-radius:14px!important}
+:root[data-theme="dark"] body nav button.on{color:#fff!important;background:#c8103c!important;box-shadow:0 6px 18px -6px #c8103c!important}
+:root[data-theme="dark"] body nav [data-tab=form]{transform:none!important;width:auto!important;height:auto!important;border-radius:14px!important;flex:initial}
+:root[data-theme="dark"] body nav [data-tab=form]:not(.on){background:none!important;color:#85858d!important;box-shadow:none!important}
+:root[data-theme="dark"] body #drawer{background:#141416!important}
+:root[data-theme="dark"] body #drawer .links .ni{background:#1d1d21;border-radius:14px;margin-bottom:4px}
+:root[data-theme="dark"] body #drawer .hatch{background:#1a1a1e;border-color:#ffffff14}
+</style>
 </body>
 </html>
