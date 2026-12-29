@@ -145,6 +145,21 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 <meta name="apple-mobile-web-app-title" content="سناتور">
 </head>
 <body class="locked">
+<div id="splash"><style>
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#144a3f,#04130f 70%);color:#f3dfae;text-align:center;animation:spOut .6s 3s forwards}
+#splash svg{width:150px;height:150px;fill:none}
+#splash .arc{stroke-dasharray:100;stroke-dashoffset:100;animation:spArc 1.8s .2s ease forwards}
+#splash h2{margin:14px 0 0;font-size:26px}#splash h2::before{display:none}
+#splash p{position:absolute;bottom:calc(32px + env(safe-area-inset-bottom,0px));margin:0;font-size:13px}
+@keyframes spArc{to{stroke-dashoffset:0}}@keyframes spOut{to{opacity:0;visibility:hidden}}
+@media print{#splash{display:none}}
+</style>
+<svg viewBox="0 0 120 120" role="img" aria-label="لوگوی سناتور"><defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbe7ab"/><stop offset="1" stop-color="#a87520"/></linearGradient></defs>
+<path class="arc" pathLength="100" d="M25 97A50 50 0 1 1 95 97" stroke="url(#spG)" stroke-width="5" stroke-linecap="round"/>
+<path d="M60 26C60 26 36 55 36 71a24 24 0 0 0 48 0C84 55 60 26 60 26Z" fill="url(#spG)"/>
+<path d="M70 60c-4-7-21-6-20 3s20 6 20 15-17 11-21 3" stroke="#0b2b26" stroke-width="6" stroke-linecap="round"/></svg>
+<h2>تعویض روغنی سناتور</h2><p>ساخته شده توسط: علیرضا شاعری</p></div>
+
 <header><div class="wrap hero"><img class="logo" alt="لوگوی تعویض روغنی سناتور" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiByeD0iMzQiIGZpbGw9IiNmZmIwMDAiLz4KPHBhdGggZD0iTTM0IDIwMGMyLTUyIDIyLTc2IDY2LTc2czY0IDI0IDY2IDc2eiIgZmlsbD0iIzE2NjdhOCIvPgo8cGF0aCBkPSJNNzggMTI4bDIyIDMwIDIyLTMwLTktNUg4N3oiIGZpbGw9IiMzYjNmNDYiLz4KPHBhdGggZD0iTTcwIDEzMmwxMiA0MmgzNmwxMi00MiA5IDQtMTAgNDZ2MThINzF2LTE4bC0xMC00NnoiIGZpbGw9IiMwZjRjODAiLz4KPGNpcmNsZSBjeD0iODAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNzIiIHI9IjQiIGZpbGw9IiNmZmQzNmEiLz4KPHJlY3QgeD0iODgiIHk9IjEwMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMwIiByeD0iOSIgZmlsbD0iI2I5N2Y1ZCIvPgo8Y2lyY2xlIGN4PSI2NSIgY3k9Ijc2IiByPSI4IiBmaWxsPSIjYzk4ZTY5Ii8+PGNpcmNsZSBjeD0iMTM1IiBjeT0iNzYiIHI9IjgiIGZpbGw9IiNjOThlNjkiLz4KPHBhdGggZD0iTTY2IDYwYzAtMjQgNjgtMjQgNjggMHYxOWMwIDIyLTE4IDM5LTM0IDM5UzY2IDEwMSA2NiA3OXoiIGZpbGw9IiNkMjlhNzQiLz4KPHBhdGggZD0iTTYzIDcyYy02LTM1IDE0LTUyIDM5LTUyIDI4IDAgNDEgMjAgMzUgNTJsLTYtMTdjLTE2IDMtNDIgMi01Ny03eiIgZmlsbD0iIzFkMTcxNSIvPgo8cGF0aCBkPSJNNzYgNjdxMTAtNiAxOSAwTTEwNSA2N3E5LTYgMTkgMCIgc3Ryb2tlPSIjMWQxNzE1IiBzdHJva2Utd2lkdGg9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4NiIgY3k9Ijc3IiByPSIzLjUiIGZpbGw9IiMxZDE3MTUiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSI3NyIgcj0iMy41IiBmaWxsPSIjMWQxNzE1Ii8+CjxwYXRoIGQ9Ik0xMDAgNzhsLTQgMTdoNyIgc3Ryb2tlPSIjOWM2NDQ1IiBzdHJva2Utd2lkdGg9IjIuNSIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNODcgMTA0cTEzIDggMjYgMCIgc3Ryb2tlPSIjOGEzZjM2IiBzdHJva2Utd2lkdGg9IjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDE1NyAxMzUpIj48cmVjdCB4PSIxNTAiIHk9Ijk2IiB3aWR0aD0iMTQiIGhlaWdodD0iODgiIHJ4PSI3IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMTQ4IDcyYTIyIDIyIDAgMSAwIDE4IDB2MThsLTkgNy05LTd6IiBmaWxsPSIjZGZlNmVmIiBzdHJva2U9IiM0NDUwNWUiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTU0IiByPSIxMyIgZmlsbD0iI2QyOWE3NCIvPgo8L3N2Zz4="><div><h1>تعویض روغنی سناتور</h1><p>مراقب قلب خودروی شما 🚗✨</p></div></div><div class="road" aria-hidden="true"><i>🚗</i></div><div class="wrap services"><span>🛢️ روغن موتور</span><span>⚙️ گیربکس</span><span>🌬️ فیلتر</span><span>❄️ ضدیخ</span></div></header>
 <main class="wrap">
 <section id="cloud" class="card" style="margin-top:12px" hidden>
@@ -420,14 +435,30 @@ function showSheet(c){
 }
 const when=t=>new Date(t).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'medium'});
 function logSms(id,t){const c=cars.find(x=>String(x.id)===String(id));if(!c)return;c.smsLog=[...(c.smsLog||[]),{at:new Date().toISOString(),t}];save()}
-const smsNote=c=>{const r=c.history?.find(h=>h.first&&h.at);return (r?`<div class="muted">ثبت مشتری: ${when(r.at)}</div>`:'')+(c.smsLog||[]).slice().reverse().map(x=>`<div class="sent">${x.t}: ${when(x.at)}</div>`).join('')+smsDay(c)};
+const smsNote=c=>{const r=c.history?.find(h=>h.first&&h.at);return predict(c)+(r?`<div class="muted">ثبت مشتری: ${when(r.at)}</div>`:'')+(c.smsLog||[]).slice().reverse().map(x=>`<div class="sent">${x.t}: ${when(x.at)}</div>`).join('')+smsDay(c)};
+function gauge(c){
+ const due=dueDate(c);if(!due)return '';
+ const left=days(due),from=c.history?.at(-1)?.date,span=from?Math.max(1,days(due)-days(from)):90;
+ const p=Math.min(1,Math.max(0,1-left/span)),hue=Math.round(120-118*p);
+ const tx=left<0?fa(-left)+' روز گذشته':left===0?'امروز':fa(left)+' روز مانده';
+ return `<span class="gauge"><svg viewBox="0 0 60 34" aria-hidden="true"><path d="M6 30A24 24 0 0 1 54 30" class="gt"/><path d="M6 30A24 24 0 0 1 54 30" pathLength="100" stroke="hsl(${hue} 55% 42%)" stroke-dasharray="${Math.max(2,p*100)} 100"/><line x1="30" y1="30" x2="30" y2="12" transform="rotate(${p*180-90} 30 30)"/></svg><small>${tx}</small></span>`;
+}
+function predict(c){
+ const h=(c.history||[]).map(x=>({d:x.date,k:+x.km})).filter(x=>x.d&&x.k>0).sort((a,b)=>a.d<b.d?-1:1);
+ const next=+Object.values(c.services||{}).find(x=>x.km)?.km;
+ if(h.length<2||!next)return '';
+ const a=h[0],z=h[h.length-1],n=days(z.d)-days(a.d),rate=(z.k-a.k)/n;
+ if(n<14||!(rate>0)||next<=z.k)return '';
+ const t=new Date(z.d+'T12:00:00');t.setDate(t.getDate()+Math.round((next-z.k)/rate));
+ return `<div class="muted">🔮 حدس موعد: ${jd(iso(t))} (حدود ${fa(Math.round(rate*30))} کیلومتر در ماه)</div>`;
+}
 const smsDay=c=>c.sms?`<div class="sent">${c.sms.phone?'پیامک از گوشی باز شد':'پیامک ارسال شد'}: ${jd(c.sms.date)}</div>`:'';
 function mark(id,phone){
   const c=cars.find(x=>String(x.id)===id);if(!c)return;
   c.sms={date:iso(new Date()),due:dueDate(c),phone};save();if(phone)logSms(id,'باز کردن پیامک یادآوری در گوشی');
 }
 const serviceLines=c=>Object.entries(c.services||{}).map(([i,d])=>`<div class="line"><b>${S[i]}</b> ${pill(d.date)}<div class="muted">کیلومتر بعدی: ${d.km?fa(d.km):'—'}، تاریخ: ${jd(d.date)}</div></div>`).join('');
-const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>`;
+const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر${gauge(c)}</div><div>${plateHTML(c.plate)}</div>`;
 const first=c=>Math.min(Infinity,...Object.values(c.services||{}).map(d=>days(d.date)));
 
 // پرونده‌های باز، تا بعد از همگام‌سازی بسته نشوند
@@ -544,9 +575,9 @@ function render(){
   $('cLate').textContent=fa(cars.filter(c=>first(c)<0).length);
   $('cSoon').textContent=fa(cars.filter(c=>first(c)>=0&&first(c)<=14).length);
   const found=people().filter(c=>norm([c.name,c.phone,c.model,c.plate].join(' ')).includes(q)&&(!$('tagFilter').value||tagOf(c)===$('tagFilter').value));
-  $('cars').innerHTML=found.map(c=>`<article class="card cust"><details data-cust="${esc(c.id)}" ${opened.has(String(c.id))?'open':''}><summary><span>${esc(c.name)} ${tagOf(c)?`<span class="pill tag">${tagOf(c)}</span>`:''}</span></summary>
+  $('cars').innerHTML=found.map(c=>`<article class="card cust${c.history?.length>=5?' vip':''}"><details data-cust="${esc(c.id)}" ${opened.has(String(c.id))?'open':''}><summary><span>${esc(c.name)} ${tagOf(c)?`<span class="pill tag">${tagOf(c)}</span>`:''}</span>${gauge(c)}</summary>
     <div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>${oilName(c.oil)?`<div class="muted">روغن: ${esc(oilName(c.oil))}</div>`:''}${smsNote(c)}${serviceLines(c)}
-    <details class="line"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}${h.at?`<br>${h.first?'ثبت پرونده و مراجعه':'ثبت مراجعه'}: ${new Date(h.at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'})}`:''}</div>`).join('')}</details>
+    <details class="line trip"><summary>سابقه مراجعه (${fa(c.history?.length)})</summary>${[...(c.history||[])].reverse().map(h=>`<div class="line muted">${jd(h.date)}، ${fa(h.km)} کیلومتر<br>${esc((h.services||[]).join('، '))}${h.at?`<br>${h.first?'ثبت پرونده و مراجعه':'ثبت مراجعه'}: ${new Date(h.at).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short'})}`:''}</div>`).join('')}</details>
     <div class="actions">${['visit:مراجعه جدید','receipt:رسید و تشکر','edit:ویرایش','del:حذف'].map(a=>{const[k,t]=a.split(':');return `<button data-act="${k}" data-id="${esc(c.id)}" class="${k==='del'?'danger':''}">${t}</button>`}).join('')}<button type="button" data-log="${esc(c.id)}">فعالیت‌ها</button></div></details></article>`).join('')
     ||'<div class="card muted">خودرویی پیدا نشد. از «ثبت سرویس» اولین مشتری را ثبت کنید.</div>';
   const month=d=>new Date(d+'T12:00:00').toLocaleDateString('fa-IR-u-ca-persian',{year:'numeric',month:'numeric'});
@@ -1292,9 +1323,43 @@ nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padd
 nav button{color:#cdd8d2!important;background:none!important;box-shadow:none!important}
 nav button.on{color:#0b2b26!important;background:#dcb066!important;border-radius:18px}
 }
+.gauge{display:flex;align-items:center;gap:8px;margin-top:4px}
+.gauge svg{width:58px;height:33px;fill:none;stroke-width:6;stroke-linecap:round}
+.gauge .gt{stroke:var(--line)}.gauge line{stroke:var(--text);stroke-width:2}
+.gauge small{color:var(--muted);font-weight:500}
+#toast.good,#toast.bad{overflow:hidden;border-radius:22px;padding:14px 16px 18px;border:1px solid #ffffff33;background:linear-gradient(135deg,#4f8a3c,#285a2c);animation:tIn .35s ease,tOut .5s 4.5s ease forwards}
+#toast.bad{background:linear-gradient(135deg,#c0443c,#7f2029)}
+#toast::after{content:"";position:absolute;right:0;bottom:0;height:4px;width:100%;background:#ffffffb3;animation:tBar 5s linear forwards}
+#toast .ring{width:36px;height:36px;background:#ffffff1f;color:#fff;border:2px solid #ffffffcc}
+@keyframes tIn{from{opacity:0;transform:translateY(24px) scale(.95)}}
+@keyframes tOut{to{opacity:0;transform:translateY(12px);filter:blur(4px)}}
+@keyframes tBar{to{width:0}}
+.stats:not(.money) .stat{border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:11px;padding:8px;color:#e9dfc4;border:0;background:radial-gradient(circle,#0b2b26 58%,transparent 59%),conic-gradient(from 225deg,#8f6420,#f1d387 270deg,#d8ad5c33 0)}
+.stats:not(.money) .stat b{color:#fff;font-size:26px}
+.stats:not(.money) .stat svg{display:none}
+.card.cust{--text:#f4efe0;--muted:#b9c6bf;--line:#d8ad5c55;color:var(--text);background:linear-gradient(135deg,#123f37,#071a17);border:1px solid #d8ad5c88}
+.card.cust.vip{background:linear-gradient(135deg,#5a4318,#171006);border:2px solid #e8c36f}
+.card.cust.vip>details>summary::after{content:" ★ طلایی";color:#f1d387;font-size:12px}
+.card.cust .btn,.card.cust button:not(.primary){color:var(--text);background:#ffffff14}
+.trip>.line{position:relative;border:0;border-right:3px dashed var(--oil);margin:0 6px 0 0;padding:6px 16px 14px 0}
+.trip>.line::before{content:"";position:absolute;right:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--oil)}
+h2::before{content:"";display:inline-block;width:4px;height:1em;margin-left:8px;border-radius:3px;background:var(--oil);vertical-align:-.15em}
+@media screen and (max-width:759px){
+nav [data-tab=dash]{order:1}nav [data-tab=list]{order:2}nav [data-tab=form]{order:3}nav [data-tab=due]{order:4}nav [data-tab=shop]{order:5}
+nav [data-tab=form]{transform:translateY(-20px);background:linear-gradient(135deg,#fbe7ab,#b98a35)!important;color:#0b2b26!important;border-radius:50%!important;width:66px;height:66px;flex:none;box-shadow:0 10px 22px -6px #000a!important}
+}
 </style>
 <script>
 (()=>{
+const em=/^[\s]*(?:[\p{Extended_Pictographic}\uFE0F\u200D]+\s*)+/u;
+const clean=()=>document.querySelectorAll('h2,.stat,header .services span,summary b').forEach(el=>el.childNodes.forEach(t=>{if(t.nodeType===3&&em.test(t.data))t.data=t.data.replace(em,'')}));
+new MutationObserver(clean).observe(document.body,{childList:true,subtree:true});clean();
+})();
+</script>
+<script>
+(()=>{
+const tEl=document.getElementById('toast');
+new MutationObserver(()=>{tEl.style.animation='none';void tEl.offsetWidth;tEl.style.animation=''}).observe(tEl,{childList:true});
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),btn=document.getElementById('themeBtn');
 const names={auto:'⚙️ حالت خودکار (مثل گوشی)',light:'☀️ حالت روز',dark:'🌙 حالت شب'},next={auto:'light',light:'dark',dark:'auto'};
 let mode=store.get('senatorTheme');if(!names[mode])mode='auto';
