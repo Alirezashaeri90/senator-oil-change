@@ -217,10 +217,10 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 <div id="dueList"></div>
 </section>
 <section id="shop">
-<div class="card"><h2>ثبت موجودی انبار</h2>
+<details class="card fold" id="stockForm"><summary><h2>ثبت موجودی انبار</h2></summary>
 <label>کالا<select id="sItem"></select></label>
 <div class="two"><label>موجودی فعلی<input id="sQty" inputmode="decimal"></label><label>هشدار وقتی رسید به<input id="sMin" inputmode="decimal" placeholder="۵"></label></div>
-<div class="actions"><button type="button" class="primary" id="sSave">ثبت موجودی</button></div></div>
+<div class="actions"><button type="button" class="primary" id="sSave">ثبت موجودی</button></div></details>
 <div id="stockList"></div><div id="debtList"></div>
 </section>
 
@@ -414,14 +414,17 @@ function showSheet(c){
     try{
       await sync();if(!session||id in queue)throw 0;
       await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'thanks',id})});
-      b.textContent='ارسال شد ✅';toast('پیامک تشکر ارسال شد.');
+      logSms(id,'ارسال پیامک تشکر (وب)');b.textContent='ارسال شد ✅';toast('پیامک تشکر ارسال شد.');
     }catch(x){b.disabled=false;toast(errText(x)||'ارسال نشد. اتصال یا تابع notify-sms را بررسی کنید.')}
   };$('closeBtn').onclick=()=>$('sheet').hidden=true;
 }
-const smsNote=c=>c.sms?`<div class="sent">${c.sms.phone?'پیامک از گوشی باز شد':'پیامک ارسال شد'}: ${jd(c.sms.date)}</div>`:'';
+const when=t=>new Date(t).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'medium'});
+function logSms(id,t){const c=cars.find(x=>String(x.id)===String(id));if(!c)return;c.smsLog=[...(c.smsLog||[]),{at:new Date().toISOString(),t}];save()}
+const smsNote=c=>{const r=c.history?.find(h=>h.first&&h.at);return (r?`<div class="muted">ثبت مشتری: ${when(r.at)}</div>`:'')+(c.smsLog||[]).slice().reverse().map(x=>`<div class="sent">${x.t}: ${when(x.at)}</div>`).join('')+smsDay(c)};
+const smsDay=c=>c.sms?`<div class="sent">${c.sms.phone?'پیامک از گوشی باز شد':'پیامک ارسال شد'}: ${jd(c.sms.date)}</div>`:'';
 function mark(id,phone){
   const c=cars.find(x=>String(x.id)===id);if(!c)return;
-  c.sms={date:iso(new Date()),due:dueDate(c),phone};save();
+  c.sms={date:iso(new Date()),due:dueDate(c),phone};save();if(phone)logSms(id,'باز کردن پیامک یادآوری در گوشی');
 }
 const serviceLines=c=>Object.entries(c.services||{}).map(([i,d])=>`<div class="line"><b>${S[i]}</b> ${pill(d.date)}<div class="muted">کیلومتر بعدی: ${d.km?fa(d.km):'—'}، تاریخ: ${jd(d.date)}</div></div>`).join('');
 const head=c=>`<b>${esc(c.name)}</b><div class="muted">${esc(c.model)}، ${fa(c.km)} کیلومتر</div><div>${plateHTML(c.plate)}</div>`;
@@ -507,7 +510,7 @@ $('debtList').onclick=async e=>{
   try{
     const id=String(c.id);await sync();if(id in queue)throw 0;
     await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'debt',id})});
-    const x=cars.find(y=>String(y.id)===id);x.debtSms=iso(new Date());save();toast('پیامک بدهی ارسال شد ✅');
+    const x=cars.find(y=>String(y.id)===id);x.debtSms=iso(new Date());logSms(id,'ارسال پیامک بدهی (وب)');toast('پیامک بدهی ارسال شد ✅');
   }catch(x){toast(errText(x)||'ارسال نشد. تابع notify-sms را بررسی کنید.')}
   b.disabled=false;
 };
@@ -583,7 +586,7 @@ async function deliver(id){
   try{await api('/functions/v1/bright-processor',{method:'POST',body:JSON.stringify({id})})}
   catch(e){const c=cars.find(x=>String(x.id)===id);if(c){c.smsError=iso(new Date());c.smsReason=errText(e);save()}throw e}
   const c=cars.find(x=>String(x.id)===id);if(c)c.smsError='';
-  mark(id,false);
+  mark(id,false);logSms(id,'ارسال پیامک یادآوری (وب)');
 }
 const errText=e=>{try{return JSON.parse(e.message).error}catch{return ''}};
 async function sendSms(c,b){
@@ -645,7 +648,7 @@ $('seasonSend').onclick=async()=>{
     try{
       await sync();if(!session||id in queue)break;
       await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'season',id,msg})});
-      const c=cars.find(x=>String(x.id)===id);c.seasonSms=key;ok++;save();toast('ارسال '+fa(ok)+' از '+fa(ids.length));
+      const c=cars.find(x=>String(x.id)===id);c.seasonSms=key;ok++;logSms(id,'ارسال پیامک فصلی (وب)');toast('ارسال '+fa(ok)+' از '+fa(ids.length));
     }catch{}
   }
   sending=false;toast(fa(ok)+' ارسال شد، '+fa(ids.length-ok)+' نشد.');
@@ -1038,7 +1041,7 @@ document.addEventListener('click',async e=>{
   const a=e.target.closest('[data-ap]');
   if(a){const s=a.dataset.ap,path='/rest/v1/appointments?id=eq.'+a.dataset.id;
     if(s==='del'&&!confirm('این درخواست حذف شود؟'))return;a.disabled=true;
-    try{await api(path,s==='del'?{method:'DELETE'}:{method:'PATCH',body:JSON.stringify({status:s,updated_at:new Date().toISOString()})});if(s!=='del'){try{await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'appt',id:a.dataset.id})});toast('پیامک نوبت ارسال شد ✅')}catch(x){toast(errText(x)||'وضعیت ثبت شد، اما پیامک ارسال نشد.')}}await loadAppts()}catch{a.disabled=false;toast('انجام نشد؛ اتصال را بررسی کنید.')}}
+    try{await api(path,s==='del'?{method:'DELETE'}:{method:'PATCH',body:JSON.stringify({status:s,updated_at:new Date().toISOString()})});if(s!=='del'){try{await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'appt',id:a.dataset.id})});logSms(appts.find(x=>String(x.id)===a.dataset.id)?.car_id,'ارسال پیامک نوبت (وب)');toast('پیامک نوبت ارسال شد ✅')}catch(x){toast(errText(x)||'وضعیت ثبت شد، اما پیامک ارسال نشد.')}}await loadAppts()}catch{a.disabled=false;toast('انجام نشد؛ اتصال را بررسی کنید.')}}
 });
 $('sheet').addEventListener('click',e=>{
   const t=e.target,d=t.dataset;
@@ -1311,6 +1314,19 @@ function fold(){
  });
 }
 new MutationObserver(fold).observe(list,{childList:true});fold();
+const openShop=new Set();
+['stockList','debtList'].forEach(n=>{
+ const box=document.getElementById(n);
+ const run=()=>box.querySelectorAll('div.line:not([data-fold])').forEach(a=>{
+  a.dataset.fold=1;
+  const id=n+a.querySelector('b')?.textContent+(a.querySelector('[data-id]')?.dataset.id||'');
+  const d=document.createElement('details'),m=document.createElement('summary');
+  d.className='fold';m.append(...[...a.children].slice(0,2));d.append(m,...a.childNodes);a.append(d);
+  d.open=openShop.has(id);d.addEventListener('toggle',()=>d.open?openShop.add(id):openShop.delete(id));
+ });
+ new MutationObserver(run).observe(box,{childList:true});run();
+});
+document.getElementById('stockList').addEventListener('click',e=>{if(e.target.closest('[data-stock="edit"]'))document.getElementById('stockForm').open=true},true);
 })();
 </script>
 </body>
