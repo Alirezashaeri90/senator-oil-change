@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>پرونده خودرو</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
+<style>
+html{background:#1c2350}body{margin:0;min-height:100vh;font:14.5px/1.9 Vazirmatn,Tahoma,sans-serif;color:#fff;background:linear-gradient(160deg,#141a3a,#3a1f6b,#0b4f63) fixed}
+main{max-width:520px;margin:auto;padding:16px}h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 6px}
+.card{background:#ffffff1a;border:1px solid #ffffff3a;border-radius:18px;padding:14px;margin:12px 0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.line{border-top:1px solid #ffffff2b;padding:6px 0;margin-top:6px}.muted{color:#cfd8ee;font-size:12.5px}[hidden]{display:none}
+select,input,button,a.btn{box-sizing:border-box;width:100%;font:16px Vazirmatn,Tahoma,sans-serif;border-radius:13px;padding:11px;margin-top:8px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff}
+option{color:#000}button{font-weight:700;background:linear-gradient(160deg,#ffd66bd9,#ff8a00b3);color:#231700}a.btn{display:block;text-align:center;text-decoration:none}
+</style></head><body><main>
+<h1>🛢️ تعویض روغنی سناتور</h1><div id="view" class="card">در حال دریافت…</div>
+<div id="book" class="card" hidden><h2>درخواست نوبت</h2><select id="day" aria-label="روز"></select><select id="hour" aria-label="ساعت"></select><input id="note" maxlength="200" placeholder="توضیح (اختیاری)"><button id="send">ثبت درخواست</button><div id="msg" role="status"></div></div>
+<a class="btn" href="tel:09369690633">تماس با تعویض روغنی</a>
+</main>
+<script>
+const SB_URL='https://ouwdnrvducnrluunkpiw.supabase.co',SB_KEY='sb_publishable_Lcas6rDZT4p1HA_EnUudEw_OUtRagZU';
+const S=['تعویض روغن موتور','فیلتر روغن','فیلتر هوا','فیلتر کابین','فیلتر بنزین','روغن گیربکس','ضدیخ / آب رادیاتور','سایر خدمات'];
+const $=id=>document.getElementById(id),token=location.hash.slice(1);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const jd=s=>s?new Date(s+'T12:00:00').toLocaleDateString('fa-IR'):'—';
+const dt=s=>new Date(s).toLocaleString('fa-IR',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Tehran'});
+async function rpc(fn,body){
+  let r;try{r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw new Error('اتصال برقرار نشد؛ دوباره تلاش کنید.')}
+  const t=await r.text();if(!r.ok){let m='';try{const j=JSON.parse(t);if(j.code==='P0001')m=j.message}catch{}throw new Error(m||'ارتباط برقرار نشد؛ دوباره تلاش کنید.')}
+  return t?JSON.parse(t):null;
+}
+async function load(){
+  try{
+    const c=await rpc('public_car',{p_token:token});
+    if(!c){$('view').textContent='پرونده‌ای برای این کد پیدا نشد.';return}
+    const h=[...c.history].reverse(),oil=o=>[o?.brand,o?.type].filter(Boolean).join(' ');
+    const visit=v=>`<div class="line"><b>${jd(v.date)}</b> — ${fa(v.km)} کیلومتر<div class="muted">${esc((v.services||[]).join('، '))}${oil(v.oil)?'<br>روغن: '+esc(oil(v.oil)):''}</div></div>`;
+    const oils=h.filter(v=>(v.services||[]).includes(S[0]));
+    const next=Object.entries(c.services).map(([i,d])=>`<div class="line"><b>${S[i]}</b><div class="muted">${[d.date?'تاریخ: '+jd(d.date):'',d.km?'کیلومتر: '+fa(d.km):''].filter(Boolean).join('، ')}</div></div>`).join('');
+    $('view').className='';
+    $('view').innerHTML=`<div class="card"><h2>${esc(c.name)}</h2>${esc(c.model)}<div class="muted">پلاک: ${esc(c.plate||'—')}</div></div>
+    <div class="card"><h2>آخرین سرویس</h2>${h[0]?visit(h[0]):'ثبت نشده'}</div>
+    <div class="card"><h2>سرویس بعدی</h2>${next||'ثبت نشده'}</div>
+    <div class="card"><h2>سوابق تعویض روغن</h2>${oils.map(visit).join('')||'سابقه‌ای نیست.'}</div>
+    ${c.requests.length?`<div class="card"><h2>درخواست‌های شما</h2>${c.requests.map(r=>`<div class="line"><b>${{new:'در انتظار تأیید',ok:'تأیید شد',no:'رد شد'}[r.status]}</b><div class="muted">زمان نوبت: ${dt(r.wanted_at)}<br>ثبت درخواست: ${dt(r.created_at)}</div></div>`).join('')}</div>`:''}`;
+    $('book').hidden=false;
+  }catch(e){$('view').textContent=e.message}
+}
+for(let i=1;i<=14;i++){const d=new Date(Date.now()+i*864e5),v=d.toLocaleDateString('en-CA',{timeZone:'Asia/Tehran'});$('day').add(new Option(d.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric',timeZone:'Asia/Tehran'}),v))}
+for(let h=8;h<=20;h++)$('hour').add(new Option('ساعت '+fa(h),String(h).padStart(2,'0')));
+$('send').onclick=async()=>{
+  $('send').disabled=true;
+  try{await rpc('request_visit',{p_token:token,p_at:`${$('day').value}T${$('hour').value}:00:00+03:30`,p_note:$('note').value});$('msg').textContent='✅ درخواست ثبت شد. منتظر تأیید باشید.';$('note').value='';load()}
+  catch(e){$('msg').textContent='⚠️ '+e.message}
+  $('send').disabled=false;
+};
+addEventListener('hashchange',()=>location.reload());
+load();
+</script></body></html>
