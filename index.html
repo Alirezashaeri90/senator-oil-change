@@ -143,6 +143,13 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
 <meta name="apple-mobile-web-app-title" content="سناتور">
+<script>
+// پاک‌کردن نسخه‌ی قدیمی ذخیره‌شده‌ی مرورگر (Service Worker و کش)
+(async()=>{try{
+  if('serviceWorker' in navigator){for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}
+  if('caches' in window){for(const k of await caches.keys())await caches.delete(k)}
+}catch{}})();
+</script>
 </head>
 <body class="locked">
 <div id="splash"><style>
