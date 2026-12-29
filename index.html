@@ -626,7 +626,7 @@ const pending=max=>cars.filter(c=>num(c.phone)&&first(c)<=max&&!sent(c));
 async function deliver(id){
   await sync(); // پرونده باید اول روی سرور باشد
   if(!session||id in queue)throw new Error('{"error":"پرونده همگام نشده است. اینترنت را بررسی کنید."}');
-  try{await api('/functions/v1/send-sms',{method:'POST',body:JSON.stringify({id})})}
+  try{await api('/functions/v1/bright-processor',{method:'POST',body:JSON.stringify({id})})}
   catch(e){const c=cars.find(x=>String(x.id)===id);if(c){c.smsError=iso(new Date());c.smsReason=errText(e);save()}throw e}
   const c=cars.find(x=>String(x.id)===id);if(c)c.smsError='';
   mark(id,false);logSms(id,'ارسال پیامک یادآوری (وب)');
@@ -1815,7 +1815,7 @@ $('aiForm').onsubmit=async e=>{
     const r=await api('/functions/v1/ai-chat',{method:'POST',body:JSON.stringify({messages:[...history,{role:'user',content:q}].slice(-9)})});
     if(!r?.reply)throw 0;
     p.textContent=r.reply;history.push({role:'user',content:q},{role:'assistant',content:r.reply});
-  }catch(x){p.textContent=x?.status===404?'دستیار هنوز روی سرور فعال نشده است.':'پاسخی دریافت نشد؛ اینترنت یا تنظیم دستیار را بررسی کنید.';input.value=q}
+  }catch(x){p.textContent=x?.status===404?'دستیار هنوز روی سرور فعال نشده است.':'پاسخی دریافت نشد؛ اینترنت یا تنظیم دستیار را بررسی کنید. [جزئیات: '+(x?.status||'')+' '+String(x?.message||x).slice(0,300)+']';input.value=q}
   waiting=false;log.scrollTop=log.scrollHeight;
 };
 })();
