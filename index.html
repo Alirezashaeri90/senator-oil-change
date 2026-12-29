@@ -1787,44 +1787,5 @@ html body.locked header .hero::after{content:"";position:absolute;top:-30px;bott
 @keyframes glassShine{0%{transform:translateX(-150px) skewX(-20deg)}60%,100%{transform:translateX(110vw) skewX(-20deg)}}
 @media (prefers-reduced-motion:reduce){body.locked header .logo,body.locked header h1,body.locked header .hero::after{animation:none!important}}
 </style>
-<style id="ai-chat">
-#aiBtn{position:fixed;z-index:30;left:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:60px;height:60px;padding:0;border-radius:50%;border:1px solid #ffffff66;background:linear-gradient(145deg,#1f9c6be6,#06402be6);color:#ffe9a8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 2px 0 #ffffff55,0 12px 24px -8px #000a;animation:aiFloat 3s ease-in-out infinite}
-#aiBtn svg{width:32px;height:32px}
-#aiBox{position:fixed;z-index:45;left:10px;right:10px;max-width:420px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:min(560px,75dvh);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:22px;background:var(--solid);color:var(--text);border:1px solid var(--line);box-shadow:0 20px 50px -15px #000b}
-#aiLog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
-#aiLog p{margin:0;padding:8px 12px;border-radius:14px;white-space:pre-wrap;max-width:90%;background:#8881;align-self:flex-end}
-#aiLog p.me{align-self:flex-start;background:#0f7a48;color:#fff}
-#aiForm{display:flex;gap:8px}#aiForm input{margin:0;flex:1}
-body.locked #aiBtn,body.locked #aiBox{display:none!important}
-@keyframes aiFloat{50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){#aiBtn{animation:none}}
-@media print{#aiBtn,#aiBox{display:none!important}}
-</style>
-<button type="button" id="aiBtn" aria-label="دستیار هوشمند"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path fill="currentColor" d="M12 7l1 2.5 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></button>
-<div id="aiBox" role="dialog" aria-label="دستیار هوشمند" hidden>
-<div class="row"><b>دستیار سناتور</b><button type="button" id="aiClose">بستن</button></div>
-<div id="aiLog"><p>سلام! درباره تعویض روغن، فیلترها، کارواش یا کار مغازه بپرسید.</p></div>
-<form id="aiForm"><input id="aiInput" maxlength="1000" placeholder="سؤال شما…" autocomplete="off"><button class="primary">ارسال</button></form>
-</div>
-<script>
-(()=>{
-const box=$('aiBox'),log=$('aiLog'),input=$('aiInput'),history=[];
-let waiting=false;
-const add=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';log.append(p);log.scrollTop=log.scrollHeight;return p};
-$('aiBtn').onclick=()=>{box.hidden=false;input.focus()};
-$('aiClose').onclick=()=>box.hidden=true;
-$('aiForm').onsubmit=async e=>{
-  e.preventDefault();
-  const q=input.value.trim();if(!q||waiting)return;
-  waiting=true;input.value='';add(q,true);const p=add('در حال نوشتن…');
-  try{
-    const r=await api('/functions/v1/ai-chat',{method:'POST',body:JSON.stringify({messages:[...history,{role:'user',content:q}].slice(-9)})});
-    if(!r?.reply)throw 0;
-    p.textContent=r.reply;history.push({role:'user',content:q},{role:'assistant',content:r.reply});
-  }catch(x){p.textContent=x?.status===404?'دستیار هنوز روی سرور فعال نشده است.':'پاسخی دریافت نشد؛ اینترنت یا تنظیم دستیار را بررسی کنید. [جزئیات: '+(x?.status||'')+' '+String(x?.message||x).slice(0,300)+']';input.value=q}
-  waiting=false;log.scrollTop=log.scrollHeight;
-};
-})();
-</script>
 </body>
 </html>
