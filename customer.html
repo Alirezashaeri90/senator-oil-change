@@ -3,13 +3,16 @@
 <title>پرونده خودرو</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
 <style>
-html{background:#1c2350}body{margin:0;min-height:100vh;font:14.5px/1.9 Vazirmatn,Tahoma,sans-serif;color:#fff;background:linear-gradient(160deg,#141a3a,#3a1f6b,#0b4f63) fixed}
-main{max-width:520px;margin:auto;padding:16px}h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 6px}
-.card{background:#ffffff1a;border:1px solid #ffffff3a;border-radius:18px;padding:14px;margin:12px 0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.line{border-top:1px solid #ffffff2b;padding:6px 0;margin-top:6px}.muted{color:#cfd8ee;font-size:12.5px}[hidden]{display:none}
-select,input,button,a.btn{box-sizing:border-box;width:100%;font:16px Vazirmatn,Tahoma,sans-serif;border-radius:13px;padding:11px;margin-top:8px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff}
-option{color:#000}button{font-weight:700;background:linear-gradient(160deg,#ffd66bd9,#ff8a00b3);color:#231700}a.btn{display:block;text-align:center;text-decoration:none}
-</style></head><body><main>
+html{background:#090b12;color-scheme:dark}body{margin:0;min-height:100vh;font:14px/1.85 Vazirmatn,Tahoma,sans-serif;color:#eceef6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 45vmax at 100% 0,#6366f12e,transparent 70%),radial-gradient(55vmax 45vmax at 0 100%,#f5a52424,transparent 70%)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+main{max-width:520px;margin:auto;padding:16px}h1{font-size:19px;margin:4px 0;font-weight:900}h2{font-size:15px;margin:0 0 8px;font-weight:900}
+.card{background:#161a27c7;border:1px solid #ffffff17;border-radius:16px;padding:16px;margin:12px 0;box-shadow:inset 0 1px 0 #ffffff0d,0 18px 40px -24px #000;overflow-wrap:anywhere}
+.line{border-top:1px solid #ffffff17;padding:8px 0;margin-top:8px}.muted{color:#98a1b8;font-size:12px}
+select,input,button,a.btn{width:100%;min-height:46px;font:16px Vazirmatn,Tahoma,sans-serif;border-radius:11px;padding:9px 12px;margin-top:8px;border:1px solid #ffffff17;background:#141824;color:#eceef6}
+:focus-visible{outline:2px solid #7cb3ff;outline-offset:2px}
+button{font-weight:700;background:linear-gradient(135deg,#ffc24d,#f08c0f);color:#241600;cursor:pointer}button:disabled{opacity:.5}a.btn{display:block;text-align:center;text-decoration:none}
+@media(prefers-color-scheme:light){html{background:#eef0f6;color-scheme:light}body{color:#151a2b}.card{background:#ffffffc9;border-color:#1c254014;box-shadow:0 12px 32px -20px #10182859}.line{border-color:#1c254014}.muted{color:#5b6478}select,input,a.btn{background:#fff;color:#151a2b;border-color:#1c254022}}</style></head><body><main>
 <h1>🛢️ تعویض روغنی سناتور</h1><div id="view" class="card">در حال دریافت…</div>
 <div id="book" class="card" hidden><h2>درخواست نوبت</h2><select id="day" aria-label="روز"></select><select id="hour" aria-label="ساعت"></select><input id="note" maxlength="200" placeholder="توضیح (اختیاری)"><button id="send">ثبت درخواست</button><div id="msg" role="status"></div></div>
 <a class="btn" href="tel:09369690633">تماس با تعویض روغنی</a>
