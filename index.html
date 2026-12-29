@@ -143,7 +143,7 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
 <meta name="apple-mobile-web-app-title" content="سناتور">
-</head>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></head>
 <body class="locked">
 <div id="splash"><style>
 #splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#144a3f,#04130f 70%);color:#f3dfae;text-align:center;animation:spOut .6s 3s forwards}
@@ -1660,11 +1660,19 @@ function newBooking(){
 }
 $('bell').addEventListener('click',()=>{try{if(Notification.permission==='default')Notification.requestPermission()}catch{}});
 // ── پخش‌کننده‌ی تصادفی از آهنگ‌های خود گوشی ──
-$('drawer').insertAdjacentHTML('beforeend','<details class="hatch" id="player"><summary>🎵 موسیقی</summary><label class="btn">انتخاب آهنگ‌ها<input type="file" accept="audio/*" multiple hidden id="songs"></label><button type="button" id="nextSong">⏭ آهنگ تصادفی بعدی</button><audio id="au" controls></audio></details>');
+$('drawer').insertAdjacentHTML('beforeend','<details class="hatch" id="player"><summary>🎵 موسیقی</summary><label class="btn">انتخاب آهنگ‌ها<input type="file" accept="audio/*" multiple hidden id="songs"></label><button type="button" id="nextSong">⏭ آهنگ تصادفی بعدی</button><a class="btn" href="https://pop-music.ir" target="_blank" rel="noopener">🌐 pop-music</a><a class="btn" href="https://download1music.ir" target="_blank" rel="noopener">🌐 download1music</a><a class="btn" href="https://rozmusic.com" target="_blank" rel="noopener">🌐 rozmusic</a><a class="btn" href="https://rapop.ir/pop-music/" target="_blank" rel="noopener">🌐 rapop</a><a class="btn" href="https://aghamusic.ir/styles/پاپ/" target="_blank" rel="noopener">🌐 aghamusic</a><input type="url" id="songUrl" placeholder="لینک مستقیم MP3" dir="ltr"><button type="button" id="playUrl">▶️ پخش لینک</button><input type="search" id="auQ" placeholder="جست‌وجو در Audius"><button type="button" id="auGo">🔎 جست‌وجو</button><div id="auList"></div><audio id="au" controls></audio></details>');
 let songs=[],cur=-1;
 const playRandom=()=>{if(!songs.length)return toast('اول آهنگ انتخاب کنید.');let i;do i=Math.floor(Math.random()*songs.length);while(songs.length>1&&i===cur);cur=i;
   URL.revokeObjectURL($('au').src);$('au').src=URL.createObjectURL(songs[i]);$('au').play()};
-$('songs').onchange=e=>{songs=[...e.target.files];playRandom()};$('nextSong').onclick=playRandom;$('au').onended=playRandom;
+$('songs').onchange=e=>{songs=[...e.target.files];playRandom()};$('nextSong').onclick=playRandom;$('au').onended=()=>{if(songs.length)playRandom()};
+const AUD='https://api.audius.co/v1/tracks',AUD_APP='app_name=esalat';
+$('auGo').onclick=async()=>{const q=$('auQ').value.trim(),box=$('auList');if(!q)return;box.textContent='در حال جست‌وجو…';
+  try{const r=await fetch(AUD+'/search?query='+encodeURIComponent(q)+'&'+AUD_APP);if(!r.ok)throw 0;
+    const list=(await r.json()).data.slice(0,8);box.textContent=list.length?'':'آهنگی پیدا نشد.';
+    for(const s of list){const x=document.createElement('button');x.type='button';x.className='btn';x.textContent='▶️ '+s.title+' – '+s.user.name;
+      x.onclick=()=>{$('au').src=AUD+'/'+encodeURIComponent(s.id)+'/stream?'+AUD_APP;$('au').play().catch(()=>toast('این آهنگ پخش نشد.'))};box.append(x)}
+  }catch{box.textContent='اتصال به Audius برقرار نشد.'}};
+$('playUrl').onclick=()=>{const u=$('songUrl').value.trim();if(!/^https:\/\//i.test(u))return toast('لینک باید با https:// شروع شود.');$('au').src=u;$('au').play().catch(()=>toast('این لینک پخش نشد.'))};
 </script>
 <style>
 #gsearch{display:none!important}
