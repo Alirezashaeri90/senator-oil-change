@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1b1f27">
+<meta name="theme-color" content="#06402b">
 <title>مدیریت تعویض روغنی سناتور</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>🛢️</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
@@ -143,7 +143,7 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
 <meta name="apple-mobile-web-app-title" content="سناتور">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></head>
+</head>
 <body class="locked">
 <div id="splash"><style>
 #splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#144a3f,#04130f 70%);color:#f3dfae;text-align:center;animation:spOut .6s 3s forwards}
@@ -386,9 +386,21 @@ $('carForm').onsubmit=e=>{
   cars=[obj,...cars.filter(c=>c.id!==obj.id)];
   moveStock(prev?.used,1);if(mode!=='edit'||prev)moveStock(used,-1);
   const visit=mode!=='edit';
-  if(save()){openForm('new');tab('list');toast('ذخیره شد.');if(visit)showSheet(obj);stockAlert()}
+  if(save()){openForm('new');tab('list');if(visit){showSheet(obj);autoSms(obj)}else toast('ذخیره شد.');stockAlert()}
 };
 
+// ارسال خودکار رسید بلافاصله بعد از ثبت مشتری یا مراجعه جدید
+async function autoSms(c){
+  const id=String(c.id),msg=receipt(c);
+  if(!/^09\d{9}$/.test(num(c.phone)))return toast('مشتری ثبت شد؛ پیامک ارسال نشد، شماره موبایل درست وارد نشده.');
+  toast('مشتری ثبت شد؛ در حال ارسال پیامک…');
+  try{
+    await sync();if(id in queue)await sync();
+    if(!session||id in queue)throw new Error('{"error":"اینترنت را بررسی کنید."}');
+    await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'season',id,msg})});
+    logSms(id,'ارسال خودکار رسید (وب)');toast('مشتری ثبت شد و پیامک ارسال شد ✅');
+  }catch(x){toast('مشتری ثبت شد، ولی پیامک ارسال نشد. '+(errText(x)||'اتصال یا تابع notify-sms را بررسی کنید.'))}
+}
 const SIGN='🌹 تعویض روغنی سناتور\nبا مدیریت: علی پاسبان';
 function tagOf(c){
   if(c.tag)return c.tag;
@@ -1660,19 +1672,11 @@ function newBooking(){
 }
 $('bell').addEventListener('click',()=>{try{if(Notification.permission==='default')Notification.requestPermission()}catch{}});
 // ── پخش‌کننده‌ی تصادفی از آهنگ‌های خود گوشی ──
-$('drawer').insertAdjacentHTML('beforeend','<details class="hatch" id="player"><summary>🎵 موسیقی</summary><label class="btn">انتخاب آهنگ‌ها<input type="file" accept="audio/*" multiple hidden id="songs"></label><button type="button" id="nextSong">⏭ آهنگ تصادفی بعدی</button><a class="btn" href="https://pop-music.ir" target="_blank" rel="noopener">🌐 pop-music</a><a class="btn" href="https://download1music.ir" target="_blank" rel="noopener">🌐 download1music</a><a class="btn" href="https://rozmusic.com" target="_blank" rel="noopener">🌐 rozmusic</a><a class="btn" href="https://rapop.ir/pop-music/" target="_blank" rel="noopener">🌐 rapop</a><a class="btn" href="https://aghamusic.ir/styles/پاپ/" target="_blank" rel="noopener">🌐 aghamusic</a><input type="url" id="songUrl" placeholder="لینک مستقیم MP3" dir="ltr"><button type="button" id="playUrl">▶️ پخش لینک</button><input type="search" id="auQ" placeholder="جست‌وجو در Audius"><button type="button" id="auGo">🔎 جست‌وجو</button><div id="auList"></div><audio id="au" controls></audio></details>');
+$('drawer').insertAdjacentHTML('beforeend','<details class="hatch" id="player"><summary>🎵 موسیقی</summary><label class="btn">انتخاب آهنگ‌ها<input type="file" accept="audio/*" multiple hidden id="songs"></label><button type="button" id="nextSong">⏭ آهنگ تصادفی بعدی</button><audio id="au" controls></audio></details>');
 let songs=[],cur=-1;
 const playRandom=()=>{if(!songs.length)return toast('اول آهنگ انتخاب کنید.');let i;do i=Math.floor(Math.random()*songs.length);while(songs.length>1&&i===cur);cur=i;
   URL.revokeObjectURL($('au').src);$('au').src=URL.createObjectURL(songs[i]);$('au').play()};
-$('songs').onchange=e=>{songs=[...e.target.files];playRandom()};$('nextSong').onclick=playRandom;$('au').onended=()=>{if(songs.length)playRandom()};
-const AUD='https://api.audius.co/v1/tracks',AUD_APP='app_name=esalat';
-$('auGo').onclick=async()=>{const q=$('auQ').value.trim(),box=$('auList');if(!q)return;box.textContent='در حال جست‌وجو…';
-  try{const r=await fetch(AUD+'/search?query='+encodeURIComponent(q)+'&'+AUD_APP);if(!r.ok)throw 0;
-    const list=(await r.json()).data.slice(0,8);box.textContent=list.length?'':'آهنگی پیدا نشد.';
-    for(const s of list){const x=document.createElement('button');x.type='button';x.className='btn';x.textContent='▶️ '+s.title+' – '+s.user.name;
-      x.onclick=()=>{$('au').src=AUD+'/'+encodeURIComponent(s.id)+'/stream?'+AUD_APP;$('au').play().catch(()=>toast('این آهنگ پخش نشد.'))};box.append(x)}
-  }catch{box.textContent='اتصال به Audius برقرار نشد.'}};
-$('playUrl').onclick=()=>{const u=$('songUrl').value.trim();if(!/^https:\/\//i.test(u))return toast('لینک باید با https:// شروع شود.');$('au').src=u;$('au').play().catch(()=>toast('این لینک پخش نشد.'))};
+$('songs').onchange=e=>{songs=[...e.target.files];playRandom()};$('nextSong').onclick=playRandom;$('au').onended=playRandom;
 </script>
 <style>
 #gsearch{display:none!important}
@@ -1744,5 +1748,77 @@ header .hero .brand h1{font-size:19px;line-height:1.8;margin:0;white-space:norma
 :root[data-theme="dark"] body #drawer .links .ni{background:#1d1d21;border-radius:14px;margin-bottom:4px}
 :root[data-theme="dark"] body #drawer .hatch{background:#1a1a1e;border-color:#ffffff14}
 </style>
+<style id="green-glass">
+/* نوار بالا و پایین: سبز پررنگ شیشه‌ای */
+html body header,html body:not(.locked) header,:root[data-theme] body nav,html body nav{
+  background:linear-gradient(160deg,rgba(16,112,74,.82),rgba(3,52,34,.86))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important;
+  border-color:rgba(190,255,220,.28)!important;color:#f3fff8}
+html body header{box-shadow:inset 0 1px 0 #ffffff40,0 14px 28px -18px #022b1c!important}
+html body header p{color:#cfeadd!important}
+:root[data-theme] body nav{box-shadow:inset 0 1px 0 #ffffff38,0 -8px 26px -12px #022b1c!important}
+:root[data-theme] body nav button:not(.on):not([data-tab=form]){color:#d4ecdf!important}
+@media screen and (max-width:759px){:root[data-theme] body nav [data-tab=form]{border-color:#06402b!important}}
+</style>
+<style id="login-header">
+/* صفحه ورود: سربرگ کوچک و یک‌ردیفه، لوگو و برند سه‌بعدی */
+@media screen{
+html body.locked header{padding:calc(10px + env(safe-area-inset-top,0px)) 12px 12px!important;border-radius:0 0 22px 22px!important}
+html body.locked header::before{margin-bottom:8px}
+html body.locked header .hero{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:4px 0!important;text-align:right!important;perspective:600px}
+html body.locked header #online,html body.locked header .services{display:none!important}
+html body.locked header .hero>button{flex:none!important;width:38px!important;height:38px!important;min-height:38px!important;padding:0!important;margin:0!important;border-radius:12px!important;font-size:17px;background:linear-gradient(145deg,#ffffffe6,#ffffffa6)!important;box-shadow:inset 0 1px 0 #fff,0 4px 0 #0000002e,0 8px 14px -6px #000a!important}
+html body.locked header .hero .brand{order:0!important;flex:1 1 0!important;min-width:0;margin:0 0 0 auto!important;text-align:right!important}
+html body.locked header .brand p{display:none}
+html body.locked header .logo{order:-2;flex:none;width:58px!important;height:58px!important;padding:3px!important;box-shadow:0 1px 0 #e8c97a,0 2px 0 #cfa85a,0 3px 0 #b48d44,0 4px 0 #987433,0 5px 0 #7d5e27,0 11px 16px -4px #000b,0 0 16px #f1d38766!important;animation:logo3d 4s ease-in-out infinite!important}
+html body.locked header .brand h1{font-size:clamp(14px,4.6vw,21px)!important;line-height:2!important;margin:0!important;white-space:nowrap!important;overflow:visible!important;background:linear-gradient(110deg,#c99c45 30%,#ffe9a8 43%,#fff 50%,#ffe9a8 57%,#c99c45 70%)!important;background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 1px 0 #8a6420) drop-shadow(0 1px 0 #5c4212) drop-shadow(0 2px 0 #2e2108) drop-shadow(0 5px 6px #0009);animation:brandShine 2.8s linear infinite}
+html body.locked header .hero{position:relative}
+html body.locked header .hero::after{content:"";position:absolute;top:-30px;bottom:-30px;left:0;width:60px;pointer-events:none;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:translateX(-150px) skewX(-20deg);animation:glassShine 3.5s ease-in-out infinite}
+}
+@keyframes logo3d{0%,100%{transform:rotateY(-22deg) rotateX(6deg)}50%{transform:rotateY(22deg) rotateX(-6deg) translateY(-2px)}}
+@keyframes brandShine{from{background-position:100% 0}to{background-position:-60% 0}}
+@keyframes glassShine{0%{transform:translateX(-150px) skewX(-20deg)}60%,100%{transform:translateX(110vw) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){body.locked header .logo,body.locked header h1,body.locked header .hero::after{animation:none!important}}
+</style>
+<style id="ai-chat">
+#aiBtn{position:fixed;z-index:30;left:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:60px;height:60px;padding:0;border-radius:50%;border:1px solid #ffffff66;background:linear-gradient(145deg,#1f9c6be6,#06402be6);color:#ffe9a8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 2px 0 #ffffff55,0 12px 24px -8px #000a;animation:aiFloat 3s ease-in-out infinite}
+#aiBtn svg{width:32px;height:32px}
+#aiBox{position:fixed;z-index:45;left:10px;right:10px;max-width:420px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:min(560px,75dvh);display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:22px;background:var(--solid);color:var(--text);border:1px solid var(--line);box-shadow:0 20px 50px -15px #000b}
+#aiLog{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+#aiLog p{margin:0;padding:8px 12px;border-radius:14px;white-space:pre-wrap;max-width:90%;background:#8881;align-self:flex-end}
+#aiLog p.me{align-self:flex-start;background:#0f7a48;color:#fff}
+#aiForm{display:flex;gap:8px}#aiForm input{margin:0;flex:1}
+body.locked #aiBtn,body.locked #aiBox{display:none!important}
+@keyframes aiFloat{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){#aiBtn{animation:none}}
+@media print{#aiBtn,#aiBox{display:none!important}}
+</style>
+<button type="button" id="aiBtn" aria-label="دستیار هوشمند"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path fill="currentColor" d="M12 7l1 2.5 2.500 1-2.500 1-1 2.500-1-2.500-2.500-1 2.500-1z"/></svg></button>
+<div id="aiBox" role="dialog" aria-label="دستیار هوشمند" hidden>
+<div class="row"><b>دستیار سناتور</b><button type="button" id="aiClose">بستن</button></div>
+<div id="aiLog"><p>سلام! درباره تعویض روغن، فیلترها، کارواش یا کار مغازه بپرسید.</p></div>
+<form id="aiForm"><input id="aiInput" maxlength="1000" placeholder="سؤال شما…" autocomplete="off"><button class="primary">ارسال</button></form>
+</div>
+<script>
+(()=>{
+const box=$('aiBox'),log=$('aiLog'),input=$('aiInput'),history=[];
+let waiting=false;
+const add=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';log.append(p);log.scrollTop=log.scrollHeight;return p};
+$('aiBtn').onclick=()=>{box.hidden=false;input.focus()};
+$('aiClose').onclick=()=>box.hidden=true;
+$('aiForm').onsubmit=async e=>{
+  e.preventDefault();
+  const q=input.value.trim();if(!q||waiting)return;
+  waiting=true;input.value='';add(q,true);const p=add('در حال نوشتن…');
+  try{
+    await sync();
+    const r=await api('/functions/v1/ai-chat',{method:'POST',body:JSON.stringify({messages:[...history,{role:'user',content:q}].slice(-9)})});
+    if(!r?.reply)throw 0;
+    p.textContent=r.reply;history.push({role:'user',content:q},{role:'assistant',content:r.reply});
+  }catch(x){p.textContent=x?.status===404?'دستیار هنوز روی سرور فعال نشده است.':'پاسخی دریافت نشد؛ اینترنت یا تنظیم دستیار را بررسی کنید.';input.value=q}
+  waiting=false;log.scrollTop=log.scrollHeight;
+};
+})();
+</script>
 </body>
 </html>
