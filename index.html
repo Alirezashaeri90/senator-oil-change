@@ -137,6 +137,8 @@ body:not([data-page=dash]):not([data-page=set]) :is(#backupWarn,footer){display:
 @media(max-width:759px){#hTheme{display:none}body.locked #hTheme{display:inline-flex}
  .tbl thead th{border:0;padding:0}.tbl thead th:first-child{display:none}.tbl thead th button{border:1px solid var(--line);border-radius:20px;padding:2px 10px}}
 .actions .primary{min-width:140px}
+.tgi{width:18px;height:18px;flex:none;fill:#26a5e4}
+.blogo{display:block;height:48px;width:auto;max-width:150px;object-fit:contain;background:#fff;border-radius:10px;padding:5px;margin-bottom:8px}
 </style>
 <script>try{const t=localStorage.getItem('senatorTheme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEMElEQVR4nO3by3EUQRBF0RLBFgu0YKkA0zAAIzAA0yCwAwdYNNEM0rye6m/ly7xnB9pUT9/MgpD09PzxpQH3vBt9AMRFHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEcd/fn77NfoIgRDHP1MZ9DEjDkjE8dftwmB5TIgDEnG0dm9VsDwacWABccglwfIgDkjV41heD8WXR/U4sKB0HD2LofLyKB0HltWNo38llF0edePAQ0XjWLsMai6PonGgR8U4tq2BgsujXBx73nG1PsrFgX614tg/+qWWR604sEqhOI4a+jrLo1AcWKtKHMeOe5HlUSUObFAijjMGvcLyKBEHtskfx3kjnn555I8DmyWP4+zhzr08kseBPTLHcc1YJ14emePATmnjuHKgsy6PnHFc/7ZS9pEzDhwiYRyjhjjf8kgYB46SLY6x45tseWSLAwdKFUeEwY1whqOkigPHyhNHnJGNc5Kd8sSBwyWJI9qwRjvPNkniwBkyxBFzTGOeapUMceAk9nFEHtDIZ+vhHUf8Tz/+CRd4x4FTGcfhMpQu53zLOA6czTUOr3H0Ou3MNQ5cwDIOx0F0PLNlHLiGXxyOIzixO7lfHLiMWRx2w/eK1/nN4sCVnOLwGjvF6Cmc4sDFbOIwGriHXJ7FJg5czyMOl1HrZ/FEHnFgCIM4LIZsg/jPZRAHRokeR/zx2iP400WPAwMRB6TQcQTfuoeI/Iyh48BYxAEpbhyR9+2xwj5p3Dgw3PvRBzjRh89fbv/4+8f3UScxlTOOV1nc/iWJ9At6rey5hu+W0fnVUWL+syNoHJv1vPuYfQSULQ4cKFUc/SuB5dEjTxxr3zd9PJQnDhyOOCAliWPbHcHNsixJHDgDcUAiDkjEAYk4IAWN49PXl9FHuFTM5w0aByIgDkhJ4tj2Izz84M+yuHHEvIbPEPZJ48aB4fLEsfaO4E55KHQca/dt//uOU0bYO6UFjwNjZYujZyXEWRvBRY9jw9Zdfvehyoh8p7Ssv9Q0FcBvvO309PwxdLyTmL/zs1PwtdHiXysYyCOO+EO2lsUTecTRTD7NTi7PYhMHrucUh8vALTN6Cqc4mtUne5fX+c3iaG6f7y27k/vFgctYxmE3gs3zzJZxNLfP2uu0M9c4ms8n7nLOtzy+t7Is7HdefLOYGG+OWcx3EPNUq2SIo8V7E9HOs02Ga+XW8CsmRxaTJJtjNvbdZCqj5dscs4tXSLIsJmnjmFyQSMosJsnjmB1eSeImZlXimO2spEITs3Jx3OoMpVQQt0rHgWXZ/iuLAxEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQ/gAfRRLMQW997QAAAABJRU5ErkJggg==">
@@ -552,7 +554,7 @@ function render(){
   const n=pending(14).length;
   const bad=people().filter(c=>c.smsError&&!(c.sms&&c.sms.date>=c.smsError));
   $('dueList').innerHTML=(bad.length?`<div class="card"><h2 class="late">پیامک‌های ناموفق (${fa(bad.length)})</h2>${bad.map(c=>`<div class="line"><b>${esc(c.name)}</b><div class="muted">${jd(c.smsError)}: ${esc(c.smsReason||'سامانه نپذیرفت یا وصل نشد؛ اعتبار پنل را بررسی کنید.')}</div></div>`).join('')}</div>`:'')+`<div class="card"><div class="actions" style="margin:0"><button type="button" class="primary" data-bulk ${n?'':'disabled'}>ارسال گروهی (${fa(n)} نفر)</button><button type="button" data-all>${showAll?'فقط موعدها':'دیدن همه'}</button></div>
-    <p class="muted">پیامک موعد هر روز ساعت ۱۰ صبح خودکار ارسال می‌شود.</p></div>`+
+    <p class="muted">پیامک تعویض روغن ۲ روز قبل از موعد، ساعت ۱۰ صبح خودکار ارسال می‌شود.</p></div>`+
     (list.map(c=>{
     const names=Object.entries(c.services||{}).filter(([,d])=>days(d.date)<=14).map(([i])=>S[i]).join('، ')||Object.keys(c.services||{}).map(i=>S[i]).join('، ');
     return `<article class="card">${head(c)}${smsNote(c)}${serviceLines(c)}<div class="actions">${contact(c,names)}${first(c)<=14?`<button type="button" class="danger" data-act="cancel" data-id="${esc(c.id)}">لغو نوبت</button>`:''}</div></article>`}).join('')
@@ -1036,7 +1038,7 @@ document.addEventListener('click',async e=>{
   const a=e.target.closest('[data-ap]');
   if(a){const s=a.dataset.ap,path='/rest/v1/appointments?id=eq.'+a.dataset.id;
     if(s==='del'&&!confirm('این درخواست حذف شود؟'))return;a.disabled=true;
-    try{await api(path,s==='del'?{method:'DELETE'}:{method:'PATCH',body:JSON.stringify({status:s,updated_at:new Date().toISOString()})});await loadAppts()}catch{a.disabled=false;toast('انجام نشد؛ اتصال را بررسی کنید.')}}
+    try{await api(path,s==='del'?{method:'DELETE'}:{method:'PATCH',body:JSON.stringify({status:s,updated_at:new Date().toISOString()})});if(s!=='del'){try{await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'appt',id:a.dataset.id})});toast('پیامک نوبت ارسال شد ✅')}catch(x){toast(errText(x)||'وضعیت ثبت شد، اما پیامک ارسال نشد.')}}await loadAppts()}catch{a.disabled=false;toast('انجام نشد؛ اتصال را بررسی کنید.')}}
 });
 $('sheet').addEventListener('click',e=>{
   const t=e.target,d=t.dataset;
@@ -1242,6 +1244,31 @@ document.addEventListener('pointermove',tip);document.addEventListener('pointerd
 setInterval(()=>{if(session&&!document.hidden&&navigator.onLine&&$('sheet').hidden&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))sync()},60000);
 if(session)tab('dash');
 render();
+
+// ── برند: تلگرام (آدرس از تنظیمات) و لوگوی بانک صادرات از فایل رسمی ──
+const TG_DEFAULT='https://t.me/esalatorg',TG_ICON='<svg class="tgi" aria-hidden="true" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>';
+const tgUrl=()=>/^https:\/\/t\.me\/[\w+\-\/]+$/.test(cfg().telegram||'')?cfg().telegram:TG_DEFAULT;
+const tgLink=document.querySelector('.credit a');
+tgLink.innerHTML=TG_ICON+' <span>پیام در تلگرام</span>';
+// یک بار بررسی می‌شود فایل لوگو کنار سایت هست یا نه
+let logoSrc='';
+['saderat.png','saderat.svg'].forEach(f=>{const i=new Image();i.onload=()=>{logoSrc=f;brand()};i.src=f});
+function brand(){
+  tgLink.href=tgUrl();
+  const bank=$('debtList').querySelector('.bank');
+  // لوگو فقط برای کارت بانک صادرات (پیش‌شماره ۶۰۳۷۶۹) و فقط وقتی فایل رسمی کنار سایت باشد
+  if(bank&&CARD.startsWith('603769')&&!bank.querySelector('img')){
+    if(logoSrc){const img=new Image();img.className='blogo';img.alt='بانک صادرات ایران';img.src=logoSrc;bank.prepend(img)}}
+}
+new MutationObserver(brand).observe($('debtList'),{childList:true});
+const setView=VIEWS.set;
+VIEWS.set=()=>{
+  setView();
+  $('set').insertAdjacentHTML('beforeend',`<div class="card"><h2>لینک تلگرام</h2><input id="tgInput" dir="ltr" inputmode="url" aria-label="آدرس تلگرام" value="${esc(tgUrl())}"><div class="actions"><button type="button" class="primary" id="tgSave">ذخیره</button></div></div>`);
+  $('tgSave').onclick=()=>{const v=$('tgInput').value.trim().replace(/^@/,'https://t.me/');if(!/^https:\/\/t\.me\/[\w+\-\/]+$/.test(v))return toast('آدرس تلگرام درست نیست.');setCfg({telegram:v});toast('لینک تلگرام ذخیره شد.')};
+};
+const paintBase=paint;paint=function(){paintBase();brand()};
+brand();
 </script>
 </body>
 </html>
