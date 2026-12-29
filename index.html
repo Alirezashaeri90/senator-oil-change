@@ -1811,7 +1811,6 @@ $('aiForm').onsubmit=async e=>{
   const q=input.value.trim();if(!q||waiting)return;
   waiting=true;input.value='';add(q,true);const p=add('در حال نوشتن…');
   try{
-    await sync();
     const r=await api('/functions/v1/ai-chat',{method:'POST',body:JSON.stringify({messages:[...history,{role:'user',content:q}].slice(-9)})});
     if(!r?.reply)throw 0;
     p.textContent=r.reply;history.push({role:'user',content:q},{role:'assistant',content:r.reply});
