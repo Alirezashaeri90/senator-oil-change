@@ -1013,21 +1013,29 @@ function flowSheet(){
 
 // ── وضعیت لحظه‌ای سرور (زمان پاسخ واقعی) ──
 const pings=[];
+let shown=[],raf=0;
+function monPath(a){const max=Math.max(500,...pings),p=a.map((v,i)=>[i*10,56-Math.max(0,v)/max*50]);
+  return p.reduce((d,[x,y],i)=>i?d+` C${x-5} ${p[i-1][1]} ${x-5} ${y} ${x} ${y}`:`M${x} ${y}`,'')}
 function monHTML(){
   if(!pings.length)return '<div class="muted">در حال اندازه‌گیری…</div>';
-  const last=pings.at(-1),max=Math.max(500,...pings.filter(x=>x>=0));
-  const pts=pings.map((v,i)=>`${i*10},${v<0?2:58-v/max*54}`).join(' ');
-  const [t,k]=last<0?['قطع','late']:last<600?['روان','ok']:last<1500?['کند','soon']:['خیلی کند','late'];
-  return `<div class="row"><span class="pill ${k}">${t}</span><b>${last<0?'—':fa(last)+' میلی‌ثانیه'}</b></div><svg viewBox="0 0 390 60" style="width:100%;direction:ltr" class="${k}"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><div class="muted">زمان پاسخ سرور از همین گوشی، هر ۵ ثانیه. بار پردازنده سرور را نشان نمی‌دهد.</div>`;
+  const last=pings.at(-1),[t,k]=last<0?['قطع','late']:last<600?['روان','ok']:last<1500?['کند','soon']:['خیلی کند','late'];
+  return `<div class="row"><span class="pill ${k}">${t}</span><b>${last<0?'—':fa(last)+' میلی‌ثانیه'}</b></div><svg viewBox="0 0 390 60" style="width:100%;direction:ltr" class="${k}"><path id="monLine" d="${monPath(shown.length?shown:pings)}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><div class="muted">زمان پاسخ سرور از همین گوشی، هر ۲ ثانیه.</div>`;
+}
+function monDraw(){
+  const from=pings.map((v,i)=>shown[i]??shown.at(-1)??v),t0=performance.now();cancelAnimationFrame(raf);
+  shown=from;$('monBody').innerHTML=monHTML();
+  const step=t=>{const k=Math.min(1,(t-t0)/900),e=k*k*(3-2*k);shown=pings.map((v,i)=>from[i]+(v-from[i])*e);
+    $('monLine')?.setAttribute('d',monPath(shown));if(k<1)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
 }
 let pinging=false;
 setInterval(async()=>{
   if(pinging||!session||!on('monitor')||$('dash').hidden||document.hidden)return;pinging=true;
   const t=performance.now();let v=-1;
   try{const r=await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY},cache:'no-store',signal:AbortSignal.timeout(8000)});if(r.ok)v=Math.round(performance.now()-t)}catch{}
-  pings.push(v);if(pings.length>40)pings.shift();pinging=false;
-  if($('monBody'))$('monBody').innerHTML=monHTML();
-},5000);
+  pings.push(v);if(pings.length>40){pings.shift();shown.shift()}pinging=false;
+  if($('monBody'))monDraw();
+},2000);
 
 // ── Custom Dashboard Builder ──
 const WIDGETS={appts:'درخواست‌های نوبت',monitor:'وضعیت سرور',stats:'آمار کلی',today:'نوبت‌های امروز',need:'نیازمند سرویس',flows:'فهرست کارها',bi:'تحلیل کسب‌وکار',charts:'نمودارها'};
@@ -1128,14 +1136,14 @@ function net(){const off=!navigator.onLine;$('online').classList.toggle('off',of
   $('errbar').hidden=!off||!session}
 document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="card" id="errbar" role="alert" hidden>⚠️ اینترنت قطع است. تغییرات روی گوشی می‌ماند و بعد ارسال می‌شود.<div class="actions"><button type="button" data-click="syncBtn">تلاش دوباره</button></div></div>');
 addEventListener('online',net);addEventListener('offline',net);
-$('drawer').querySelector('#menuClose').insertAdjacentHTML('afterend',`<div class="links">${ALL.map(k=>`<button type="button" class="ni" data-go="${k}">${TITLES[k]}</button>`).join('')}</div>`);
+$('drawer').querySelector('#menuClose').insertAdjacentHTML('afterend',`<div class="links"><button type="button" class="ni" data-go="dash">${TITLES.dash}</button><details class="hatch"><summary>بخش‌های برنامه</summary>${ALL.slice(1).map(k=>`<button type="button" class="ni" data-go="${k}">${TITLES[k]}</button>`).join('')}</details></div>`);
 
 function alerts(){
-  const p=people(),out=[],add=(n,t,go)=>{if(n)out.push([n,t,go])};
-  add(appts.filter(a=>a.status==='new').length,'درخواست نوبت در انتظار','appts');
-  add(p.filter(c=>first(c)<0).length,'خودرو با موعد گذشته','due');
-  add(Object.values(stock().items).filter(low).length,'کالای رو به اتمام','shop');
-  add(p.filter(c=>c.smsError&&!(c.sms&&c.sms.date>=c.smsError)).length,'پیامک ناموفق','due');
+  const p=people(),out=[],seen=read('senatorSeen',{}),add=(key,ids,t,go)=>{const n=ids.filter(x=>!(seen[key]||[]).includes(x)).length;if(n)out.push([n,t,go,key,ids])};
+  add('appts',appts.filter(a=>a.status==='new').map(a=>String(a.id)),'درخواست نوبت در انتظار','appts');
+  add('late',p.filter(c=>first(c)<0).map(c=>String(c.id)),'خودرو با موعد گذشته','due');
+  add('stock',Object.entries(stock().items).filter(([,v])=>low(v)).map(([k])=>k),'کالای رو به اتمام','shop');
+  add('sms',p.filter(c=>c.smsError&&!(c.sms&&c.sms.date>=c.smsError)).map(c=>c.id+':'+c.smsError),'پیامک ناموفق','due');
   return out;
 }
 function badges(){
@@ -1143,7 +1151,7 @@ function badges(){
   set('appts',a.find(x=>x[2]==='appts')?.[0]);set('due',a.filter(x=>x[2]==='due').reduce((t,x)=>t+x[0],0));set('shop',a.find(x=>x[2]==='shop')?.[0]);
   $('bell').querySelector('.badge').textContent=a.length?fa(a.reduce((t,x)=>t+x[0],0)):'';
 }
-$('bell').onclick=()=>sheet('<h2>🔔 اعلان‌ها</h2>'+(alerts().map(([n,t,go])=>`<div class="line row"><span><b>${fa(n)}</b> ${t}</span><button type="button" data-go="${go}">مشاهده</button></div>`).join('')||'<div class="empty">اعلان تازه‌ای نیست.</div>'));
+$('bell').onclick=()=>{const a=alerts();sheet('<h2>🔔 اعلان‌ها</h2>'+(a.map(([n,t,go])=>`<div class="line row"><span><b>${fa(n)}</b> ${t}</span><button type="button" data-go="${go}">مشاهده</button></div>`).join('')||'<div class="empty">اعلان تازه‌ای نیست.</div>'));const seen=read('senatorSeen',{});a.forEach(x=>seen[x[3]]=x[4]);put('senatorSeen',seen);badges()};
 $('profile').onclick=()=>sheet(`<h2>حساب کاربری</h2><bdi>${esc(session?.user?.email||'')}</bdi><div class="actions"><button type="button" data-go="set">تنظیمات</button><button type="button" data-click="logoutBtn" class="danger">خروج</button></div>`);
 
 // Command Palette
@@ -1502,6 +1510,59 @@ document.addEventListener('click',e=>{
     ],{duration:700+Math.random()*500,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove();
   }
 },true);
+</script>
+<style>
+#drawer .hatch{border:1px solid var(--line);border-radius:16px;padding:4px;background:repeating-linear-gradient(45deg,transparent 0 7px,#9c7a3c1c 7px 9px)}
+#drawer .hatch summary{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;cursor:pointer;list-style:none}
+#drawer .hatch summary::after{content:"▾"}#drawer .hatch[open] summary::after{content:"▴"}#drawer .hatch .ni{width:100%}
+#toast,#toast.good,#toast.bad{background:rgba(24,44,30,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0;border-radius:12px;padding:9px 12px;min-height:50px;font-weight:500;font-size:14px;box-shadow:0 6px 20px #0005}
+#toast.bad{background:rgba(58,24,22,.95)}#toast::after{display:none}
+#toast .ring{position:relative;background:none;color:#fff;width:28px;height:28px;border:0}
+@property --p{syntax:"<angle>";inherits:false;initial-value:360deg}
+#toast .ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#fff var(--p),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 83%,#000 86%);mask:radial-gradient(closest-side,transparent 83%,#000 86%);animation:ringrun 5s linear forwards}
+@keyframes ringrun{to{--p:0deg}}
+#toast button{background:none;color:#8fe0a8;font-weight:700}
+</style>
+<script>
+// ── متن‌های آماده برای پیامک بدهی و یادآوری ──
+const TPL={debt:[
+['دوستانه','{name} عزیز، سلام 👋\nمانده حساب شما {amount} تومان است. هر وقت فرصت داشتید تسویه بفرمایید. سپاس 🙏'],
+['رسمی','{name} گرامی\nبدین‌وسیله مانده بدهی شما به مبلغ {amount} تومان اعلام می‌شود. خواهشمند است نسبت به تسویه اقدام فرمایید.'],
+['پیگیری دوم','{name} عزیز، پیرو پیام قبلی، مبلغ {amount} تومان هنوز تسویه نشده است. لطفاً در اولین فرصت واریز کنید.'],
+['مهلت سه روزه','{name} گرامی، لطفاً مبلغ {amount} تومان را تا سه روز آینده تسویه بفرمایید. متشکریم.'],
+['پرداخت قسطی','{name} عزیز، مانده شما {amount} تومان است. اگر پرداخت یکجا سخت است، برای قسط‌بندی تماس بگیرید.'],
+['تشکر و یادآوری','{name} عزیز، از همراهی شما ممنونیم 🌹 مانده حساب: {amount} تومان']],
+due:[
+['دوستانه','{name} عزیز، سلام 👋\nوقت سرویس {model} شما نزدیک است. منتظر دیدارتان هستیم 🚗'],
+['رسمی','{name} گرامی\nموعد تعویض روغن خودروی {model} شما فرا رسیده است. لطفاً جهت مراجعه اقدام فرمایید.'],
+['موعد گذشته','{name} عزیز، موعد سرویس {model} شما گذشته است. برای سلامت موتور زودتر مراجعه کنید ⚠️'],
+['دعوت به نوبت','{name} عزیز، برای سرویس {model} نوبت بگیرید تا بدون معطلی انجام شود.'],
+['پیش از سفر','{name} عزیز، پیش از سفر، روغن و فیلترهای {model} خود را بررسی کنید. در خدمتیم 🛣️'],
+['کوتاه','{name} عزیز، وقت سرویس {model} رسیده است. 🔧']]};
+function composer(kind,c){
+  const fill=t=>t.replace('{name}',c.name).replace('{model}',c.model).replace('{amount}',fa(c.debt||0))+'\n📞 09369690633'+(kind==='debt'?`\nکارت ${BANK} به نام ${CARD_NAME}:\n${CARD}`:'');
+  sheet(`<h2>پیامک به ${esc(c.name)}</h2><label>متن آماده<select id="tplSel">${TPL[kind].map(([n],i)=>`<option value="${i}">${n}</option>`).join('')}</select></label><label>متن (قابل ویرایش)<textarea id="tplText" rows="8" maxlength="500" style="width:100%;font:inherit"></textarea></label><div class="actions"><button type="button" class="primary" id="tplSend">ارسال از پنل وب</button><a class="btn" id="tplPhone">ارسال با گوشی</a></div>`);
+  const box=$('tplText'),link=()=>$('tplPhone').href=smsLink(c,box.value);
+  $('tplSel').onchange=()=>{box.value=fill(TPL[kind][$('tplSel').value][1]);link()};
+  box.oninput=link;$('tplSel').onchange();
+  $('tplSend').onclick=async e=>{
+    const msg=box.value.trim(),id=String(c.id),b=e.target;if(!msg||!confirm('این متن برای «'+c.name+'» ارسال شود؟'))return;
+    b.disabled=true;
+    try{await sync();if(!session||id in queue)throw 0;
+      await api('/functions/v1/notify-sms',{method:'POST',body:JSON.stringify({type:'season',id,msg})});
+      if(kind==='debt'){cars.find(x=>String(x.id)===id).debtSms=iso(new Date());save()}else mark(id,false);
+      logSms(id,'ارسال پیامک متن آماده (وب)');$('sheet').hidden=true;render();toast('پیامک ارسال شد ✅');
+    }catch(x){b.disabled=false;toast(errText(x)||'ارسال نشد. اتصال یا تابع notify-sms را بررسی کنید.')}
+  };
+}
+function tplButtons(){
+  const put1=(box,kind,id)=>{const c=cars.find(x=>String(x.id)===id);if(!c||!num(c.phone)||box.querySelector('.tplBtn'))return;
+    const b=document.createElement('button');b.type='button';b.className='tplBtn';b.textContent='📝 متن‌های آماده';b.onclick=()=>composer(kind,c);box.append(b)};
+  $('debtList').querySelectorAll('[data-debt=pay]').forEach(x=>put1(x.parentElement,'debt',x.dataset.id));
+  $('dueList').querySelectorAll('article').forEach(a=>{const x=a.querySelector('[data-id]'),box=a.querySelector('.actions:last-of-type');if(x&&box)put1(box,'due',x.dataset.id)});
+}
+['debtList','dueList'].forEach(k=>new MutationObserver(tplButtons).observe($(k),{childList:true,subtree:true}));
+tplButtons();
 </script>
 </body>
 </html>
