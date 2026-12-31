@@ -1788,6 +1788,200 @@ html body.locked header .hero::after{content:"";position:absolute;top:-30px;bott
 @media (prefers-reduced-motion:reduce){body.locked header .logo,body.locked header h1,body.locked header .hero::after{animation:none!important}}
 </style>
 <style media="screen">
+@layer panel {
+#appts .row{flex-wrap:wrap;gap:4px}
+#appts .card{padding:12px!important}
+#appts [data-cal]{font-size:12px;padding:4px 7px}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal button{border:0!important;background:var(--field)!important}
+.cal button.sel{background:#c93e10!important;color:white!important}
+.cal button.today{outline:2px solid var(--oil)}
+#set .actions{display:grid;grid-template-columns:1fr;gap:0}
+#set .actions button{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;justify-content:space-between;padding:12px 0}
+#set .actions button:after{content:"‹";color:var(--oil);font-size:20px}
+:is(#veh,#hist) .tools{grid-template-columns:1fr 40%;margin:0 0 16px}
+:is(#veh,#hist) .tools>*{min-width:0;font-size:14px}
+:is(#veh,#hist)>.card{padding:0!important;border:none!important;background:transparent!important}
+.tbl tbody tr{background:var(--solid);border-radius:16px}
+@media(min-width:900px){
+:is(#fin,#appts):not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+:is(#fin,#appts)>.pageHead,#fin>.card:first-of-type{grid-column:1/-1}
+#appts>.card:first-of-type{grid-row:span 2}
+}
+@media(max-width:359px){#appts .row b{font-size:12px}#appts [data-cal]{font-size:11px}}
+#cars .cust{--muted:inherit;--text:inherit;--line:inherit} #cars{grid-template-columns:1fr!important} #cars .cust>details>summary{padding:14px 0!important} #cars .gauge svg{width:36px!important;height:21px!important} #cars .cust>details>summary:after{content:"‹"!important;font-size:20px} #cars .cust>details[open]>summary:after{transform:rotate(-90deg)}
+#carForm>.actions{margin:10px 0!important} .blockUI{padding:13px!important;margin-bottom:9px!important} .blockUI h3{margin-bottom:8px!important} .fields{gap:9px!important} #formTitle{margin:15px 0 12px!important} #carForm .seg{margin-bottom:10px} #plateBox .city{color:#152339} body:not(.locked) main{padding-bottom:48px!important} .credit{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+@media(max-width:759px){body:not(.locked) #gsearch{display:none!important}}
+body:not(.locked) header{padding:calc(9px + env(safe-area-inset-top)) 14px 9px!important;top:0!important;position:sticky!important}
+body:not(.locked) header .hero{flex-wrap:nowrap!important;gap:5px!important}
+body:not(.locked) header .logo{width:32px!important;height:32px!important}
+body:not(.locked) header .brand{min-width:0!important;flex:1!important}
+body:not(.locked) header h1{font-size:clamp(12px,3.4vw,17px)!important;white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important}
+body:not(.locked) header .hero button{min-width:0!important;min-height:34px!important;height:34px!important;margin:0!important;padding:0 7px!important}
+body:not(.locked) header .hbtn{width:34px!important}
+#drawer #horn{display:flex!important;width:100%!important;justify-content:center;align-items:center;gap:8px}
+#drawer #horn:after{content:"بوق کامیون"}
+#drawer{width:min(420px,94vw)!important;padding:18px!important}
+#drawer .links{display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}
+#drawer .links .ni{display:flex!important;flex-direction:column;justify-content:center!important;gap:7px!important;align-items:center!important;padding:8px 2px!important;font-size:12px!important;background:#ffffff0d!important;min-height:76px!important;margin:0!important;animation:none!important}
+#drawer .links .ni:after{display:none!important}
+#drawer .links .ni:before{width:23px;height:23px;background:currentColor;mask:var(--i) center/contain no-repeat;content:""}
+#drawer .links .ni[aria-current]{background:#c93e10!important}
+#drawer .hatch{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important}
+#drawer .hatch summary{justify-content:space-between!important;padding:0 8px}
+#drawer .clock{padding:10px!important;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:5px}
+#drawer .clock>*:last-child{grid-column:1/-1}
+#drawer .clock>*:first-child{font-size:19px!important}
+#drawer #menuClose{display:inline-flex;float:left}
+#drawer .links{clear:both}
+#drawer:before{content:"بخش‌های برنامه";line-height:44px;font-size:19px;font-weight:900}
+body:not(.locked) main{padding:0 16px 120px!important;max-width:1200px!important}
+#form,.cust,#cars .cust>details,#dueList article{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.pageHead,#formTitle{display:flex;align-items:center;gap:8px;font-size:22px!important;margin:22px 0 16px!important;font-weight:900;line-height:1.6}
+.pageHead small{margin-inline-start:auto;font-size:12px;color:var(--muted)}
+.seg{display:flex;gap:4px;padding:5px;background:var(--solid);border-radius:15px;border:1px solid var(--line);margin:0 0 16px}
+.seg button{flex:1;min-width:0;border:none!important;background:none!important;padding:8px 2px!important;font-size:13px!important;color:var(--muted)!important;min-height:42px!important;border-radius:11px!important;box-shadow:none!important}
+.seg button[aria-pressed=true]{background:#c93e10!important;color:white!important}
+.seg i{font-style:normal;font-weight:900;margin-left:6px}
+.blockUI{background:var(--solid);padding:16px;border-radius:18px;margin-bottom:12px;border:1px solid var(--line);min-width:0}
+.blockUI h3{display:flex;gap:9px;margin:0 0 12px;font-size:16px;align-items:center}
+.blockUI h3 svg{width:23px;height:23px;color:var(--oil)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.fields>*{min-width:0;margin:0!important}
+.fields label{font-size:13px!important;margin:0!important}
+.fields :is(input,select):not(.plate *){min-height:45px!important;font-size:16px!important;padding:6px 9px!important;margin-top:5px}
+.wide{grid-column:1/-1}
+#plateBox{max-width:400px;margin:6px auto 0!important}
+#plateBox :is(select,input){border:0!important;min-height:0!important;border-radius:0!important}
+#carForm .quick{display:flex;flex-wrap:wrap;gap:5px}
+#carForm .quick button{flex:1;padding:4px!important;font-size:11px!important;min-height:36px!important}
+#carForm .actions{display:flex;gap:8px}
+#carForm .actions .primary{flex:1;min-height:48px}
+#choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#choices label{display:flex;align-items:center;font-size:13px!important;gap:6px}
+#choices input{min-height:0!important;width:18px!important;height:18px!important;flex:none}
+#list .lookup{display:grid;grid-template-columns:1fr 35%;gap:6px;margin-bottom:16px}
+.lookup>*{margin:0!important;min-width:0;padding:8px!important;font-size:13px!important}
+#cars{display:grid!important;gap:0!important;background:var(--solid);border-radius:18px;padding:0 14px}
+#cars .cust{margin:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+#cars .cust:last-child{border:0!important}
+#cars .cust summary{align-items:center;gap:8px;font-size:15px;padding:16px 0}
+#cars .cust summary>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+#cars .cust summary .tag{font-size:10px;padding:2px 6px}
+#cars .cust summary small.vehicle{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}
+#cars .cust>details>summary:before{content:attr(data-letter);display:grid;place-items:center;width:39px;height:39px;background:var(--field);border:1px solid var(--line);border-radius:50%;font-size:18px;color:var(--oil);flex:none}
+#cars .gauge{flex-direction:column;gap:3px;margin:0;font-size:13px}
+#cars .gauge svg{width:36px;height:20px}
+#cars .cust .actions,#dueList article .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:6px;padding-bottom:10px}
+#dueList{border-right:2px solid var(--line);padding-right:15px;margin-right:6px}
+#dueList article{position:relative;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:10px 0!important}
+#dueList article:before{content:"";position:absolute;right:-22px;top:21px;width:12px;height:12px;background:var(--oil);border-radius:50%}
+#shop .tools{grid-template-columns:1fr 1fr;align-items:center;background:var(--solid);border-radius:16px;padding:12px}
+#shop .tools>*{min-width:0;font-size:13px}
+#shop .tools .actions{grid-column:1/-1;display:flex;gap:6px}
+#shop .tools button{flex:1;font-size:12px;padding:7px}
+#shop .fold summary{display:flex;gap:10px;align-items:center}
+#shop .fold summary .pill{margin-right:auto}
+#shop .line{padding:12px 0}
+#dashBody .dash{gap:0!important;background:var(--solid);border-radius:18px;overflow:hidden;margin:16px 0}
+#dashBody .dash .stat{border-radius:0!important;text-align:right;padding:14px!important}
+#dashBody .stat b{font-size:24px!important}
+#dashBody .stat svg{height:28px!important}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.shortcuts button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 3px;background:var(--solid);font-size:13px;border:1px solid var(--line)}
+.shortcuts button:before{content:"";width:24px;height:24px;mask:var(--i) center/contain no-repeat;background:var(--oil)}
+@media(max-width:1023px){
+body:not(.locked) nav{inset:auto 10px calc(10px + env(safe-area-inset-bottom)) 10px!important;border-radius:22px!important;box-shadow:0 4px 24px #0004!important;padding:7px 4px!important;gap:0!important}
+body:not(.locked) nav button[data-tab]{font-size:11px!important;min-width:0!important;flex:1!important;padding:6px 0!important;min-height:55px!important;border-radius:16px!important;border:none!important}
+body:not(.locked) nav [data-tab=form]{order:3!important;transform:translateY(-5px)!important;border:4px solid var(--bg)!important;background:#c93e10!important;color:white!important;border-radius:21px!important;height:66px!important}
+body:not(.locked) nav button.on:not([data-tab=form]){background:transparent!important;color:var(--oil)!important}
+body:not(.locked) nav button.on:after{content:"";width:16px;height:3px;border-radius:4px;background:currentColor;position:absolute;bottom:0}
+}
+@media(min-width:860px){
+#carForm .step:not([hidden]),#dashBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#dashBody .dash,#dashBody .actions,#carForm .step>.blockUI:only-child{grid-column:1/-1}
+#choices{grid-template-columns:repeat(4,1fr)!important}
+#cars .cust summary{padding:18px!important}
+#cars .gauge{flex-direction:row;gap:12px}
+#carForm>.actions{max-width:480px;margin-inline-start:auto}
+}
+@media(max-width:370px){body:not(.locked) header .logo{display:none}#choices{grid-template-columns:1fr!important}.fields{grid-template-columns:1fr}}
+}
+</style>
+<script>
+(()=>{
+const by=id=>document.getElementById(id),el=(tag,cls,txt)=>{let x=document.createElement(tag);x.className=cls||'';if(txt)x.textContent=txt;return x};
+function button(title,fn){const b=el('button','',title);b.type='button';b.onclick=fn;return b}
+function switcher(labels,change){
+ const bar=el('div','seg');
+ function select(n){[...bar.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));change(n)}
+ labels.forEach((s,i)=>bar.append(button(s,()=>select(i))));
+ return {bar,select}
+}
+const drawer=by('drawer'),links=drawer.querySelector('.links');
+links.append(...links.querySelectorAll('details button'));links.querySelector('details').remove();
+const moveHorn=()=>{if(document.body.classList.contains('locked')||innerWidth>=760)document.querySelector('.hero').append(by('horn'));else drawer.append(by('horn'))};
+new MutationObserver(moveHorn).observe(document.body,{attributes:true,attributeFilter:['class']});moveHorn();window.addEventListener("resize",moveHorn);
+function active(){for(const b of links.children)b.toggleAttribute('aria-current',b.dataset.go===document.body.dataset.page)}
+new MutationObserver(active).observe(document.body,{attributes:true,attributeFilter:['data-page']});active();
+for(const id of ['list','due','shop','dash','veh','appts','hist','fin','set']){
+ const title=el('div','pageHead',TITLES[id]);title.id='heading-'+id;
+ const place=()=>{if(!title.isConnected)by(id).prepend(title)};
+ place();new MutationObserver(place).observe(by(id),{childList:true});
+}
+const quick=el('div','shortcuts');
+for(const [id,s] of [['form','ثبت سرویس'],['appts','نوبت‌ها'],['fin','گزارش مالی']]){
+ const b=button(s);b.dataset.go=id;quick.append(b)
+}
+by('dashBody').before(quick);
+const form=by('carForm'),[one,two]=form.querySelectorAll(':scope>.two'),actions=form.querySelector(':scope>.actions');
+const [nm,phone,model,plate,tag,km,next]=one.children,[brand,oil,used,debt,price]=two.children;
+const steps=[0,1,2].map(()=>el('div','step'));
+function block(n,title,icon,...fields){
+ const box=el('div','blockUI'),h=el('h3'),grid=el('div','fields');
+ h.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg>';
+ h.append(title);grid.append(...fields);box.append(h,grid);steps[n].append(box);return box
+}
+const wide=x=>{x.classList.add('wide');return x};
+block(0,'مشخصات مشتری','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',nm,phone,wide(tag));
+block(0,'مشخصات خودرو','M3 11l3-7h12l3 7v8H3zM3 11h18M6 15h2m8 0h2M5 19v2m14-2v2',wide(model),wide(plate));
+const add=next.querySelector('.quick'),date=by('nextDate').parentElement;
+block(1,'کارکرد و موعد بعدی','M3 18a10 10 0 1 1 18 0M12 14l5-6M4 18h16',km,next,wide(add),wide(date));
+block(1,'روغن موتور','M12 2Q4 12 5 16a7 7 0 0 0 14 0Q20 12 12 2M9 15l2 3',brand,oil,wide(used));
+block(2,'خدمات انجام‌شده','M4 6l2 2 4-5M13 6h8M4 16l2 2 4-5M13 16h8',wide(by('choices')));
+block(2,'هزینه و پرداخت','M3 5h18v14H3zM3 10h18M7 15h4',wide(price),wide(debt));
+one.remove();two.remove();form.querySelector(':scope>p').remove();
+let stage=0;
+const prev=button('مرحله قبل',()=>go(stage-1)),more=button('ادامه ←',()=>go(stage+1)),save=actions.querySelector('.primary');
+more.className='primary';actions.prepend(prev,more);
+const wizard=switcher(['۱  مشتری','۲  سرویس','۳  پرداخت'],i=>{
+ stage=i;steps.forEach((s,j)=>s.hidden=i!==j);prev.hidden=!i;more.hidden=i===2;save.hidden=i!==2;
+});
+function go(i){wizard.select(i);scrollTo(0,0)}
+form.prepend(wizard.bar,...steps);wizard.select(0);
+form.addEventListener('reset',()=>wizard.select(0));
+form.addEventListener('submit',e=>{
+ if(stage!==2){e.preventDefault();e.stopImmediatePropagation();go(stage+1);return}
+ const missing=!by('name').value.trim()?nm:!by('model').value.trim()?model:!num(by('km').value)?km:by('plate').value==='?'?plate:null;
+ if(missing){go(missing===km?1:0);missing.querySelector('input:not([type=hidden]),select')?.focus()}
+},true);
+const lookup=el('div','lookup');by('cars').before(lookup);lookup.append(by('search'),by('tagFilter'));by('search').placeholder='نام، موبایل، خودرو یا پلاک';
+const count=el('small');by('heading-list').append(count);
+function rows(){
+ const ds=by('cars').querySelectorAll('[data-cust]');count.textContent=fa(ds.length)+' پرونده';
+ for(const d of ds){
+ const c=cars.find(x=>String(x.id)===d.dataset.cust),s=d.querySelector('summary');if(!c||!s||s.hasAttribute('data-letter'))continue;
+ s.dataset.letter=c.name?.trim()[0]||'•';s.firstElementChild.append(el('small','vehicle',[c.model,c.plate].filter(Boolean).join(' · ')));
+ }
+}
+new MutationObserver(rows).observe(by('cars'),{childList:true});rows();
+const shop=by('shop'),groups=[[by('stockForm'),by('stQ').closest('.tools'),by('stockList')],[by('dbQ').closest('.tools'),by('debtList')],[by('profit')]];
+const panes=switcher(['موجودی کالا','نسیه‌ها','سود خدمات'],i=>{groups.forEach((a,j)=>a.forEach(x=>x.hidden=i!==j));if(i===2)by('profit').open=true});
+by('stockForm').before(panes.bar);panes.select(0);
+})();
+</script>
+
+<style media="screen">
 @layer senator{
 :root{--bg:#eff2f6!important;--solid:#fff!important;--card:var(--solid)!important;--text:#152339!important;--muted:#53647a!important;--line:#dbe1e9!important;--field:#f7f9fb!important;--oil:#dc4717!important;--oil2:#bb3610!important;--c:var(--oil)!important;--blue:#2361bf!important;--gold:var(--oil)!important;--shade:0 4px 16px #17284508!important}
 :root[data-theme=dark]{--bg:#0f1724!important;--solid:#192538!important;--text:#fafcff!important;--muted:#b4c2d6!important;--line:#354458!important;--field:#111d2e!important;--oil:#ff8958!important;--blue:#84baff!important}
